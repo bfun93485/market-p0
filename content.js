@@ -1284,9 +1284,255 @@ window.P0_CONTENT = {
           { t: "\"Revenue counts when it's earned.\"", why: "That's true under accrual accounting." },
           { t: "\"A sale on credit creates a receivable.\"", why: "That's true." } ] }
       ]
+    },
+
+    {
+      id: "2.5",
+      title: "The cash flow statement",
+      needs: ["2.4"],
+      hook: {
+        q: "Over the summer, Lily's stand made $105 of profit, yet its cash went from $0 to $905. Where did the extra cash come from?",
+        o: ["It must be a mistake", "Her own $1,000 and her uncle's $200 loan brought cash in, and the cart used some", "The stand sold more than it recorded"],
+        ans: 1,
+        reveal: "Cash moves for three kinds of reasons: running the business (operating), buying or selling long-term assets (investing) and raising or paying back money (financing). The cash flow statement sorts every dollar into one of the three."
+      },
+      cards: [
+        {
+          title: "Three sections",
+          body: "The cash flow statement shows the actual cash that came in and went out over a period, sorted into three sections. Operating: cash from running the business, like customers paying, and suppliers, wages, interest and taxes being paid. Investing: cash spent on or received from long-term assets, like buying equipment (capital expenditure, or capex). Financing: cash from or to the people who fund the business, like borrowing, repaying loans, owners putting money in and dividends paid out.",
+          scenario: "Lily's summer: operating +$105, investing −$400 for her cart, financing +$1,200 ($1,000 of her own money plus her uncle's $200 loan). Her cash went from $0 to $905.",
+          source: "FASB ASC 230 (statement of cash flows); SEC, Beginners' Guide to Financial Statements"
+        },
+        {
+          title: "Not the income statement again",
+          body: "The income statement measures profit with accruals; the cash flow statement tracks cash only. Most companies start the operating section from net income and adjust it, adding back costs that used no cash and allowing for changes in receivables, inventory and payables. Investing and financing cash never shows up in profit: borrowing $200 brings in cash but isn't income, and buying a cart uses cash but isn't an expense right away. Investors watch operating cash flow because it's harder to dress up than profit.",
+          scenario: "A company can report a profit while its cash shrinks, or a loss while a new loan fills its bank account. Only the cash flow statement shows which."
+        }
+      ],
+      practice: [
+        { q: "Lily's stand borrows $200 from her uncle. Which section of the cash flow statement?", o: [
+          { t: "Financing", ok: true, why: "Right. Borrowing is money from the people who fund the business." },
+          { t: "Operating", why: "Borrowing isn't part of selling lemonade." },
+          { t: "Investing", why: "Investing is buying or selling long-term assets." } ] },
+        { q: "A café buys a new espresso machine for cash. Which section?", o: [
+          { t: "Investing", ok: true, why: "Right. A long-term asset: capital expenditure." },
+          { t: "Operating", why: "The machine lasts years; it isn't a day-to-day cost." },
+          { t: "Financing", why: "Financing is about lenders and owners." } ] },
+        { q: "Customers pay a shop for goods it sold. Which section?", o: [
+          { t: "Operating", ok: true, why: "Right. Cash from running the business." },
+          { t: "Investing", why: "Selling everyday goods isn't selling a long-term asset." },
+          { t: "Financing", why: "Customers aren't funding the business." } ] }
+      ],
+      explain: {
+        prompt: "Explain the three sections of a cash flow statement and how it differs from the income statement.",
+        model: "It shows the actual cash in and out, in three sections: operating (running the business, like customers paying and suppliers being paid), investing (buying or selling long-term assets like equipment) and financing (borrowing, repaying, owners putting money in and dividends paid out). Unlike the income statement, it tracks cash, not accrual profit.",
+        checklist: ["Operating: cash from running the business", "Investing: long-term assets bought or sold", "Financing: loans, owners' money, dividends", "It tracks cash, not profit"]
+      },
+      mastery: [
+        { q: "A company pays a dividend to its shareholders. Which section?", o: [
+          { t: "Financing", ok: true, why: "Right. Cash returned to the owners." },
+          { t: "Operating", why: "Dividends aren't a cost of running the business." },
+          { t: "Investing", why: "No long-term asset is bought or sold." } ] },
+        { q: "A company sells an old warehouse for cash. Which section?", o: [
+          { t: "Investing", ok: true, why: "Right. Selling a long-term asset." },
+          { t: "Operating", why: "Warehouses aren't what it sells day to day." },
+          { t: "Financing", why: "The buyer isn't a lender or owner." } ] },
+        { q: "How can a company's cash rise in a year when it made a loss?", o: [
+          { t: "It may have borrowed or raised money, which is financing cash, not income", ok: true, why: "Right. Cash and profit are different things." },
+          { t: "It can't: a loss always means less cash", why: "Financing and timing can add cash despite a loss." },
+          { t: "Losses are added to cash", why: "Losses aren't cash coming in." } ] },
+        { q: "Which statement is true?", o: [
+          { t: "The cash flow statement tracks actual cash; the income statement uses accruals", ok: true, why: "Right. That's why they differ." },
+          { t: "The cash flow statement repeats the income statement", why: "That's the misconception this lesson fixes." },
+          { t: "Borrowing money counts as revenue", why: "Borrowing is financing cash, not revenue." } ] }
+      ]
+    },
+
+    {
+      id: "2.6",
+      title: "Why profit isn't cash",
+      needs: ["2.4", "2.5"],
+      hook: {
+        q: "A toy maker posts record profits as holiday orders pour in, yet in November it can't pay its staff. How is that possible?",
+        o: ["It isn't: profitable companies always have cash", "Its cash is tied up in toys on shelves and money stores still owe it", "Profits are paid out to the owners the same day"],
+        ans: 1,
+        reveal: "Profit is counted when sales are earned; cash arrives when customers pay. In between, cash sits in inventory and receivables. A growing, profitable business can run out of cash."
+      },
+      cards: [
+        {
+          title: "Working capital ties up cash",
+          body: "Working capital is the money tied up in running the business day to day: inventory waiting to be sold and receivables waiting to be collected, minus payables the business hasn't paid yet. When inventory or receivables grow, cash is tied up, so operating cash flow comes in below profit. When payables grow, the business is holding on to its suppliers' cash for now, so operating cash flow comes in above profit.",
+          scenario: "Lily's June: profit $200, but the PTA still owed $100 (−$100 of cash) and she hadn't paid the grocer $300 (+$300). June's cash rose $400. In July both were settled and cash fell $200."
+        },
+        {
+          title: "Profitable, but out of cash",
+          body: "So a profitable company can run out of cash, especially when it's growing fast: each new sale on credit needs stock bought now and is paid for later. That's why lenders and investors check operating cash flow, not just profit, and watch how many days customers take to pay. A business that keeps reporting profits while its operating cash flow stays weak deserves a closer look.",
+          scenario: "A wholesaler doubles its sales. It must buy twice the stock now, while customers pay in 60 days. Profits soar as the bank account empties."
+        }
+      ],
+      practice: [
+        { q: "Receivables rose by $50 this year. Compared with profit, operating cash flow is…", o: [
+          { t: "$50 lower: that cash hasn't been collected yet", ok: true, why: "Right. More owed to you means less cash in hand." },
+          { t: "$50 higher", why: "Rising receivables tie up cash." },
+          { t: "The same", why: "Receivables change the timing of cash." } ] },
+        { q: "Payables rose by $30. Compared with profit, operating cash flow is…", o: [
+          { t: "$30 higher: those bills haven't been paid yet", ok: true, why: "Right. The cash is still in the business, for now." },
+          { t: "$30 lower", why: "Unpaid bills keep cash in the business." },
+          { t: "The same", why: "Payables change the timing of cash." } ] },
+        { q: "Can a profitable company run out of cash?", o: [
+          { t: "Yes, if its cash is tied up in inventory and receivables", ok: true, why: "Right. Profit isn't cash." },
+          { t: "No, profit always means cash", why: "That's the misconception this lesson fixes." },
+          { t: "Only if it's breaking the law", why: "It's a timing problem, not a legal one." } ] }
+      ],
+      explain: {
+        prompt: "Explain why a profitable company can still run out of cash.",
+        model: "Profit counts sales when they're earned, but cash only comes in when customers pay. If cash is tied up in inventory waiting to be sold and in money customers still owe, while bills and wages must be paid now, the company can run short of cash even though it's profitable, especially when it's growing fast.",
+        checklist: ["Profit counts sales when earned; cash comes when paid", "Cash gets tied up in inventory and receivables", "Bills still have to be paid now"]
+      },
+      mastery: [
+        { q: "Net income is $100. Receivables rose $40, inventory rose $20 and payables rose $10. Roughly what's operating cash flow?", o: [
+          { t: "$50", ok: true, why: "Right. $100 − $40 − $20 + $10." },
+          { t: "$170", why: "Rising receivables and inventory reduce cash flow." },
+          { t: "$100", why: "Working capital changes move cash away from profit." } ] },
+        { q: "A fast-growing company sells mostly on 90-day credit. What's the cash risk?", o: [
+          { t: "It pays for stock and wages now but collects 90 days later, so cash can run short", ok: true, why: "Right. Growth eats cash." },
+          { t: "None: fast growth always brings in cash", why: "Growth on credit ties cash up." },
+          { t: "Its profit will be too high", why: "The risk is cash, not reported profit." } ] },
+        { q: "Which would raise operating cash flow without changing profit?", o: [
+          { t: "Getting customers to pay faster", ok: true, why: "Right. Lower receivables, more cash." },
+          { t: "Raising prices", why: "That changes profit." },
+          { t: "Buying more inventory", why: "That ties up more cash." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"A profitable company can't run out of cash.\"", ok: true, why: "Right. It can, if cash is tied up in working capital." },
+          { t: "\"Rising receivables tie up cash.\"", why: "That's true." },
+          { t: "\"Unpaid supplier bills keep cash in the business for now.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "2.7",
+      title: "Depreciation",
+      needs: ["2.3", "2.5"],
+      hook: {
+        q: "Sunny Cup Coffee buys a $250,000 roaster that will last five years. Should the whole $250,000 count as a cost in year one?",
+        o: ["Yes: it was paid for in year one", "No: spread it over the five years it's used, $50,000 a year", "No: equipment never counts as a cost"],
+        ans: 1,
+        reveal: "The roaster earns money for five years, so its cost is spread over them: that's depreciation. Year one shows a $50,000 cost, even though all $250,000 of cash left at the start."
+      },
+      cards: [
+        {
+          title: "Spreading the cost",
+          body: "Depreciation spreads the cost of a long-term asset, like a machine or a van, over the years it's expected to be used. The simplest method, straight-line, charges (cost − expected leftover value) ÷ years of use as an expense each year. On the balance sheet the asset's value falls by that amount each year. It's a planned share of the cost used up, not a measure of what the asset could be sold for.",
+          scenario: "Sunny Cup's $250,000 roaster, five years, nothing left at the end: $50,000 of depreciation a year. After year one, the balance sheet shows it at $200,000.",
+          source: "FASB ASC 360 (property, plant and equipment)"
+        },
+        {
+          title: "A cost that uses no cash this year",
+          body: "The cash left when the roaster was bought, shown as capital expenditure in the investing section. Each year's depreciation is a real cost that lowers profit, but no cash leaves that year, so the cash flow statement adds it back to net income in the operating section. Depreciation isn't a savings fund set aside for the next roaster, and it isn't the fall in the roaster's market price.",
+          scenario: "Sunny Cup's year one: depreciation of $50,000 lowers profit and is added back in operating cash flow; the $250,000 appears once, in investing."
+        }
+      ],
+      practice: [
+        { q: "A $40,000 van will last 4 years and be worth nothing at the end. What's the straight-line depreciation each year?", o: [
+          { t: "$10,000", ok: true, why: "Right. $40,000 ÷ 4." },
+          { t: "$40,000", why: "That's the whole cost in one year." },
+          { t: "$160,000", why: "Divide by the years; don't multiply." } ] },
+        { q: "Does depreciation use cash in the year it's recorded?", o: [
+          { t: "No: the cash left when the asset was bought", ok: true, why: "Right. Depreciation spreads a cost already paid." },
+          { t: "Yes, the same amount", why: "No cash moves when depreciation is recorded." },
+          { t: "Yes, double the amount", why: "No cash moves when depreciation is recorded." } ] },
+        { q: "Where does the cash spent on a new machine show up?", o: [
+          { t: "In the investing section, as capital expenditure", ok: true, why: "Right. Once, when it's bought." },
+          { t: "In the operating section, as depreciation", why: "Depreciation isn't a cash payment." },
+          { t: "In financing", why: "Financing is about lenders and owners." } ] }
+      ],
+      explain: {
+        prompt: "Explain what depreciation is and why it's a cost that uses no cash this year.",
+        model: "Depreciation spreads the cost of a long-term asset over the years it's used, so each year carries part of the cost as an expense that lowers profit. The cash left when the asset was bought, so the yearly depreciation lowers profit without any cash going out, which is why the cash flow statement adds it back.",
+        checklist: ["Spreads an asset's cost over its useful life", "Lowers profit each year", "The cash left when the asset was bought"]
+      },
+      mastery: [
+        { q: "Sunny Cup's $250,000 roaster lasts five years with nothing left. What's its value on the balance sheet after two years?", o: [
+          { t: "$150,000", ok: true, why: "Right. $250,000 − 2 × $50,000." },
+          { t: "$200,000", why: "That's after one year." },
+          { t: "$250,000", why: "Depreciation lowers its book value each year." } ] },
+        { q: "Why does the cash flow statement add depreciation back to net income?", o: [
+          { t: "It lowered profit, but no cash left this year", ok: true, why: "Right. The cash went out when the asset was bought." },
+          { t: "Because depreciation is a source of new cash", why: "It doesn't bring cash in; it just used none this year." },
+          { t: "Because it was counted twice by mistake", why: "Adding it back is how cash flow is worked out from profit." } ] },
+        { q: "Is depreciation money set aside to buy the next machine?", o: [
+          { t: "No: it's an accounting cost; no cash is set aside", ok: true, why: "Right. That's a common misconception." },
+          { t: "Yes, it's kept in a separate bank account", why: "No account is funded by depreciation." },
+          { t: "Yes, by law", why: "There's no such requirement." } ] },
+        { q: "A machine's resale price falls sharply this year. Does depreciation track that?", o: [
+          { t: "No: depreciation follows a plan for spreading cost, not market prices", ok: true, why: "Right. It isn't a market value estimate." },
+          { t: "Yes: depreciation is the fall in market price", why: "That's the misconception." },
+          { t: "Only for cars", why: "The same rule applies to all equipment." } ] }
+      ]
+    },
+
+    {
+      id: "2.8",
+      title: "How the three statements link",
+      needs: ["2.5", "2.7"],
+      hook: {
+        q: "Sunny Cup earned $60,000 of net income in year one. Where else does that $60,000 show up?",
+        o: ["Nowhere else: each statement stands alone", "In equity on the balance sheet, and at the top of operating cash flow", "Only in the bank account"],
+        ans: 1,
+        reveal: "Net income links all three statements: it ends the income statement, starts operating cash flow and adds to retained earnings in equity. The statements are one connected system."
+      },
+      cards: [
+        {
+          title: "Five links",
+          body: "Five links tie the statements together. (1) Net income ends the income statement, starts operating cash flow and adds to retained earnings. (2) Depreciation lowers profit, is added back in operating cash flow and lowers the asset's value on the balance sheet. (3) Capital expenditure is cash out in investing and adds to long-term assets. (4) Borrowing or repaying debt is financing cash and changes liabilities; interest on it is a cost in profit. (5) Changes in receivables, inventory and payables on the balance sheet adjust operating cash flow.",
+          scenario: "Sunny Cup's year one, in $ thousands: net income 60 goes to equity and operating cash flow; depreciation 50 is added back and the roaster goes from 250 to 200; capex 250 is in investing; the 200 loan is in financing and liabilities; working capital up 10 trims operating cash flow to 100."
+        },
+        {
+          title: "Cash ties out",
+          body: "Operating, investing and financing cash flows add up to the change in cash, and the ending cash matches the cash on the balance sheet. That's how analysts check their models, and why interviewers ask you to \"walk a change through the three statements\". Sunny Cup: operating +100, investing −250, financing +290 (the 200 loan plus 90 from the owners) = +140, and the balance sheet shows cash of 140.",
+          scenario: "Sunny Cup's balance sheet: assets 390 (cash 140, receivables and inventory 50, roaster 200) = liabilities 240 (loan 200, payables 40) + equity 150 (owners' 90 + retained 60)."
+        }
+      ],
+      practice: [
+        { q: "Net income kept in the business goes to which balance sheet line?", o: [
+          { t: "Retained earnings, in equity", ok: true, why: "Right. It grows the owners' share." },
+          { t: "Accounts payable", why: "Kept profit isn't owed to suppliers." },
+          { t: "Long-term assets", why: "Profit adds to equity; what it's held in can vary." } ] },
+        { q: "Operating cash flow +100, investing −250, financing +290. What's the change in cash?", o: [
+          { t: "+140", ok: true, why: "Right. 100 − 250 + 290." },
+          { t: "+640", why: "Investing was a cash outflow: subtract it." },
+          { t: "−150", why: "That leaves out financing." } ] },
+        { q: "A company buys a $100 machine with cash. What changes right away?", o: [
+          { t: "Investing cash flow (−100) and the balance sheet (cash −100, machine +100); not profit yet", ok: true, why: "Right. Profit is hit later, through depreciation." },
+          { t: "Profit falls by $100 today", why: "The machine's cost is spread over its life." },
+          { t: "Nothing until year-end", why: "The cash and the asset change immediately." } ] }
+      ],
+      explain: {
+        prompt: "Explain how the income statement, balance sheet and cash flow statement are linked.",
+        model: "Net income from the income statement starts the operating section of the cash flow statement and adds to retained earnings on the balance sheet. Depreciation lowers profit and the asset's value and is added back to cash flow; capex and debt move cash and change the balance sheet; and the total change in cash matches the change in the balance sheet's cash.",
+        checklist: ["Net income flows to equity and to operating cash flow", "Depreciation, capex and debt connect them too", "Cash flow ties to cash on the balance sheet"]
+      },
+      mastery: [
+        { q: "Depreciation rises by $10 and the tax rate is 25%. What happens to net income and cash?", o: [
+          { t: "Net income falls $7.50; cash rises $2.50, from paying less tax", ok: true, why: "Right. The extra $10 is added back; only the $2.50 tax saving is cash." },
+          { t: "Net income falls $10; cash falls $10", why: "Depreciation uses no cash, and it cuts tax." },
+          { t: "Nothing changes", why: "Profit and tax both change." } ] },
+        { q: "A company borrows $100. Which statements change right away?", o: [
+          { t: "Cash flow (financing +100) and the balance sheet (cash +100, debt +100)", ok: true, why: "Right. Profit only changes later, through interest." },
+          { t: "The income statement: revenue +100", why: "Borrowing isn't revenue." },
+          { t: "Only the balance sheet", why: "The cash comes in through financing too." } ] },
+        { q: "Sunny Cup's cash flow statement ends the year with cash of 140. What must its balance sheet show?", o: [
+          { t: "Cash of 140", ok: true, why: "Right. The two must match." },
+          { t: "Net income of 140", why: "Net income was 60, and it's on the income statement." },
+          { t: "Equity of 140", why: "Equity was 150; it's cash that must match." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"The three statements are separate reports.\"", ok: true, why: "Right. They're tightly linked." },
+          { t: "\"Net income adds to retained earnings.\"", why: "That's true." },
+          { t: "\"Depreciation is added back in operating cash flow.\"", why: "That's true." } ] }
+      ]
     }
   ],
 
   // The order the path shows, and the stall game that unlocks after skill 1.4.
-  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4"]
+  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8"]
 };

@@ -571,5 +571,117 @@ window.P0_RUBRICS = {
         patterns: [/\bprofits?\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,20}\b(is|=|equals|same as)\b(?:(?!not\b|n't|higher|bigger|larger|lower|smaller|more|less|differ)[^.;]){0,25}\bcash\b/i,
           /\b(revenue|profits?)\b[^.;]{0,15}\band\b[^.;]{0,10}\bcash\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,15}\b(always|are) (the )?same\b/i] }
     ]
+  },
+  "2.5": {
+    min: 3, need: [[0], [1], [2]],
+    concepts: [
+      { label: "Operating: cash from running the business", hint: "What kind of cash goes in the operating section?",
+        any: [/\boperat\w*\b[^.;]{0,60}\b(running|day[- ]to[- ]day|business|customers?|suppliers?|wages|sales|sell\w*|lemonade|everyday|core)\b/i,
+          /\b(running the business|day[- ]to[- ]day|customers? pay\w*|from customers|lemonade money|sales)\b[^.;]{0,30}\b(is |are )?operat\w*/i,
+          /\b(cash (flow )?from|cash flow from) operat\w*/i, /\boperating,? investing,? and financing\b/i] },
+      { label: "Investing: long-term assets bought or sold", hint: "What kind of cash goes in the investing section?",
+        any: [/\binvest\w*\b[^.;]{0,60}\b(long[- ]term|assets?|equipment|machines?|propert\w*|capex|capital expenditure|cart|plant|buildings?|warehouse)\b/i,
+          /\b(equipment|machines?|capex|cart|property|buildings?)\b[^.;]{0,20}\b(is|are) invest\w*/i] },
+      { label: "Financing: loans, owners' money, dividends", hint: "What kind of cash goes in the financing section?",
+        any: [/\bfinanc\w*\b[^.;]{0,60}\b(loans?|borrow\w*|debt|owners?|shares?|equity|dividends?|repay\w*|lenders?|stock)\b/i,
+          /\b(loans?|borrow\w*|debt|owner'?s? (own )?money|uncle'?s loan|dividends?)\b[^.;]{0,25}\b(is|are) financ\w*/i] },
+      { label: "It tracks cash, not profit", hint: "How is it different from the income statement?",
+        any: [/\b(actual|real|only)\b[^.;]{0,15}\bcash\b/i, /\bcash\b[^.;]{0,25}\b(not|rather than|instead of|unlike)\b[^.;]{0,25}\b(profits?|accruals?|income)\b/i,
+          /\bincome statement\b[^.;]{0,40}\b(profits?|accruals?)\b[^.;]{0,40}\bcash\b/i, /\bwhere the money\b/i,
+          /\bunlike the income statement\b/i] }
+    ],
+    wrong: [
+      { say: "It isn't the income statement again: it tracks actual cash, sorted into operating, investing and financing.",
+        patterns: [/\b(same|repeats?|just like|identical)\b[^.;]{0,25}\bincome statement\b/i] },
+      { say: "Those belong to other statements. The cash flow statement's sections are operating, investing and financing.",
+        patterns: [/\bsections?\b[^.;]{0,15}\b(are|:)\s*(the )?(assets|revenue)\b/i] },
+      { say: "That mixes up the sections: running the business is operating, long-term assets are investing, and loans, owners and dividends are financing.",
+        patterns: [/\boperat\w*\b[^.;,]{0,15}\b(is|=|means?)\b[^.;,]{0,10}\b(buying|equipment|machines?|loans?|borrow\w*)\b/i,
+          /\binvest\w*\b[^.;,]{0,15}\b(is|=|means?)\b[^.;,]{0,25}\b(wages|salar\w*|customers?|products?|selling|stocks for)\b/i,
+          /\bfinanc\w*\b[^.;,]{0,15}\b(is|=|means?)\b[^.;,]{0,15}\b(wages|selling|products?|customers?|equipment)\b/i] },
+      { say: "Operating, investing and financing are kinds of cash flow, not profit.",
+        patterns: [/\b(all|both)\b[^.;]{0,10}\b(mean|are)\b[^.;]{0,10}\bprofits?\b/i] },
+      { say: "That's the balance sheet, a snapshot. The cash flow statement shows cash moving over a period.",
+        patterns: [/\b(on|at) (one|a single) (day|moment|date)\b/i] }
+    ]
+  },
+  "2.6": {
+    min: 2, need: [[0, 1]],
+    concepts: [
+      { label: "Profit counts sales when earned; cash comes when paid", hint: "When is a sale counted in profit, and when does its cash arrive?",
+        any: [/\b(profits?|revenue|sales?|income)\b[^.;]{0,50}\b(when|once|before)\b[^.;]{0,25}\b(earned|made|sold|recorded|delivered)\b/i,
+          /\bcash\b[^.;]{0,30}\b(comes?|arrives?|later|only)\b[^.;]{0,25}\b(when|after|later)\b[^.;]{0,20}\b(customers?|they|pay|paid)\b/i,
+          /\bprofits? (isn'?t|is not|isnt)\b/i, /\bprofits? and cash (are|is) (different|not the same)/i,
+          /\b(revenue|sales?)\b[^.;]{0,20}\brecorded before\b/i, /\b(get|getting|gets) paid later\b/i,
+          /\bcustomers?\b[^.;]{0,20}\b(pay|paying) (slowly|later|late)\b/i] },
+      { label: "Cash gets tied up in inventory and receivables", hint: "Where does the cash get stuck?",
+        any: [/\b(tied up|stuck|locked up|trapped|soaks? up|piles? up|builds? up)\b[^.;]{0,40}\b(inventory|stock|receivables?|toys|customers?|owe|owed|working capital)\b/i,
+          /\b(inventory|stock|receivables?|toys)\b[^.;]{0,40}\b(tied up|stuck|piles? up|builds? up|grows?|growing|rises?|rising)\b/i,
+          /\b(money|cash)\b[^.;]{0,15}\b(customers?|stores?)\b[^.;]{0,10}\b(still )?(owe|owes)\b/i, /\bcustomers? (might |may |still )?owe\b/i,
+          /\bworking capital\b[^.;]{0,30}\b(ties?|soaks?|uses?|eats?|absorbs?)\b/i,
+          /\b(buy|buying|buys|bought)\b[^.;]{0,20}\b(stock|inventory)\b/i, /\bsell\w*\b[^.;]{0,10}\bon credit\b/i] },
+      { label: "Bills still have to be paid now", hint: "What still has to be paid while the cash is tied up?",
+        any: [/\b(bills?|wages|staff|suppliers?|salar\w*|rent)\b[^.;]{0,40}\b(paid|pay|due|paying|now)\b/i, /\b(pay|paying)\b[^.;]{0,20}\b(bills?|wages|staff|suppliers?)\b/i,
+          /\b(growing|grows|growth)\b[^.;]{0,20}\b(fast|quickly)\b/i] }
+    ],
+    wrong: [
+      { say: "A profitable company can run out of cash, when its cash is tied up in inventory and receivables while bills come due.",
+        patterns: [/\b(always|can'?t|cannot|never)\b[^.;]{0,25}\b(enough cash|run out|runs out|happen)\b/i,
+          /\bprofits?\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,10}\b(is|=)\b(?:(?!not\b|n't)[^.;]){0,10}\bsame as\b[^.;]{0,5}\bcash\b/i] },
+      { say: "It's about timing: cash tied up in inventory and receivables while bills are due, not taxes, theft or the share price.",
+        patterns: [/\b(paid|pays|goes) to the government\b/i, /\bsomeone steals\b|\bstole\w*\b|\bstolen\b/i, /\b(share|stock) price\b/i, /\bdividends every day\b/i] }
+    ]
+  },
+  "2.7": {
+    min: 2, need: [[0], [2]],
+    concepts: [
+      { label: "Spreads an asset's cost over its useful life", hint: "How is the cost of a long-term asset handled over the years?",
+        any: [/\b(spread\w*|split\w*|allocat\w*|divid\w*|portion|share|piece|part)\b[^.;]{0,60}\b(years?|useful life|life|lifetime|over time)\b/i,
+          /\b(cost|price|paid)\b[^.;]{0,40}\bover\b[^.;]{0,25}\b(years?|life|time)\b/i, /\bover\s+(\d+|five|four|ten|its|the)\s*(years?|life)\b/i,
+          /\b(yearly|annual)\b[^.;]{0,15}\b(share|portion|part|cost|charge)\b/i, /\b(a|per|each|every) year\b/i] },
+      { label: "Lowers profit each year", hint: "What does depreciation do to profit?",
+        any: [/\b(lower\w*|reduc\w*|cuts?|decreas\w*|hits?)\b[^.;]{0,25}\b(profits?|net income|earnings|income)\b/i, /\bexpens\w*\b/i] },
+      { label: "The cash left when the asset was bought", hint: "When did the cash for the asset actually leave?",
+        any: [/\b(no|non)[- ]?cash\b/i, /\bnot a cash\b/i,
+          /\b(cash|money)\b[^.;]{0,40}\b(left|went out|spent|paid|gone)\b[^.;]{0,30}\b(when|at|in year one|already|upfront|up front|purchase\w*|bought)\b/i,
+          /\b(paid|spent)\b[^.;]{0,20}\b(upfront|up front|already|at the start|when (it was |you )?bought)\b/i, /\badded back\b/i,
+          /\b(doesn'?t|does not|without|no)\b[^.;]{0,25}\b(cash|money)\b[^.;]{0,15}\b(go(es)? out|leav\w*|spent|moving|outflow)\b/i,
+          /\bwithout the cash\b/i, /\balready paid\b/i] }
+    ],
+    wrong: [
+      { say: "Depreciation isn't a savings fund: no cash is set aside. It spreads the cost of an asset already paid for.",
+        patterns: [/\bsav\w*\b[^.;]{0,40}\b(replace|new|next|buy\w*)\b/i, /\bsavings fund\b/i, /\bset aside\b/i] },
+      { say: "Depreciation follows a plan for spreading cost; it isn't the fall in the asset's market price.",
+        patterns: [/\b(market|resale|selling) (price|value)\b(?:(?!not\b|n't)[^.;]){0,30}\b(fell|falls|drop\w*|declin\w*|lost|loses)\b/i,
+          /\b(drop|fall|decline)\b[^.;]{0,20}\b(in )?(what|how much)\b[^.;]{0,20}\b(sell|worth)\b/i] },
+      { say: "The cash for the asset leaves once, when it's bought; depreciation isn't a yearly cash payment.",
+        patterns: [/\bpays?\b[^.;]{0,20}\bcash\b[^.;]{0,30}\b(every|each) year\b/i] },
+      { say: "Here depreciation means spreading an asset's cost, not a currency, a tax or a bank fee.",
+        patterns: [/\bcurrenc\w*\b/i, /\b(tax|fee)\b[^.;]{0,20}\b(charge|charged|charges)\b/i, /\bfees?\b[^.;]{0,20}\bbanks?\b/i] }
+    ]
+  },
+  "2.8": {
+    min: 2, need: [[0]],
+    concepts: [
+      { label: "Net income flows to equity and to operating cash flow", hint: "Where does net income go after the income statement?",
+        any: [/\bnet income\b[^.;]{0,60}\b(retained earnings|equity|cash flow|operating)\b/i,
+          /\b(profits?|earnings)\b[^.;]{0,40}\b(goes|flows|feeds|adds|added|connects)\b[^.;]{0,30}\b(retained earnings|equity|cash flow)\b/i,
+          /\b(retained earnings|equity)\b[^.;]{0,40}\bnet income\b/i, /\bnet income\b[^.;]{0,30}\b(connects|links|ties)\b/i] },
+      { label: "Depreciation, capex and debt connect them too", hint: "What else links the statements besides net income?",
+        any: [/\b(depreciation|capex|capital expenditure|debt|borrow\w*|loans?|working capital|receivables|inventory)\b/i] },
+      { label: "Cash flow ties to cash on the balance sheet", hint: "How does the cash flow statement connect to the balance sheet's cash?",
+        any: [/\b(ending|closing|total|change in|net change)\b[^.;]{0,30}\bcash\b[^.;]{0,60}\b(balance sheet|match\w*|equal\w*|ties?)\b/i,
+          /\bcash\b[^.;]{0,30}\b(ties|tie) out\b/i, /\bcash (ties|tie|matches|equals)\b/i,
+          /\bcash at the end\b[^.;]{0,50}\b(equals|matches|balance sheet)\b/i, /\b(change|changes) in cash\b/i] }
+    ],
+    wrong: [
+      { say: "The three statements are one connected system, not separate reports.",
+        patterns: [/\b(separate|independent|unrelated|no connection|don'?t (link|connect|affect))\b/i, /\bdifferent compan/i] },
+      { say: "Net income adds to equity (retained earnings), not liabilities.",
+        patterns: [/\bnet income\b[^.;]{0,20}\b(goes |flows )?(in|into|to)\b\s*(the )?liabilit/i] },
+      { say: "Each statement shows something different: they're linked, not the same.",
+        patterns: [/\bbalance sheet\b[^.;]{0,15}\b(is|=)\b[^.;]{0,15}\b(just|the same as)\b[^.;]{0,15}\b(income statement|cash flow)/i,
+          /\bcash flow( statement)?\b[^.;]{0,15}\b(is|=)\b[^.;]{0,10}\bthe same\b/i, /\brevenue\b[^.;]{0,40}\b(equals|=)\b[^.;]{0,20}\bcash\b/i] }
+    ]
   }
 };
