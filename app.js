@@ -26,15 +26,17 @@
     { name: "Desk Head", xp: 2200, art: "crown" }
   ];
   var SKILL_ART = { "0.1": "label", "0.2": "pizza", "0.3": "rocket", "0.4": "building", "0.5": "scroll", "0.6": "banknote", "0.7": "basket", "1.1": "ticket", "1.2": "crown", "1.3": "memo", "1.4": "apple", "stall": "store",
-    "1.5": "briefcase", "1.6": "barchart" };
+    "1.5": "briefcase", "1.6": "barchart", "1.7": "bank", "1.8": "people", "1.9": "package", "1.10": "noentry" };
   var CARD_ART = {
     "0.1": ["puzzle", "ticket"], "0.2": ["numbers", "pizza"], "0.3": ["rocket", "tshirt"], "0.4": ["building", "people"], "0.5": ["scroll", "lemon"],
     "0.6": ["banknote", "juicebox"], "0.7": ["scale", "umbrella"], "1.1": ["ticket", "ticket"], "1.2": ["ticket", "shield"], "1.3": ["bolt", "lock"], "1.4": ["apple", "snowflake"],
-    "1.5": ["people", "package"], "1.6": ["people", "chartup"]
+    "1.5": ["people", "package"], "1.6": ["people", "chartup"], "1.7": ["scale", "store"], "1.8": ["people", "news"],
+    "1.9": ["sunrise", "shield"], "1.10": ["umbrella", "bolt"]
   };
   var UNITS = [
     { n: 1, title: "Market basics", sub: "How stocks, prices and markets work", cls: "u1", art: "building", ids: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"] },
-    { n: 2, title: "The trading desk", sub: "Quotes, orders and how market makers earn", cls: "u2", art: "store", ids: ["1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6"] }
+    { n: 2, title: "The trading desk", sub: "Quotes, orders and how market makers earn", cls: "u2", art: "store", ids: ["1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6"] },
+    { n: 3, title: "How the market is run", sub: "Desk roles, the Volcker Rule, settlement and circuit breakers", cls: "u3", art: "bank", ids: ["1.7", "1.8", "1.9", "1.10"] }
   ];
   var ZIG = [0, 58, 86, 58, 0, -58, -86, -58];
   var PRAISE = ["Nailed it!", "Sharp!", "Spot on!", "Exactly right!", "You've got it!", "Nice read!"];
@@ -89,6 +91,33 @@
       function row(p, s, f) { return '<div class="dg-row"><span><b>$' + p + '</b><br><span class="small num">' + s + ' offered</span></span><div><div class="dg-bar" style="width:' + Math.max(f / s * 100, 2) + '%"></div><span class="small num">' + (f ? f + " bought" + (f < s ? ", " + (s - f) + " left" : ", all used up") : "not reached") + "</span></div></div>"; }
       return '<div class="diagram"><p class="label">Buying 300 shares right now</p>' + row("10.00", 100, 100) + row("10.05", 400, 200) + row("10.10", 500, 0) +
         '<p class="small num">100 at $10.00 + 200 at $10.05 = an average of about $10.03, above the $10.00 on screen.</p></div>';
+    },
+    "1.7:1": function () {
+      return '<div class="diagram"><p class="label">What a U.S. bank can and can\'t do</p><div class="dg-two">' +
+        "<div><b>Still allowed</b><ul><li>Market making for clients</li><li>Underwriting new securities</li><li>Hedging its own risks</li><li>Trading U.S. government bonds</li></ul></div>" +
+        "<div><b>Banned or limited</b><ul><li>Proprietary trading: betting the bank's own money</li><li>Big stakes in hedge funds and private equity funds</li></ul></div>" +
+        "</div></div>";
+    },
+    "1.8:1": function () {
+      return '<div class="diagram"><p class="label">Four roles, one desk</p><div class="dg-two">' +
+        "<div><b>Sales</b><br>Looks after clients and takes their orders<br><span class=\"small\">The host</span></div>" +
+        "<div><b>Trader</b><br>Prices trades and manages the desk's risk<br><span class=\"small\">The chef</span></div>" +
+        "<div><b>Sales trader</b><br>Works clients' orders through the day<br><span class=\"small\">The server</span></div>" +
+        "<div><b>Research</b><br>Studies companies and publishes views<br><span class=\"small\">The food critic</span></div>" +
+        "</div></div>";
+    },
+    "1.9:0": function () {
+      return '<div class="diagram"><p class="label">T+1: one business day</p><div class="dg-flow">' +
+        '<span class="dg-node">' + art("memo", 40) + "Monday<br><span class=\"small\">Trade date:<br>price agreed</span></span>" +
+        '<span class="dg-arrow num">T+1<br>' + icon("arrow", 18) + "</span>" +
+        '<span class="dg-node">' + art("package", 40) + "Tuesday<br><span class=\"small\">Settles:<br>cash for shares</span></span>" +
+        '</div><p class="small" style="margin-top:8px">A Friday trade settles on Monday: weekends and market holidays don\'t count.</p></div>';
+    },
+    "1.10:0": function () {
+      function row(lv, f, w, what) { return '<div class="dg-row"><span><b>Level ' + lv + '</b><br><span class="small num">S&amp;P 500 down ' + f + '</span></span><div><div class="dg-bar alt" style="width:' + w + '%"></div><span class="small">' + what + "</span></div></div>"; }
+      return '<div class="diagram"><p class="label">Market-wide circuit breakers</p>' +
+        row(1, "7%", 35, "15-minute pause (until 3:25 p.m.)") + row(2, "13%", 65, "Another 15-minute pause (until 3:25 p.m.)") + row(3, "20%", 100, "Closed for the rest of the day") +
+        '<p class="small">Measured from the previous day\'s close.</p></div>';
     },
     "1.4:0": function () {
       return '<div class="diagram"><p class="label">The market maker\'s round trip</p><div class="dg-flow">' +

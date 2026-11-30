@@ -788,9 +788,257 @@ window.P0_CONTENT = {
           { t: "$8.00", why: "Only 200 shares were bid at $8.00." },
           { t: "$7.95", why: "The first 200 sold at $8.00." } ] }
       ]
+    },
+
+    {
+      id: "1.7",
+      title: "The Volcker Rule",
+      needs: ["1.5"],
+      hook: {
+        q: "A trader at a big U.S. bank is sure a stock will soar and wants to buy $50 million of it for the bank, just to profit if it rises. No client asked for it. Is that allowed today?",
+        o: ["Yes: picking winning stocks is what bank traders do", "No: that's proprietary trading, which U.S. banks generally can't do", "Only if the trader is very confident"],
+        ans: 1,
+        reveal: "Since the Volcker Rule, U.S. banks generally can't trade just to bet their own money on prices. They can still buy and sell to serve clients, as market makers do."
+      },
+      cards: [
+        {
+          title: "Serving clients, not betting the bank's money",
+          body: "Proprietary trading means a firm trading only to profit for itself from price moves, with no client involved. The Volcker Rule, part of the 2010 Dodd-Frank Act passed after the 2008 financial crisis, generally bans U.S. banks and the companies connected to them from proprietary trading. The idea: banks that hold government-insured deposits shouldn't gamble with them. It's named after Paul Volcker, a former chair of the Federal Reserve.",
+          scenario: "A grocery store earns by selling food to its shoppers, not by betting its cash on whether the price of eggs will rise.",
+          source: "Bank Holding Company Act section 13, added by section 619 of the Dodd-Frank Act (2010); rules adopted 2013, amended 2019"
+        },
+        {
+          title: "What banks can still do",
+          body: "The rule keeps the activities that serve clients or reduce risk: market making (holding inventory so clients can trade, sized to what clients are expected to want), underwriting new securities, hedging the bank's own risks, and trading U.S. government bonds. It also limits banks' stakes in hedge funds and private equity funds. Telling market making from betting is hard, so big banks report measurements of every trading desk. Hedge funds aren't banks, so they can still trade for their own profit.",
+          scenario: "The store can keep its shelves stocked for shoppers and insure a delivery against breaking, but it can't hoard eggs as a bet on prices."
+        }
+      ],
+      practice: [
+        { q: "A bank trader buys shares only because they think the price will rise; no client is involved. That's…", o: [
+          { t: "Proprietary trading", ok: true, why: "Right. Trading just to profit for the bank itself." },
+          { t: "Market making", why: "Market making serves clients who want to trade." },
+          { t: "Underwriting", why: "Underwriting helps a company sell new securities." } ] },
+        { q: "Which can a U.S. bank still do under the Volcker Rule?", o: [
+          { t: "Make markets so clients can trade", ok: true, why: "Right. Serving clients from inventory is allowed." },
+          { t: "Bet its own money on price moves", why: "That's proprietary trading, which is banned for banks." },
+          { t: "Nothing: banks can't trade at all", why: "Banks still trade to serve clients and hedge their risks." } ] },
+        { q: "Why did lawmakers stop banks from proprietary trading?", o: [
+          { t: "Banks hold government-insured deposits, so they shouldn't gamble with them", ok: true, why: "Right. Taxpayers stand behind those deposits." },
+          { t: "To make stock prices go up", why: "The rule is about banks' risk, not stock prices." },
+          { t: "Because all trading for profit is illegal", why: "Hedge funds and others can still trade for profit; the ban is on banks." } ] }
+      ],
+      explain: {
+        prompt: "Explain what the Volcker Rule bans and what it still lets banks do.",
+        model: "It bans U.S. banks from proprietary trading: trading just to profit for themselves from price moves, with no client involved. Banks can still make markets for clients, underwrite new securities and hedge their own risks, because those serve clients or reduce risk.",
+        checklist: ["Bans proprietary trading: betting the bank's own money", "Still allows market making for clients", "Also allows hedging and underwriting"]
+      },
+      mastery: [
+        { q: "A bank keeps some shares in inventory because its clients buy and sell that stock every day. Under the Volcker Rule, that's…", o: [
+          { t: "Allowed market making, sized to what clients are expected to want", ok: true, why: "Right. Inventory to serve clients is the point of the exemption." },
+          { t: "Banned proprietary trading", why: "It's there for clients, not to bet on the price." },
+          { t: "Allowed only if the shares rise", why: "Whether it's allowed doesn't depend on the price." } ] },
+        { q: "Which firm can still trade purely for its own profit?", o: [
+          { t: "A hedge fund that isn't part of a bank", ok: true, why: "Right. The rule covers banks and the companies connected to them." },
+          { t: "A U.S. bank that holds customer deposits", why: "That's exactly who the rule covers." },
+          { t: "Neither of them", why: "Hedge funds outside banks aren't covered." } ] },
+        { q: "A bank buys a contract that pays off if the bonds it holds fall in value. Why is that allowed?", o: [
+          { t: "It's hedging: it reduces the bank's risk", ok: true, why: "Right. Hedging the bank's own risks is allowed." },
+          { t: "It's proprietary trading, which is allowed", why: "Proprietary trading is banned; this is a hedge." },
+          { t: "It isn't allowed", why: "Hedging the bank's own risks is one of the exemptions." } ] },
+        { q: "Why is the Volcker Rule hard to enforce?", o: [
+          { t: "Market making and hedging can look a lot like betting from the outside", ok: true, why: "Right. That's why regulators measure each desk's activity." },
+          { t: "Nobody keeps records of bank trades", why: "Banks keep detailed records and report desk measurements." },
+          { t: "It only applies one day a year", why: "It applies all the time." } ] }
+      ]
+    },
+
+    {
+      id: "1.8",
+      title: "Who's who on a trading desk",
+      needs: ["1.5"],
+      hook: {
+        q: "A bank's trading floor has hundreds of people at screens. What are most of them doing?",
+        o: ["All of them are buying and selling for the bank", "Different jobs: looking after clients, pricing trades, working orders, writing research", "Mostly watching the news"],
+        ans: 1,
+        reveal: "Only some of them are traders. Others look after clients, work clients' orders through the day or write research. Like a restaurant: not everyone is the chef."
+      },
+      cards: [
+        {
+          title: "Sales and traders",
+          body: "Salespeople look after a list of clients, such as investment funds and pension plans: they share trade ideas, explain what's happening in the market and take clients' orders. Traders price and carry out those trades and manage the desk's inventory and risk, often making markets as principal. A salesperson asks, \"Where would you buy 50,000 shares?\" and the trader answers with a price.",
+          scenario: "In a restaurant, the host knows the regulars and passes on what they want; the chef decides how to make it and what it costs."
+        },
+        {
+          title: "Sales traders and research",
+          body: "Sales traders sit between the two, mainly on stock desks: they work clients' orders through the day, often as agent, and keep clients updated on the order and the market. Research analysts study companies and industries and publish views, such as buy or sell ratings and price targets. Rules keep research separate from the bank's deal-making, so analysts' views aren't bent to win business. Behind the desk, other teams check risk and settle the trades.",
+          scenario: "The server carries orders to the kitchen and keeps the table updated; the food critic writes reviews the whole town reads.",
+          source: "FINRA Rule 2241 (research analysts and research reports)"
+        }
+      ],
+      practice: [
+        { q: "Who looks after a list of clients, shares ideas and takes their orders?", o: [
+          { t: "A salesperson", ok: true, why: "Right. Sales covers the clients." },
+          { t: "A trader", why: "Traders price and carry out the trades and manage the risk." },
+          { t: "A research analyst", why: "Analysts study companies and publish views." } ] },
+        { q: "Who prices trades and manages the desk's inventory and risk?", o: [
+          { t: "A trader", ok: true, why: "Right. The trader runs the desk's book." },
+          { t: "A salesperson", why: "Sales looks after clients and passes on their orders." },
+          { t: "A research analyst", why: "Analysts publish research; they don't run the desk's risk." } ] },
+        { q: "A research analyst's main job is to…", o: [
+          { t: "Study companies and publish views on them", ok: true, why: "Right. Ratings, price targets and reports." },
+          { t: "Carry out clients' trades", why: "That's the traders and sales traders." },
+          { t: "Approve the bank's loans", why: "That's credit, a different part of the bank." } ] }
+      ],
+      explain: {
+        prompt: "Name the main roles on a trading desk (sales, trader, sales trader, research) and what each one does.",
+        model: "Salespeople look after clients, sharing ideas and taking their orders. Traders price and carry out the trades and manage the desk's risk. Sales traders work clients' orders through the day and keep them updated. Research analysts study companies and publish their views.",
+        checklist: ["Sales: look after clients and take their orders", "Traders: price trades and manage the desk's risk", "Sales traders: work clients' orders through the day", "Research: study companies and publish views"]
+      },
+      mastery: [
+        { q: "A fund manager wants a trade idea about oil companies and then wants to place an order. Who usually takes the call?", o: [
+          { t: "Their salesperson at the bank", ok: true, why: "Right. Sales covers the client and brings the order to the desk." },
+          { t: "The research analyst, who also executes it", why: "Analysts publish research; they don't take orders." },
+          { t: "The bank's settlement team", why: "Settlement happens after the trade." } ] },
+        { q: "A client wants 200,000 shares bought carefully through the day, with updates on how it's going. Who usually works that order?", o: [
+          { t: "A sales trader", ok: true, why: "Right. Working orders and updating clients is their job." },
+          { t: "A research analyst", why: "Analysts don't work orders." },
+          { t: "The company whose shares are being bought", why: "The company isn't involved in the trade." } ] },
+        { q: "Why is research kept separate from the bank's deal-making?", o: [
+          { t: "So analysts' views aren't bent to win business for the bank", ok: true, why: "Right. Investors need research they can trust." },
+          { t: "So analysts can trade on their research first", why: "That would be a conflict, not a reason for separation." },
+          { t: "Because research is kept secret", why: "Research is published to clients." } ] },
+        { q: "Which statement about a trading floor is true?", o: [
+          { t: "Only some people are traders; others cover clients, work orders or write research", ok: true, why: "Right. It's a team with different jobs." },
+          { t: "Everyone on it is a trader", why: "That's the misconception this lesson fixes." },
+          { t: "Nobody trades; it's all research", why: "Traders are a core part of the desk." } ] }
+      ]
+    },
+
+    {
+      id: "1.9",
+      title: "Settlement: T+1",
+      needs: ["1.3"],
+      hook: {
+        q: "You buy 10 shares on a Monday morning and your app shows them right away. When do the cash and the shares actually change hands for good?",
+        o: ["The instant you tap buy", "One business day later: on Tuesday", "A week later"],
+        ans: 1,
+        reveal: "Since 28 May 2024, most U.S. stock trades settle one business day after the trade: \"T+1\". Your app shows the trade at once, but the swap of cash for shares becomes final the next business day."
+      },
+      cards: [
+        {
+          title: "Trade date and settlement date",
+          body: "The trade date (T) is when your order fills: the price is locked in and you're committed. Settlement is when the cash and the shares actually change hands and the trade becomes final. For most U.S. stocks, ETFs and company bonds, that's one business day later, called T+1. Weekends and market holidays don't count, so a trade on Friday settles on Monday.",
+          scenario: "Buying a used car: you agree the price and pay today, and the title is transferred to you tomorrow.",
+          source: "SEC Rule 15c6-1, amended to T+1 from 28 May 2024"
+        },
+        {
+          title: "Why faster settlement matters",
+          body: "Until a trade settles, each side is exposed to the risk that the other fails to pay or deliver. A clearinghouse stands in the middle of most U.S. stock trades, guaranteeing them and collecting collateral from brokers to cover that risk. Shorter settlement means less risk piling up and less collateral tied up. The U.S. went from five business days to three in 1995, to two in 2017 and to one in 2024.",
+          scenario: "When a friend owes you money, the sooner they pay you back, the less can go wrong in between."
+        }
+      ],
+      practice: [
+        { q: "You buy shares on a Wednesday (no holidays that week). When does the trade settle?", o: [
+          { t: "Thursday", ok: true, why: "Right. T+1 is one business day later." },
+          { t: "Wednesday, the instant you buy", why: "The price is locked in, but settlement comes a business day later." },
+          { t: "Friday", why: "That would be T+2, the old rule." } ] },
+        { q: "What happens at settlement?", o: [
+          { t: "The cash and the shares change hands and the trade becomes final", ok: true, why: "Right. That's settlement." },
+          { t: "The price is agreed", why: "The price is agreed on the trade date." },
+          { t: "Your order is sent to the exchange", why: "That happens before the trade, not at settlement." } ] },
+        { q: "You buy shares on a Friday (no holidays). When does the trade settle?", o: [
+          { t: "Monday", ok: true, why: "Right. Weekends aren't business days." },
+          { t: "Saturday", why: "Saturday isn't a business day." },
+          { t: "Friday", why: "Settlement is one business day after the trade." } ] }
+      ],
+      explain: {
+        prompt: "Explain what settlement is and what T+1 means.",
+        model: "Settlement is when the cash and the shares actually change hands and the trade becomes final. T+1 means it happens one business day after the trade date, when the price was agreed, so a trade on Monday settles on Tuesday and a trade on Friday settles on Monday.",
+        checklist: ["Settlement: cash and shares change hands for good", "T+1: one business day after the trade date", "The price is agreed on the trade date"]
+      },
+      mastery: [
+        { q: "You trade on a Thursday, and Friday is a market holiday. When does the trade settle?", o: [
+          { t: "Monday", ok: true, why: "Right. Holidays and weekends don't count as business days." },
+          { t: "Friday", why: "Friday is a holiday, so it isn't a business day." },
+          { t: "Thursday", why: "Settlement is one business day after the trade." } ] },
+        { q: "Why does faster settlement reduce risk?", o: [
+          { t: "There's less time for one side to fail to pay or deliver", ok: true, why: "Right. Less time, less exposure." },
+          { t: "Prices can't move after the trade", why: "Prices still move; the trade price is already locked in." },
+          { t: "It removes all trading fees", why: "Settlement speed doesn't remove fees." } ] },
+        { q: "Since when have most U.S. stock trades settled T+1?", o: [
+          { t: "28 May 2024", ok: true, why: "Right. Before that it was T+2, from 2017." },
+          { t: "1995", why: "1995 was the move from T+5 to T+3." },
+          { t: "Always", why: "Settlement used to take longer: T+5, then T+3, then T+2." } ] },
+        { q: "Who stands in the middle of most U.S. stock trades, guaranteeing them until they settle?", o: [
+          { t: "A clearinghouse", ok: true, why: "Right. It collects collateral from brokers to cover the risk." },
+          { t: "The company whose shares are traded", why: "The company isn't part of everyday trading." },
+          { t: "The SEC", why: "The SEC writes and enforces rules; it doesn't guarantee trades." } ] }
+      ]
+    },
+
+    {
+      id: "1.10",
+      title: "Trading pauses and circuit breakers",
+      needs: ["1.6"],
+      hook: {
+        q: "On 9 March 2020, the S&P 500 fell 7% within minutes of the open. What happened next?",
+        o: ["Trading carried on non-stop", "All U.S. stock trading paused for 15 minutes", "The market closed for a week"],
+        ans: 1,
+        reveal: "A 7% fall triggers a market-wide circuit breaker: a 15-minute pause across U.S. stock markets. It fired four times that March, as the pandemic hit."
+      },
+      cards: [
+        {
+          title: "Market-wide circuit breakers",
+          body: "If the S&P 500 falls 7% below the previous day's close, U.S. stock trading pauses for 15 minutes (Level 1); at 13% it pauses for another 15 minutes (Level 2). Those two pauses only happen until 3:25 p.m. Eastern time; after that, trading carries on. A 20% fall (Level 3) stops trading for the rest of the day, at any time. The pause gives people time to take in the news and lets buyers come back.",
+          scenario: "A referee stops the game for a few minutes when it's getting out of hand, so everyone can calm down.",
+          source: "U.S. market-wide circuit breaker rules (e.g. NYSE Rule 7.12); first adopted after the October 1987 crash"
+        },
+        {
+          title: "Single-stock pauses",
+          body: "Each stock also has price bands around its average price over the last five minutes, under the Limit Up-Limit Down plan. If a stock hits a band and doesn't come back inside it within 15 seconds, its trading pauses for 5 minutes. For most large companies' stocks above $3 the band is 5%; it's wider for others. Exchanges can also halt a stock while big news, such as a takeover, comes out. The plan grew out of the 2010 Flash Crash.",
+          scenario: "A ticket site pauses sales for a few minutes when prices suddenly jump, so a glitch or a panic doesn't set the price."
+        }
+      ],
+      practice: [
+        { q: "The S&P 500 is down 7% from yesterday's close at 10:30 a.m. What happens?", o: [
+          { t: "A 15-minute pause across the U.S. stock market", ok: true, why: "Right. That's a Level 1 circuit breaker." },
+          { t: "Trading stops for the rest of the day", why: "That's Level 3, at a 20% fall." },
+          { t: "Nothing: that's a normal day", why: "A 7% fall triggers a pause." } ] },
+        { q: "The S&P 500 is down 20% from yesterday's close. What happens?", o: [
+          { t: "Trading stops for the rest of the day", ok: true, why: "Right. Level 3 ends trading for the day, at any time." },
+          { t: "A 15-minute pause", why: "That's Levels 1 and 2, at 7% and 13%." },
+          { t: "A 5-minute pause for one stock", why: "That's a single-stock pause." } ] },
+        { q: "A stock hits its price band and stays there for 15 seconds. What happens?", o: [
+          { t: "Trading in that stock pauses for 5 minutes", ok: true, why: "Right. A single-stock pause." },
+          { t: "The whole market stops", why: "Market-wide halts depend on the S&P 500, not one stock." },
+          { t: "The stock is removed from the exchange", why: "It's a short pause, not a delisting." } ] }
+      ],
+      explain: {
+        prompt: "Explain what circuit breakers and trading pauses are, and why markets use them.",
+        model: "Circuit breakers pause all U.S. stock trading for 15 minutes when the S&P 500 falls 7% or 13% from the previous close, and stop it for the day at 20%. Single stocks also pause for 5 minutes if their price moves too far too fast. The pauses give people time to take in news and let buyers come back, so a panic doesn't feed on itself.",
+        checklist: ["Market-wide pauses at big S&P 500 falls (7%, 13%, 20%)", "Single stocks pause when they move too far too fast", "Why: time to take in news and calm a panic"]
+      },
+      mastery: [
+        { q: "The S&P 500 falls 13% at 3:40 p.m. Eastern. What happens?", o: [
+          { t: "Trading carries on: Level 1 and 2 pauses only happen until 3:25 p.m.", ok: true, why: "Right. Only a 20% fall stops trading that late." },
+          { t: "A 15-minute pause", why: "After 3:25 p.m., Levels 1 and 2 don't pause trading." },
+          { t: "Trading stops for the rest of the day", why: "That takes a 20% fall." } ] },
+        { q: "The 7%, 13% and 20% falls are measured from…", o: [
+          { t: "The S&P 500's close the previous trading day", ok: true, why: "Right. Each day starts from yesterday's close." },
+          { t: "That day's opening price", why: "They're measured from the previous close." },
+          { t: "The index's all-time high", why: "They're measured from the previous close." } ] },
+        { q: "Why do markets pause trading in a crash?", o: [
+          { t: "To give people time to take in news and let buyers come back", ok: true, why: "Right. A pause can stop panic feeding on itself." },
+          { t: "To stop prices from ever falling", why: "Prices can still fall after a pause." },
+          { t: "So exchanges can charge extra fees", why: "Pauses are about orderly markets, not fees." } ] },
+        { q: "Which event led to the first market-wide circuit breakers in the U.S.?", o: [
+          { t: "The October 1987 crash", ok: true, why: "Right. They were adopted the following year." },
+          { t: "The 2008 financial crisis", why: "They already existed by then." },
+          { t: "The 2020 pandemic", why: "They were used in 2020, but adopted long before." } ] }
+      ]
     }
   ],
 
   // The order the path shows, and the stall game that unlocks after skill 1.4.
-  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6"]
+  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]
 };

@@ -334,5 +334,123 @@ window.P0_RUBRICS = {
       { say: "Big orders move prices because they use up the shares offered at the best price, not because of fees, rules or the company.",
         patterns: [/\b(exchange|broker)\b[\s\S]{0,20}\bcharges? more\b/i, /\billegal\b/i, /\bcompany sees\b/i] }
     ]
+  },
+  "1.7": {
+    min: 2, need: [[0], [1, 2]],
+    concepts: [
+      { label: "Bans proprietary trading: betting the bank's own money", hint: "What kind of trading does the rule stop banks from doing?",
+        any: [/\b(prop|proprietary)\b[\s\S]{0,15}\b(trad\w*|desks?|bets?|betting)\b/i,
+          /\b(ban|bans|banned|banning|stop|stops|stopped|prohibit\w*|forbid\w*|bar|bars|barred|limit|limits|restrict\w*|no longer|can'?t|cannot|aren'?t allowed|isn'?t allowed|not allowed)\b[\s\S]{0,60}\b(bet|bets|betting|gambl\w*|speculat\w*|own (money|capital|account|profits?|cash)|for (their|its|the bank'?s) own (profits?|benefit|gain|account|money))\b/i,
+          /\b(bet|bets|betting|gambl\w*|speculat\w*)\b[\s\S]{0,30}\b(own|their|its|the bank'?s) (money|capital|cash)\b/i,
+          /\btrad\w*[\s\S]{0,30}\b(for|to) (their|its|the bank'?s) own (profits?|benefit|gain|account)\b/i,
+          /\b(just|only|purely|solely) (to|for) (profit|make money|making money)\b/i] },
+      { label: "Still allows market making for clients", hint: "Which trading that serves clients can banks still do?",
+        any: [/\bmarket[- ]?mak\w*/i, /\bmak(e|es|ing) markets?\b/i,
+          /\b(serve|serves|serving|help|helps|helping|for|facilitat\w*)\b[\s\S]{0,20}\b(clients?|customers?)\b/i,
+          /\binventory\b[\s\S]{0,30}\b(clients?|customers?)\b/i, /\bsells? to (its |their )?(clients|customers|shoppers)\b/i] },
+      { label: "Also allows hedging and underwriting", hint: "What else can banks still do to manage their own risk or help companies raise money?",
+        any: [/\bhedg(e|es|ed|ing)\b(?!\s+funds?)/i, /\bunderwrit\w*/i, /\bprotect (itself|themselves)\b/i,
+          /\b(government|treasury) bonds?\b|\btreasuries\b/i] }
+    ],
+    wrong: [
+      { say: "It doesn't ban all trading: banks can still trade to serve clients and to hedge their risks.",
+        patterns: [/\b(bans?|banned|stops?|prohibits?)\b[^.;]{0,15}\ball (trading|trades)\b/i, /\bbanks? (can'?t|cannot) trade at all\b/i] },
+      { say: "It's the other way round: the rule bans proprietary trading and keeps market making for clients.",
+        patterns: [/\b(bans?|banned|stops?|stopped|prohibits?|prohibited|not allowed|can'?t|cannot)\b[^.;]{0,25}\b(market[- ]?mak\w*|making markets?|make markets?)\b/i,
+          /\bbut not\b[^.;]{0,10}\b(market[- ]?mak\w*|making markets?)\b/i,
+          /\b(can|may|are allowed to|is allowed to|lets them)\s+(do |engage in |keep doing )?(prop|proprietary) trad\w*/i] },
+      { say: "The rule isn't about picking winners: it stops banks from betting their own money on prices.",
+        patterns: [/\b(have to|must|makes?|helps?)\b[^.;]{0,25}\bpick\w*\b[^.;]{0,15}\b(winning |winners|stocks)/i] },
+      { say: "The Volcker Rule covers banks. Hedge funds that aren't part of a bank can still trade for their own profit.",
+        patterns: [/\b(stops?|bans?|prohibits?|limits?)\s+hedge funds?\b/i, /\bhedge funds?\b[^.;]{0,30}\b(can'?t|cannot|banned|not allowed)\b/i] },
+      { say: "The Volcker Rule is about banks' trading, not interest rates or licences to buy stocks.",
+        patterns: [/\binterest (rates?|banks can charge)\b/i, /\blicen[cs]e\b/i] }
+    ]
+  },
+  "1.8": {
+    min: 3, need: [[0], [1]],
+    concepts: [
+      { label: "Sales: look after clients and take their orders", hint: "What does a salesperson do for the bank's clients?",
+        any: [/\bsales\s*(people|person|persons|man|men|woman|women|force|team|staff|desk)?\b(?!\s*trad\w*)[\s\S]{0,60}\b(clients?|customers?|accounts?|relationships?|regulars|ideas?|pitch\w*)\b/i,
+          /\bsales\w*\b(?!\s*trad\w*)[\s\S]{0,20}\bhost\b/i] },
+      { label: "Traders: price trades and manage the desk's risk", hint: "What does a trader decide, and what does a trader look after?",
+        any: [/(?:^|[.,;:!?=(\-]|\b(?!sales\b)[a-z']+)\s*traders?\b[^.;]{0,70}\b(price|prices|priced|pricing|quote|quotes|quoting|execut\w*|risk|book|inventory|positions?|carr(y|ies) out|make|makes|making|chefs?)\b/i,
+          /\bchefs?\b/i] },
+      { label: "Sales traders: work clients' orders through the day", hint: "Who works a client's order through the day and keeps the client updated?",
+        any: [/\bsales[- ]?traders?\b[^.;]{0,60}\b(work|works|working|handle|handles|handling|execut\w*|carr(y|ies|ying)|orders?|updat\w*|between)\b/i,
+          /\bservers?\b[\s\S]{0,40}\b(orders?|carr\w*)\b/i] },
+      { label: "Research: study companies and publish views", hint: "What does a research analyst study, and what does an analyst publish?",
+        any: [/\b(research|analysts?)\b[^.;]{0,60}\b(compan(y|ies)|industr(y|ies)|sectors?|reports?|ratings?|publish\w*|analy[sz](e|es|ing)|analyses|views?|price targets?|reviews?|stud(y|ies|ying))\b/i,
+          /\bcritics?\b/i] }
+    ],
+    wrong: [
+      { say: "Only some people on a desk are traders; others look after clients, work orders or write research.",
+        patterns: [/\b(everyone|everybody|all of them|they all)\b[^.;]{0,30}\b(trade|trades|traders?|trading)\b/i] },
+      { say: "That mixes up the roles: traders and sales traders handle the trades, and research analysts write the research.",
+        patterns: [/\b(research|analysts?)\b[^.;]{0,25}\bexecut\w*/i, /\btraders?\b[^.;]{0,12}\bwrites?\b/i] },
+      { say: "The roles are different jobs, not ranks: no one is simply \"the boss\" of the others.",
+        patterns: [/\b(same (thing|job)|all the same)\b/i, /\bboss\b/i] }
+    ]
+  },
+  "1.9": {
+    min: 2, need: [[0], [1]],
+    concepts: [
+      { label: "Settlement: cash and shares change hands for good", hint: "What actually happens to the cash and the shares at settlement?",
+        any: [/\b(cash|money|payment)\b[\s\S]{0,50}\b(shares?|stocks?|securities)\b[\s\S]{0,40}\b(exchang\w*|swap\w*|change hands|changing hands|transfer\w*|deliver\w*)\b/i,
+          /\b(exchang\w*|swap\w*|change hands|transfer\w*|deliver\w*)\b[\s\S]{0,40}\b(cash|money|shares?|stocks?|securities|ownership)\b/i,
+          /\b(cash|money|shares?|stocks?)\b[\s\S]{0,12}\b(and|for)\b[\s\S]{0,10}\b(cash|money|shares?|stocks?)\b[\s\S]{0,30}\b(exchang\w*|swap\w*|change hands|transfer\w*|deliver\w*)\b/i,
+          /\bownership\b[\s\S]{0,30}\b(transfer\w*|changes?|moves?|passes)\b/i,
+          /\b(buyer|you)\b[\s\S]{0,15}\b(pays?|paid)\b[\s\S]{0,40}\b(gets?|receives?)\b[\s\S]{0,15}\b(the )?(shares?|stocks?)\b/i,
+          /\bseller\b[\s\S]{0,15}\b(gets?|receives?)\b[\s\S]{0,15}\b(the )?(money|cash|payment)\b/i,
+          /\b(trade|it)\b[\s\S]{0,20}\b(becomes?|is) (final|complete|completed|done)\b/i, /\bactual(ly)? (exchange|swap|transfer)\b/i,
+          /\b(get|gets|transfer\w*)\b[\s\S]{0,10}\bthe title\b/i] },
+      { label: "T+1: one business day after the trade date", hint: "How long after the trade does settlement happen under T+1?",
+        any: [/\b(one|1|a)\s+(business|trading|working)\s+day\b/i, /\bnext (business |trading |working )?day\b/i, /\b(business )?day (after|later)\b/i,
+          /\b(one|1|a) day (later|after)\b/i, /\btomorrow\b/i, /\bfriday\b[\s\S]{0,30}\bmonday\b/i, /\bmonday\b[\s\S]{0,30}\btuesday\b/i] },
+      { label: "The price is agreed on the trade date", hint: "What gets fixed on the trade date?",
+        any: [/\btrade date\b/i, /\b(agree|agreed|agrees|lock|locks|locked|fix|fixed)\b[\s\S]{0,20}\bprice\b/i, /\bprice\b[\s\S]{0,15}\b(is |gets )?(agreed|locked|fixed)\b/i, /\bpay today\b/i] }
+    ],
+    wrong: [
+      { say: "The price is agreed the moment the trade happens, but it settles, with cash and shares swapped, one business day later.",
+        patterns: [/\b(settles?|settled|settlement|own|owns|ownership)\b[^.;]{0,40}\b(instantly|immediately|right away|the (second|moment|instant)|as soon as you (click|tap))\b/i] },
+      { say: "Settlement isn't when the price is agreed or the order is placed: it's when the cash and shares change hands, a business day after the trade.",
+        patterns: [/\bsettle\w*\b[^.;]{0,25}\b(agree|agreed|agreeing)\b[^.;]{0,15}\bprice\b/i, /\bsettle\w*\b[^.;]{0,15}\bwhen you (place|send|make|put in)\b/i] },
+      { say: "T+1 is about timing: the trade settles one business day after the trade date.",
+        patterns: [/\bt\s*\+\s*1\b[^.;]{0,30}\b(fee|percent|%|dollars?|years?|price goes up)\b/i] },
+      { say: "Settlement is the swap of cash for shares, not a fee or a dividend.",
+        patterns: [/\bsettlement\b[^.;]{0,20}\b(fee|charge|dividends?|commission)\b/i] }
+    ]
+  },
+  "1.10": {
+    min: 2, need: [[0, 1], [2]],
+    concepts: [
+      { label: "Market-wide pauses at big S&P 500 falls (7%, 13%, 20%)", hint: "What happens to the whole market when the S&P 500 falls sharply?",
+        any: [/\b(7|13|20|seven|thirteen|twenty)\s*(%|percent)/i, /\b(market[- ]wide|marketwide)\b/i, /\beverything (halts|stops|pauses)\b/i,
+          /\b(whole|entire|all|every|all the|the) (market|stock market|trading)\b[\s\S]{0,40}\b(halt\w*|paus\w*|stop\w*|closes?|shuts?)\b/i,
+          /\b(halt\w*|paus\w*|stop\w*)\b[\s\S]{0,30}\b(whole|entire|all|every)\b[\s\S]{0,10}\b(market|stocks?|trading)\b/i,
+          /\b(trading|market|markets)\b[\s\S]{0,15}\b(halt\w*|paus\w*|stop\w*|freez\w*)\b[\s\S]{0,40}\b(crash\w*|falls?|drops?|plunge\w*|tumbl\w*|swing\w*|too (much|far|fast)|big fall)\b/i,
+          /\b(halt\w*|paus\w*|stop\w*)\b[\s\S]{0,40}\b(market|trading)\b[\s\S]{0,40}\b(falls?|drops?|crash\w*|plunge\w*|big fall)\b/i,
+          /\bs\s*&\s*p\b[\s\S]{0,40}\b(falls?|drops?|declines?|down|crash\w*)\b/i,
+          /\b(crash\w*|falls?|drops?|plunge\w*|tank\w*)\b[\s\S]{0,40}\b(halt\w*|paus\w*|stop\w*|freez\w*)\b[\s\S]{0,10}\b(trading|the market|markets?|everything)\b/i] },
+      { label: "Single stocks pause when they move too far too fast", hint: "What happens to one stock whose price jumps or drops too far, too fast?",
+        any: [/\b(single|individual|one|a|each)\s+(stock|stocks|share|company)\b[\s\S]{0,60}\b(halt\w*|paus\w*|stop\w*|frozen|freez\w*)\b/i,
+          /\b(halt\w*|paus\w*|stop\w*)\b[\s\S]{0,30}\b(single|individual|one|a|that) (stock|stocks|company)\b/i, /\b(5|five)[- ]?min(ute)?s?\b/i,
+          /\b(limit up|limit down|luld|price bands?|bands?)\b/i, /\btoo (far|much),? too fast\b/i] },
+      { label: "Why: time to take in news and calm a panic", hint: "Why would a market want to stop trading for a while?",
+        any: [/\b(time|chance|moment|breather)\b[\s\S]{0,40}\b(absorb|digest|take in|think|process|react|understand|calm|cool|catch up|come back|reassess|assess|information|news)\b/i,
+          /\b(so|to let|lets?|letting|giving)\b[\s\S]{0,25}\b(people|investors|traders|everyone|buyers|markets?)\b[\s\S]{0,15}\b(can |could |to )?(think|process|absorb|digest|react|catch up|take in|understand|reassess|breathe)\b/i,
+          /\b(calm|cool)\w*\b/i, /\bpanic\w*\b/i, /\b(orderly|stabili[sz]\w*|steady)\b/i, /\bbuyers?\b[\s\S]{0,20}\b(come back|return|step in)\b/i,
+          /\b(stop|prevent|avoid|halt)\w*\b[\s\S]{0,30}\b(spiral\w*|chaos|feeding on itself|freefall|free fall)\b/i] }
+    ],
+    wrong: [
+      { say: "A pause doesn't stop prices from falling: they can fall again when trading restarts. It just buys time.",
+        patterns: [/\b(stop|stops|prevent|prevents|keep|keeps)\s+(the )?(prices?|market|stocks?|index)\s+(from\s+)?(ever\s+)?(falling|going down|dropping|crashing|fall|drop)\b/i] },
+      { say: "Here a circuit breaker is a trading pause, not an electrical switch.",
+        patterns: [/\b(electric\w*|power (goes|went) out|power outage|overload\w*|blackout)\b/i] },
+      { say: "Circuit breakers are trading pauses, not fees or government buying.",
+        patterns: [/\b(are|is) (a )?(fees?|charges?)\b/i, /\bfees? for trading\b/i, /\bgovernment\b[^.;]{0,20}\b(buys?|buying|purchas\w*)\b/i] },
+      { say: "Markets can be stopped: big falls trigger market-wide pauses, and single stocks pause too.",
+        patterns: [/\b(market|trading)\b[^.;]{0,15}\bnever (stops|halts|pauses)\b/i] }
+    ]
   }
 };

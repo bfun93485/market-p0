@@ -60,6 +60,8 @@
   --u2: #e8590c;
   --u2-press: #b24206;
   --u2-bg: #fff0e5;
+  --u3: #c026d3;
+  --u3-press: #86198f;
   /* Type */
   --font-display: "Fredoka", ui-rounded, "Segoe UI", system-ui, sans-serif;
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -183,12 +185,14 @@ main.sheet > .dock { order: 2; margin-top: auto; }
 .unit-banner p { margin: 0; opacity: 0.95; font-size: 0.95rem; }
 .u1 .unit-banner { background: linear-gradient(120deg, var(--u1), #0ea5c6); }
 .u2 .unit-banner { background: linear-gradient(120deg, var(--u2), #d6336c); }
+.u3 .unit-banner { background: linear-gradient(120deg, var(--u3), #6d28d9); }
 .trail { list-style: none; padding: 14px 0 0; margin: 0; display: flex; flex-direction: column; align-items: center; }
 .stop { position: relative; display: flex; flex-direction: column; align-items: center; margin: 14px 0 6px; transform: translateX(var(--x, 0)); }
 .stop.current { margin-top: 46px; }
 .stop-btn { position: relative; width: 80px; height: 80px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: var(--surface); transition: transform 0.08s ease; }
 .u1 .stop.open .stop-btn { background: var(--u1); box-shadow: 0 7px 0 var(--u1-press); }
 .u2 .stop.open .stop-btn { background: var(--u2); box-shadow: 0 7px 0 var(--u2-press); }
+.u3 .stop.open .stop-btn { background: var(--u3); box-shadow: 0 7px 0 var(--u3-press); }
 .stop.mastered .stop-btn { background: var(--gold); box-shadow: 0 7px 0 var(--gold-press); }
 .stop.locked .stop-btn { background: var(--night-3); box-shadow: 0 7px 0 var(--night-2); cursor: not-allowed; }
 .stop.locked .art-img { filter: grayscale(1); opacity: 0.55; }
