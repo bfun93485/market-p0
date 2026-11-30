@@ -1036,9 +1036,257 @@ window.P0_CONTENT = {
           { t: "The 2008 financial crisis", why: "They already existed by then." },
           { t: "The 2020 pandemic", why: "They were used in 2020, but adopted long before." } ] }
       ]
+    },
+
+    {
+      id: "2.1",
+      title: "The accounting equation",
+      needs: ["0.1"],
+      hook: {
+        q: "Lily puts $1,000 of her savings into a new lemonade stand, so the stand has $1,000 in cash. On the stand's books, whose money is that $1,000?",
+        o: ["Nobody's: it's just cash", "Lily's: it's her equity, the owner's share", "The bank's"],
+        ans: 1,
+        reveal: "Every dollar a business has came from somewhere: from its owners (equity) or from lenders (liabilities). Cash $1,000 = Lily's equity $1,000. That's the accounting equation."
+      },
+      cards: [
+        {
+          title: "Assets = Liabilities + Equity",
+          body: "Assets are what a business owns or controls: cash, lemons, a cart. Liabilities are what it owes to others: a loan, unpaid bills. Equity is the owners' share: the money they put in plus profits kept in the business. The accounting equation says Assets = Liabilities + Equity, because everything the business has was paid for either with borrowed money or with the owners' money.",
+          scenario: "Lily's stand: cash $1,000 = her equity $1,000. If she also borrows $200 from her uncle, cash is $1,200 = liabilities $200 + equity $1,000.",
+          source: "SEC, Beginners' Guide to Financial Statements (the balance sheet: what a company owns and owes at a point in time)"
+        },
+        {
+          title: "Why it always balances",
+          body: "Every transaction changes at least two amounts, so the equation stays true. Buy $300 of lemons on credit: assets rise $300 (the lemons) and liabilities rise $300 (money owed to the grocer). Pay the grocer: cash falls $300 and the debt falls $300. The balance sheet lists assets, liabilities and equity at one moment. It balances because of how the equation works, not because accountants force it.",
+          scenario: "Like a scale that stays level: whatever is added on one side, a matching amount goes somewhere else."
+        }
+      ],
+      practice: [
+        { q: "Which is an asset of Lily's stand?", o: [
+          { t: "The cash in its cash box", ok: true, why: "Right. Cash is something the stand owns." },
+          { t: "The $300 it owes the grocer", why: "Money owed is a liability." },
+          { t: "Lily's ownership stake", why: "The owner's share is equity." } ] },
+        { q: "A business has assets of $1,500 and liabilities of $300. What is its equity?", o: [
+          { t: "$1,200", ok: true, why: "Right. Equity = assets − liabilities = $1,500 − $300." },
+          { t: "$1,800", why: "That adds them; equity is assets minus liabilities." },
+          { t: "$300", why: "That's the liabilities." } ] },
+        { q: "Lily's stand buys $300 of lemons on credit. What happens?", o: [
+          { t: "Assets and liabilities both rise by $300", ok: true, why: "Right. Lemons in, and $300 owed to the grocer." },
+          { t: "Assets rise and equity falls", why: "Buying on credit adds a debt, not a loss for the owner." },
+          { t: "Nothing changes until the grocer is paid", why: "The stand has the lemons and owes the money right away." } ] }
+      ],
+      explain: {
+        prompt: "Explain the accounting equation and why it always balances.",
+        model: "Assets = Liabilities + Equity: what a business owns equals what it owes to lenders plus the owners' share. Everything it has was paid for with borrowed money or the owners' money, and every transaction changes the two sides by the same amount, so it always balances.",
+        checklist: ["Assets = Liabilities + Equity", "Everything was funded by lenders or owners", "Each transaction keeps both sides equal"]
+      },
+      mastery: [
+        { q: "A business has assets of $5,000 and equity of $3,500. What are its liabilities?", o: [
+          { t: "$1,500", ok: true, why: "Right. Liabilities = assets − equity." },
+          { t: "$8,500", why: "That adds them; liabilities are assets minus equity." },
+          { t: "$3,500", why: "That's the equity." } ] },
+        { q: "Lily pays the grocer the $300 she owes. What happens?", o: [
+          { t: "Cash and liabilities both fall by $300", ok: true, why: "Right. Less cash, and no more debt to the grocer." },
+          { t: "Cash falls and equity rises", why: "Paying a debt doesn't add to the owner's share." },
+          { t: "Liabilities rise", why: "Paying a bill reduces what's owed." } ] },
+        { q: "Why does the balance sheet always balance?", o: [
+          { t: "Every transaction changes the two sides of the equation by the same amount", ok: true, why: "Right. It's built into the equation." },
+          { t: "Accountants adjust the numbers until it does", why: "That's the misconception this lesson fixes." },
+          { t: "Because assets always equal cash", why: "Assets include much more than cash." } ] },
+        { q: "What is equity?", o: [
+          { t: "The owners' share: assets minus liabilities", ok: true, why: "Right. What's left for the owners." },
+          { t: "The company's cash", why: "Cash is an asset." },
+          { t: "Money owed to the bank", why: "That's a liability." } ] }
+      ]
+    },
+
+    {
+      id: "2.2",
+      title: "Assets, liabilities and equity",
+      needs: ["2.1"],
+      hook: {
+        q: "Lily's stand owns a $400 cart she'll use for years and $50 of lemons she'll use this week. Should the balance sheet list them the same way?",
+        o: ["Yes: they're both just things she owns", "No: both are assets, but the lemons are current and the cart is long-term", "Neither belongs on the balance sheet"],
+        ans: 1,
+        reveal: "Both are assets, but balance sheets split them by time. Current assets turn into cash or get used up within a year; long-term assets last longer. Liabilities are split the same way."
+      },
+      cards: [
+        {
+          title: "Sorting the balance sheet",
+          body: "Assets are things the business owns or controls that should bring future benefit: cash, inventory (goods to sell), money customers owe it (receivables) and equipment. Liabilities are amounts it owes: unpaid bills to suppliers (payables), wages owed and loans. Equity is the owners' share: money they put in plus profits kept in the business (retained earnings). Not everything valuable is an asset on the books: a loyal following the business built itself, or a talented employee, isn't recorded.",
+          scenario: "Lily's cash box, lemons and cart are assets; the $300 she owes the grocer is a liability; her $1,000 plus profits kept in the stand is equity.",
+          source: "SEC, Beginners' Guide to Financial Statements"
+        },
+        {
+          title: "Current vs long-term",
+          body: "Balance sheets split assets and liabilities by time. Current assets are expected to become cash or be used up within a year: cash, receivables, inventory. Long-term assets last longer, like equipment and buildings. Current liabilities are due within a year, like supplier bills and wages; long-term liabilities are due later, like a five-year loan. Comparing the two current groups shows whether bills coming due can be paid.",
+          scenario: "The lemons will be squeezed this week; the cart will roll for years. Next week's grocer bill is current; a five-year loan from her uncle is long-term."
+        }
+      ],
+      practice: [
+        { q: "Money customers owe the business for things it has already sold is…", o: [
+          { t: "An asset (accounts receivable)", ok: true, why: "Right. The business expects to collect it." },
+          { t: "A liability", why: "The business is owed this money; it doesn't owe it." },
+          { t: "Equity", why: "It's an amount owed to the business, not the owners' share." } ] },
+        { q: "Which is a current liability?", o: [
+          { t: "A supplier bill due next month", ok: true, why: "Right. Owed, and due within a year." },
+          { t: "A loan due in five years", why: "That's a long-term liability." },
+          { t: "A delivery van", why: "That's a long-term asset." } ] },
+        { q: "Lily's stand has a loyal following that's worth a lot to her. Is it recorded as an asset?", o: [
+          { t: "No: value the stand built up itself isn't recorded", ok: true, why: "Right. Valuable isn't the same as on the books." },
+          { t: "Yes, at whatever Lily thinks it's worth", why: "Value the stand built up itself isn't recorded, whatever Lily thinks it's worth." },
+          { t: "Yes, as a liability", why: "A following isn't something owed." } ] }
+      ],
+      explain: {
+        prompt: "Explain the difference between assets, liabilities and equity, and what makes an item \"current\".",
+        model: "Assets are what the business owns or controls, like cash, inventory and equipment. Liabilities are what it owes, like supplier bills and loans. Equity is the owners' share: the money they put in plus profits kept. Current items are turned into cash, used up or due within a year.",
+        checklist: ["Assets: what it owns or controls", "Liabilities: what it owes", "Equity: the owners' share", "Current: within a year"]
+      },
+      mastery: [
+        { q: "A bakery's oven, expected to last ten years, is…", o: [
+          { t: "A long-term asset", ok: true, why: "Right. Owned, and used for many years." },
+          { t: "A current asset", why: "Current assets are used up or turned into cash within a year." },
+          { t: "A liability", why: "The bakery owns the oven." } ] },
+        { q: "Wages the business owes its staff for last week are…", o: [
+          { t: "A current liability", ok: true, why: "Right. Owed, and due soon." },
+          { t: "A long-term asset", why: "Money owed to staff is a liability." },
+          { t: "Equity", why: "Wages owed are owed to staff, not part of the owners' share." } ] },
+        { q: "Profits the business has kept rather than paid out to its owners appear in…", o: [
+          { t: "Equity, as retained earnings", ok: true, why: "Right. Kept profits add to the owners' share." },
+          { t: "Liabilities", why: "Kept profits aren't owed to anyone outside." },
+          { t: "Nowhere on the balance sheet", why: "They're part of equity." } ] },
+        { q: "Current assets are $8,000 and current liabilities are $5,000. What does that suggest?", o: [
+          { t: "It has more coming in within a year than it owes within a year", ok: true, why: "Right. A cushion for bills coming due." },
+          { t: "It can't pay its bills", why: "Its current assets exceed its current liabilities." },
+          { t: "It has no long-term debt", why: "These figures say nothing about long-term debt." } ] }
+      ]
+    },
+
+    {
+      id: "2.3",
+      title: "The income statement",
+      needs: ["2.1"],
+      hook: {
+        q: "Lily sells $500 of lemonade. The lemons cost her $300. How much did the stand make?",
+        o: ["$500: that's what came in", "$200: sales minus the cost of the lemons", "$800"],
+        ans: 1,
+        reveal: "$500 is revenue: everything the stand sold. Profit is what's left after costs: $500 − $300 = $200. The income statement walks down from one to the other."
+      },
+      cards: [
+        {
+          title: "From revenue to profit",
+          body: "The income statement shows how a business performed over a period, such as a year or a quarter. It starts with revenue (sales), subtracts the cost of the goods sold to reach gross profit, then subtracts operating costs such as wages and rent to reach operating profit. After interest and taxes comes net income, the \"bottom line\". Revenue is not profit: a company can sell a lot and still lose money.",
+          scenario: "Lily: revenue $500, minus lemons $300 = gross profit $200. She paid a friend $50 to help, so operating profit is $150.",
+          source: "SEC, Beginners' Guide to Financial Statements"
+        },
+        {
+          title: "Down to the bottom line",
+          body: "Below operating profit, the business subtracts interest on its loans and then income taxes; what's left is net income. Net income kept in the business adds to equity on the balance sheet, as retained earnings. Unlike the balance sheet, a snapshot at one moment, the income statement covers a stretch of time, more like a video of the year.",
+          scenario: "Lily's stand: operating profit $150, interest on her uncle's loan $10, tax $35, so net income is $105, and her equity grows by $105."
+        }
+      ],
+      practice: [
+        { q: "What's at the very top of an income statement?", o: [
+          { t: "Revenue", ok: true, why: "Right. Sales come first; costs are taken off below." },
+          { t: "Net income", why: "Net income is the bottom line." },
+          { t: "Cash", why: "Cash is on the balance sheet and the cash flow statement." } ] },
+        { q: "Revenue is $800 and the cost of goods sold is $500. What's gross profit?", o: [
+          { t: "$300", ok: true, why: "Right. $800 − $500." },
+          { t: "$1,300", why: "That adds them; gross profit is revenue minus the cost of goods sold." },
+          { t: "$800", why: "That's revenue." } ] },
+        { q: "Which is true?", o: [
+          { t: "A company can have high revenue and still lose money", ok: true, why: "Right. If costs are higher than sales." },
+          { t: "Revenue is the same as profit", why: "Profit is what's left after costs." },
+          { t: "Net income is at the top of the income statement", why: "It's at the bottom." } ] }
+      ],
+      explain: {
+        prompt: "Explain how an income statement gets from revenue to net income.",
+        model: "It starts with revenue, the sales for the period. It subtracts the cost of the goods sold to get gross profit, then operating costs like wages and rent to get operating profit, then interest and taxes. What's left is net income, the bottom line. Revenue isn't profit until all the costs are taken off.",
+        checklist: ["Starts with revenue (sales)", "Subtracts costs step by step", "Ends with net income, the bottom line"]
+      },
+      mastery: [
+        { q: "Revenue is $1,000, the cost of goods sold is $600, and wages and rent are $250. What's operating profit?", o: [
+          { t: "$150", ok: true, why: "Right. $1,000 − $600 − $250." },
+          { t: "$400", why: "That's gross profit; operating costs come off too." },
+          { t: "$1,850", why: "That adds everything; costs are subtracted." } ] },
+        { q: "Operating profit is $150, interest is $10 and taxes are $35. What's net income?", o: [
+          { t: "$105", ok: true, why: "Right. $150 − $10 − $35." },
+          { t: "$150", why: "Interest and taxes still come off." },
+          { t: "$195", why: "Interest and taxes are subtracted, not added." } ] },
+        { q: "Where does net income kept in the business end up on the balance sheet?", o: [
+          { t: "In equity, as retained earnings", ok: true, why: "Right. It grows the owners' share." },
+          { t: "In liabilities", why: "Kept profit isn't owed to anyone outside." },
+          { t: "Nowhere", why: "It adds to equity." } ] },
+        { q: "How is the income statement different from the balance sheet?", o: [
+          { t: "It covers a period of time; the balance sheet is a snapshot at one moment", ok: true, why: "Right. A video versus a photo." },
+          { t: "They're the same report", why: "They show different things." },
+          { t: "The income statement only shows cash", why: "It shows revenue and costs, which aren't the same as cash." } ] }
+      ]
+    },
+
+    {
+      id: "2.4",
+      title: "Accrual accounting",
+      needs: ["2.3"],
+      hook: {
+        q: "Lily sells $100 of lemonade to the school PTA in June, but the PTA pays in July. In which month does the stand count the $100 as revenue?",
+        o: ["July, when the cash arrives", "June, when the lemonade was sold", "Never, because it was on credit"],
+        ans: 1,
+        reveal: "Under accrual accounting, revenue counts when it's earned, when the lemonade is delivered, not when the cash arrives. June gets the $100 of revenue; until July the stand has a $100 receivable."
+      },
+      cards: [
+        {
+          title: "Earned, not received",
+          body: "Accrual accounting records revenue when it's earned (the goods or service are delivered) and costs when they're incurred to earn it, whenever the cash moves. A sale on credit is revenue now, plus an asset called accounts receivable until the customer pays. Lemons used this month are a cost this month, even if the grocer is paid next month; until then the bill is accounts payable. Companies reporting under U.S. accounting rules (GAAP) use accrual accounting.",
+          scenario: "Lily's June: revenue $500 (including $100 the PTA pays in July), cost of lemons $300 (the grocer is paid in July), so June's profit is $200.",
+          source: "FASB Conceptual Framework (Concepts Statement No. 8); SEC, Beginners' Guide to Financial Statements"
+        },
+        {
+          title: "Profit isn't cash",
+          body: "Because of accruals, profit and cash can differ a lot in the short run. In June, Lily's stand earned $200 of profit while collecting $400 in cash and still owing the grocer $300. In July it pays the grocer and collects from the PTA, so cash falls $200. Over the two months cash is up $200, matching the profit. Counting only cash in and out is simpler but can make a business look better or worse than it is in any one month.",
+          scenario: "A gym that sells a one-year membership in January has all the cash in January, but earns it month by month through the year."
+        }
+      ],
+      practice: [
+        { q: "Under accrual accounting, when is revenue recorded?", o: [
+          { t: "When it's earned, as the goods or services are delivered", ok: true, why: "Right. Not when the cash happens to arrive." },
+          { t: "When the cash arrives", why: "That's cash-basis accounting." },
+          { t: "Only at the end of each year", why: "It's recorded in the period it's earned." } ] },
+        { q: "A customer buys on credit. Until they pay, the business records…", o: [
+          { t: "Accounts receivable, an asset", ok: true, why: "Right. Money it expects to collect." },
+          { t: "Nothing at all", why: "The sale and the amount owed are both recorded." },
+          { t: "A liability", why: "The customer owes the business, not the other way round." } ] },
+        { q: "Lemons are used in June but paid for in July. When is their cost recorded?", o: [
+          { t: "June, when they were used to make the sales", ok: true, why: "Right. Costs match the revenue they helped earn." },
+          { t: "July, when they're paid for", why: "That's cash-basis timing." },
+          { t: "Never", why: "The cost is real; it's recorded when incurred." } ] }
+      ],
+      explain: {
+        prompt: "Explain accrual accounting and why profit isn't the same as cash.",
+        model: "Accrual accounting records revenue when it's earned and costs when they're incurred, not when cash changes hands. So a sale on credit counts as revenue now even though the cash comes later, and the profit in a period can be very different from the cash that came in.",
+        checklist: ["Revenue counts when earned, not when cash arrives", "Costs count when incurred to earn it", "So profit and cash can differ"]
+      },
+      mastery: [
+        { q: "A gym sells a $1,200 one-year membership on 1 January, paid up front. How much revenue does it record in January?", o: [
+          { t: "$100: it's earned month by month", ok: true, why: "Right. $1,200 ÷ 12 months." },
+          { t: "$1,200: the cash arrived in January", why: "Cash arrived, but the service is delivered over the year." },
+          { t: "$0", why: "One month of the service was delivered in January." } ] },
+        { q: "Until the gym provides the months it was paid for, the unearned cash is…", o: [
+          { t: "A liability: it still owes the service (deferred revenue)", ok: true, why: "Right. It shrinks as each month is delivered." },
+          { t: "Revenue", why: "It isn't earned yet." },
+          { t: "Equity", why: "It's owed to the members as service." } ] },
+        { q: "A business reports a big profit, but its cash fell. Can both be true?", o: [
+          { t: "Yes: sales on credit and other timing gaps can make profit and cash differ", ok: true, why: "Right. Profit isn't cash." },
+          { t: "No: profit always equals the change in cash", why: "Accruals make them differ." },
+          { t: "Only if there's fraud", why: "Timing differences are normal." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Profit is the cash I made.\"", ok: true, why: "Right. Profit and cash can differ because of timing." },
+          { t: "\"Revenue counts when it's earned.\"", why: "That's true under accrual accounting." },
+          { t: "\"A sale on credit creates a receivable.\"", why: "That's true." } ] }
+      ]
     }
   ],
 
   // The order the path shows, and the stall game that unlocks after skill 1.4.
-  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]
+  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4"]
 };

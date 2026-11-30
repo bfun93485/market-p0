@@ -26,12 +26,14 @@ window.P0Grader = (function () {
     "pension", "retail", "makers", "sectors", "industry", "industries", "different", "investment", "investments", "basket", "nobody",
     "constantly", "latest", "stockholders", "shareholders", "bondholders", "guaranteed", "outstanding",
     "liquidity", "liquid", "principal", "commission", "counterparty", "national", "slippage", "immediately", "instantly", "exchanges", "execute", "executed",
-    "settlement", "proprietary", "underwriting", "salespeople", "salesperson", "research", "circuit", "breakers", "business", "clearinghouse"];
+    "settlement", "proprietary", "underwriting", "salespeople", "salesperson", "research", "circuit", "breakers", "business", "clearinghouse",
+    "accrual", "accounting", "liabilities", "liability", "receivable", "receivables", "revenue", "expenses", "incurred", "retained", "statement"];
   var VOCAB_SET = {};
   VOCAB.forEach(function (w) { VOCAB_SET[w] = true; });
   // Correctly spelled common words that sit one edit away from a key word and must be left alone.
   var KEEP = { traded: 1, shared: 1, marked: 1, priced: 1, landing: 1, dividing: 1, bidding: 1, another: 1, holdings: 1, trader: 1,
-    makers: 1, seller: 1, buyer: 1, spreads: 1, bonded: 1, sector: 1, supplies: 1, demands: 1, settled: 1, settles: 1, researched: 1 };
+    makers: 1, seller: 1, buyer: 1, spreads: 1, bonded: 1, sector: 1, supplies: 1, demands: 1, settled: 1, settles: 1, researched: 1,
+    balanced: 1, balances: 1, accrued: 1, accrue: 1, accrues: 1, statements: 1, expense: 1, revenues: 1, liable: 1, remained: 1, reliability: 1, counting: 1 };
 
   function editDistance(a, b) { // Damerau-Levenshtein (optimal string alignment)
     var d = [], i, j;

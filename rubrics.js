@@ -452,5 +452,124 @@ window.P0_RUBRICS = {
       { say: "Markets can be stopped: big falls trigger market-wide pauses, and single stocks pause too.",
         patterns: [/\b(market|trading)\b[^.;]{0,15}\bnever (stops|halts|pauses)\b/i] }
     ]
+  },
+  "2.1": {
+    min: 2,
+    concepts: [
+      { label: "Assets = Liabilities + Equity", hint: "What's the equation that links assets, liabilities and equity?",
+        any: [/\bassets?\b[\s\S]{0,12}(=|equals?|is equal to|are equal to|is the same as)\s*(the )?(total )?liabilit(y|ies)\b[\s\S]{0,6}(\+|plus|and)\s*(the )?(owners?'?s?\s*|shareholders?'?\s*|stockholders?'?\s*)?equity\b/i,
+          /\ba\s*=\s*l\s*\+\s*e\b/i,
+          /\bliabilit(y|ies)\b[\s\S]{0,6}(\+|plus|and)\s*(owners?'?s?\s*)?equity\b[\s\S]{0,15}(=|equals?|equal)\s*(the )?(total )?assets?\b/i,
+          /\b(own|owns|owned)\b[\s\S]{0,15}(=|equals?)[\s\S]{0,15}\b(owe|owes|owed)\b[\s\S]{0,10}(\+|plus|and)[\s\S]{0,30}\b(owners?|yours|equity)\b/i,
+          /\b(own|owns|owned|assets?)\b[\s\S]{0,20}(=|equals?|equal to)[\s\S]{0,20}\b(debts?|liabilit\w*|owe\w*)\b[\s\S]{0,10}(\+|plus|and)[\s\S]{0,25}\b(owners?|equity|stake)\b/i] },
+      { label: "Everything was funded by lenders or owners", hint: "Where did the money for everything the business has come from?",
+        any: [/\b(paid for|paid with|paid by|paid using|funded|financed|bought|came from|comes from|provided)\b[\s\S]{0,40}\b(borrow\w*|debt|loans?|lenders?|liabilit\w*|creditors?)\b[\s\S]{0,30}\b(owners?|equity|shareholders?|investors?)\b/i,
+          /\b(every|each)\s+(dollar|asset|thing)\b[\s\S]{0,40}\b(liabilit\w*|debt|lenders?|borrow\w*)\b[\s\S]{0,20}\b(equity|owners?)\b/i] },
+      { label: "Each transaction keeps both sides equal", hint: "What happens to the two sides of the equation when a transaction happens?",
+        any: [/\b(every|each|any)\s+(transactions?|changes?|trades?|deals?)\b[\s\S]{0,60}\b(both sides|two (sides|things|accounts|amounts|places)|same amount|equally|balanced?|matched|match|equal)\b/i,
+          /\btransactions\b[\s\S]{0,40}\b(both sides|same amount|equally|balanced?)\b/i,
+          /\bboth\b[\s\S]{0,30}\b(go up|goes up|rise|rises|increase|increases|fall|falls|go down|decrease|decreases|change)\b/i,
+          /\bassets?\b[\s\S]{0,15}\band\b[\s\S]{0,5}\bliabilit\w*\b[\s\S]{0,10}\b(both )?(rise|go up|increase|fall|drop)\w*/i,
+          /\b(like a|a) (scale|seesaw|balance)\b/i, /\bboth sides\b[\s\S]{0,20}\b(equal|balanced?|match|same)\b/i,
+          /\b(cash|assets?)\b[\s\S]{0,25}\b(goes up|go up|rises?|increases?)\b[\s\S]{0,30}\b(liabilit\w*|debts?|equity)\b[\s\S]{0,15}\b(goes up|go up|rises?|increases?)\b/i] }
+    ],
+    wrong: [
+      { say: "It balances because of how the equation works: every transaction changes both sides equally. Accountants don't force it.",
+        patterns: [/\b(accountants?|they)\b[^.;]{0,20}\b(force|forces|forced|adjust|adjusts|fudge|fudges|plug|plugs|make it)\b/i] },
+      { say: "That's the income statement (revenue minus costs). The accounting equation is Assets = Liabilities + Equity.",
+        patterns: [/(=|equals?)\s*(revenue|profits?|income|spending)\b/i, /\b(revenue|income)\b[^.;]{0,10}(=|equals?)/i] },
+      { say: "It's a plus, not a minus: Assets = Liabilities + Equity.",
+        patterns: [/\bassets?\b[^.;]{0,12}(=|equals?)[^.;]{0,12}\bliabilit\w*\s*(-|minus)\s*equity\b/i] },
+      { say: "Equity is the owners' share; money owed to a bank is a liability.",
+        patterns: [/\bequity\b[^.;]{0,25}\b(owes|owed|debt|loan|bank)\b/i] }
+    ]
+  },
+  "2.2": {
+    min: 3, need: [[0], [1]],
+    concepts: [
+      { label: "Assets: what it owns or controls", hint: "What counts as an asset?",
+        any: [/\bassets?\b[^.;]{0,40}\b(own|owns|owned|control|controls|controlled|has|have|resources?|things|stuff)\b/i,
+          /\b(own|owns|owned|things owned)\b[^.;]{0,25}\b(are|is|=)\s*(an )?assets?\b/i,
+          /\bassets?\b[^.;]{0,30}\b(cash|inventory|equipment|receivables?)\b/i,
+          /\b(cash|inventory|equipment|receivables?)\b[^.;]{0,40}\b(are|is)\s*(an )?assets?\b/i,
+          /\bown(ed)?\b[^.;]{0,20}\bowe(d)?\b[^.;]{0,20}\bowners?\b/i] },
+      { label: "Liabilities: what it owes", hint: "What counts as a liability?",
+        any: [/\bliabilit\w*\b[^.;]{0,40}\b(owe|owes|owed|debts?|loans?|bills?|payables?|borrow\w*)\b/i,
+          /\b(owe|owes|owed|debts?|loans?|bills?)\b[^.;]{0,30}\b(are|is|=)\s*(a )?liabilit\w*/i,
+          /\bown(ed)?\b[^.;]{0,20}\bowe(d)?\b[^.;]{0,20}\bowners?\b/i] },
+      { label: "Equity: the owners' share", hint: "Whose share of the business is equity?",
+        any: [/\bequity\b[^.;]{0,40}\b(owners?|owner'?s|shareholders?|stockholders?|investors?|retained|kept|left over|what'?s left|stake|claim|investment)\b/i,
+          /\b(owners?|owner'?s|shareholders?)\b[^.;]{0,30}\b(is|=|are)\s*(the )?equity\b/i,
+          /\b(investment|money put in|capital)\b[^.;]{0,15}\b(is|=|are)\s*(the )?equity\b/i, /\bretained earnings\b/i,
+          /\bown(ed)?\b[^.;]{0,20}\bowe(d)?\b[^.;]{0,20}\bowners?\b/i] },
+      { label: "Current: within a year", hint: "What makes an asset or a liability \"current\"?",
+        any: [/\bcurrent\b[^.;]{0,60}\b(within|under|less than|inside|in)\s+(a|one|1|the next|12)\s*(year|yr|months?)\b/i,
+          /\bcurrent\b[^.;]{0,40}\b(short[- ]term|this week|soon|next few months)\b/i,
+          /\b(within|under|less than)\s+(a|one|1|the next|12)\s*(year|months)\b/i] }
+    ],
+    wrong: [
+      { say: "It's the other way round: assets are what the business owns; liabilities are what it owes.",
+        patterns: [/\bassets?\s+(are|is|=|means?)\b[^.;,]{0,20}\b(owe|owed|debts?)\b/i, /\bliabilit\w*\s+(are|is|=|means?)\b[^.;,]{0,20}\b(own|owns|owned)\b/i] },
+      { say: "Equity is the owners' share. Money owed to suppliers or banks is a liability, and cash is an asset.",
+        patterns: [/\bequity\b[^.;]{0,25}\b(owes?|owed|suppliers?|bank|cash)\b/i] },
+      { say: "Valuable isn't the same as on the books: a reputation or brand a business built itself, or its employees, isn't recorded as an asset.",
+        patterns: [/\b(reputation|employees?|staff|brand|loyal\w*)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,40}\b(is|are|counts?|count as|counted)\b(?:(?!not\b|n't)[^.;]){0,15}\bassets?\b/i,
+          /\bassets?\b[^.;]{0,40}\b(including|like|such as)\b[^.;]{0,20}\b(reputation|employees|brand)\b/i] },
+      { say: "Both assets and liabilities can be current (within a year) or long-term.",
+        patterns: [/\bassets?\b[^.;]{0,15}\b(are|is)\s+(always\s+)?long[- ]term\b[^.;]{0,30}\bliabilit\w*\b[^.;]{0,15}\bshort[- ]term\b/i] }
+    ]
+  },
+  "2.3": {
+    min: 3,
+    concepts: [
+      { label: "Starts with revenue (sales)", hint: "What's at the top of the income statement?",
+        any: [/\b(revenue|revenues|sales|top line|turnover)\b/i] },
+      { label: "Subtracts costs step by step", hint: "What gets taken away on the way down?",
+        any: [/\b(subtract\w*|minus|take (away|off)|takes (away|off)|taking (away|off)|deduct\w*|less|remove\w*)\b[^.]{0,40}\b(costs?|expenses?|cogs|cost of (goods|sales)|wages|rent|interest|tax\w*|lemons)\b/i,
+          /\b(costs?|expenses?|cogs)\b[^.;]{0,30}\b(are |is |get )?(subtracted|taken (off|away)|deducted|removed)\b/i,
+          /\bgross profits?\b[\s\S]{0,80}\b(operating|interest|tax)/i] },
+      { label: "Ends with net income, the bottom line", hint: "What's left at the very bottom?",
+        any: [/\bnet (income|profits?|earnings)\b/i, /\bbottom line\b/i, /\b(profits?|what'?s left)\b[^.;]{0,25}\bat the (end|bottom)\b/i] }
+    ],
+    wrong: [
+      { say: "Revenue isn't profit: net income is what's left after all the costs.",
+        patterns: [/\b(revenue|sales)\b(?:(?!not\b|n't|\bno\b|never|until|minus|less\b|-)[^.;]){0,15}\b(is|=|equals|same as|same thing as)\b(?:(?!not\b|n't|gross)[^.;]){0,15}\b(profits?|net income)\b/i,
+          /\bnet income\b[^.;]{0,15}\b(is|=|equals)\b[^.;]{0,20}\b(total (amount of )?)?(sales|revenue)\b/i] },
+      { say: "Revenue is at the top; net income is the bottom line.",
+        patterns: [/\b(starts?|begins?|top)\b[^.;]{0,20}\bnet income\b/i, /\bnet income\b[^.;]{0,20}\b(at the top|first)\b/i] },
+      { say: "The income statement shows revenue and costs over a period. Cash, and what a company owns and owes, are on other statements.",
+        patterns: [/\b(shows|lists|adds up|is)\b[^.;]{0,25}\b(cash|what (the company|it) owns|owns and owes)\b/i] }
+    ]
+  },
+  "2.4": {
+    min: 2, need: [[0], [1, 2]],
+    concepts: [
+      { label: "Revenue counts when earned, not when cash arrives", hint: "When does a sale count as revenue under accrual accounting?",
+        any: [/\b(revenue|sales?|income)\b[^.;]{0,60}\b(when|once|as)\b[^.;]{0,15}\b(earned|delivered|deliver|provided|made|sold)\b/i,
+          /\b(earned|delivered|deliver)\b[^.;]{0,40}\b(not|rather than|instead of|regardless of|even if|even though|before)\b[^.;]{0,30}\b(cash|paid|pays|payment|money)\b/i,
+          /\b(count|counts|record\w*|recogni[sz]\w*|book\w*)\b[^.;]{0,25}\b(sale|revenue)\b[^.;]{0,40}\b(when|even (if|though))\b/i,
+          /\bmonth by month\b/i, /\bcredit sale\b[^.;]{0,25}\b(is |counts as )?revenue\b/i,
+          /\b(period|month|year)\b[^.;]{0,25}\b(belong|belongs|earned)\b/i,
+          /\bnot (when|the day|the moment|at the time)\b[^.;]{0,20}\b(cash|money|payment|paid)\b/i] },
+      { label: "Costs count when incurred to earn it", hint: "When does a cost count under accrual accounting?",
+        any: [/\b(costs?|expenses?)\b[^.;]{0,40}\b(when|as)\b[^.;]{0,20}\b(incurred|use|used|consumed|happen|occur|earn)\w*/i,
+          /\b(costs?|expenses?)\b[^.;]{0,40}\b(even if|even though|before|regardless of)\b[^.;]{0,30}\b(paid|pay|payment|cash)\b/i,
+          /\bmatch\w*\b[^.;]{0,40}\b(costs?|expenses?|revenue)\b/i, /\bincurred\b/i] },
+      { label: "So profit and cash can differ", hint: "Why can a company's profit and its cash be different?",
+        any: [/\bprofits?\b[^.;]{0,40}\b(differ\w*|different|isn'?t|not the same|doesn'?t (always )?match|don'?t (always )?match|can be (bigger|higher|lower|smaller))\b/i,
+          /\b(profits?|revenue|income)\b[^.;]{0,30}\band\b[^.;]{0,10}\bcash\b[^.;]{0,40}\b(differ\w*|different|don'?t|aren'?t|not the same|timing)\b/i,
+          /\bcash\b[^.;]{0,10}\band\b[^.;]{0,10}\b(profits?|revenue|income)\b[^.;]{0,40}\b(differ\w*|different|don'?t|aren'?t|not the same)\b/i,
+          /\b(profits?|profitable)\b[^.;]{0,60}\bcash\b[^.;]{0,20}\b(goes down|falls?|fell|drops?|lower|little|less|low)\b/i,
+          /\b(profits?|profitable)\b[^.;]{0,40}\b(little|no|short of|low|less|run out of)\s+(cash|money)\b/i,
+          /\b(higher|bigger|larger|more|lower|smaller|less) than the cash\b/i, /\btiming (gap|difference)/i] }
+    ],
+    wrong: [
+      { say: "That's cash-basis thinking. Under accrual accounting, revenue counts when it's earned, even if the cash comes later.",
+        patterns: [/\bwhen (the )?(cash|money|payment)\b[^.;]{0,15}\b(arrives?|comes? in|hits|is received|is paid|lands)\b/i,
+          /\b(count|counts|record|records|recording)\b[^.;]{0,20}\b(money|cash)\b[^.;]{0,10}\bwhen\b[^.;]{0,20}\b(hits|arrives|comes in|received)\b/i] },
+      { say: "Profit isn't the cash you made: revenue counts when earned and costs when incurred, so they can differ.",
+        patterns: [/\bprofits?\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,20}\b(is|=|equals|same as)\b(?:(?!not\b|n't|higher|bigger|larger|lower|smaller|more|less|differ)[^.;]){0,25}\bcash\b/i,
+          /\b(revenue|profits?)\b[^.;]{0,15}\band\b[^.;]{0,10}\bcash\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,15}\b(always|are) (the )?same\b/i] }
+    ]
   }
 };

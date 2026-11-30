@@ -26,17 +26,20 @@
     { name: "Desk Head", xp: 2200, art: "crown" }
   ];
   var SKILL_ART = { "0.1": "label", "0.2": "pizza", "0.3": "rocket", "0.4": "building", "0.5": "scroll", "0.6": "banknote", "0.7": "basket", "1.1": "ticket", "1.2": "crown", "1.3": "memo", "1.4": "apple", "stall": "store",
-    "1.5": "briefcase", "1.6": "barchart", "1.7": "bank", "1.8": "people", "1.9": "package", "1.10": "noentry" };
+    "1.5": "briefcase", "1.6": "barchart", "1.7": "bank", "1.8": "people", "1.9": "package", "1.10": "noentry",
+    "2.1": "scale", "2.2": "harvest", "2.3": "moneybag", "2.4": "juicebox" };
   var CARD_ART = {
     "0.1": ["puzzle", "ticket"], "0.2": ["numbers", "pizza"], "0.3": ["rocket", "tshirt"], "0.4": ["building", "people"], "0.5": ["scroll", "lemon"],
     "0.6": ["banknote", "juicebox"], "0.7": ["scale", "umbrella"], "1.1": ["ticket", "ticket"], "1.2": ["ticket", "shield"], "1.3": ["bolt", "lock"], "1.4": ["apple", "snowflake"],
     "1.5": ["people", "package"], "1.6": ["people", "chartup"], "1.7": ["scale", "store"], "1.8": ["people", "news"],
-    "1.9": ["sunrise", "shield"], "1.10": ["umbrella", "bolt"]
+    "1.9": ["sunrise", "shield"], "1.10": ["umbrella", "bolt"], "2.1": ["lemon", "scale"], "2.2": ["harvest", "sunrise"],
+    "2.3": ["numbers", "moneybag"], "2.4": ["juicebox", "banknote"]
   };
   var UNITS = [
     { n: 1, title: "Market basics", sub: "How stocks, prices and markets work", cls: "u1", art: "building", ids: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"] },
     { n: 2, title: "The trading desk", sub: "Quotes, orders and how market makers earn", cls: "u2", art: "store", ids: ["1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6"] },
-    { n: 3, title: "How the market is run", sub: "Desk roles, the Volcker Rule, settlement and circuit breakers", cls: "u3", art: "bank", ids: ["1.7", "1.8", "1.9", "1.10"] }
+    { n: 3, title: "How the market is run", sub: "Desk roles, the Volcker Rule, settlement and circuit breakers", cls: "u3", art: "bank", ids: ["1.7", "1.8", "1.9", "1.10"] },
+    { n: 4, title: "Financial statements", sub: "What a business owns, owes and earns", cls: "u4", art: "lemon", ids: ["2.1", "2.2", "2.3", "2.4"] }
   ];
   var ZIG = [0, 58, 86, 58, 0, -58, -86, -58];
   var PRAISE = ["Nailed it!", "Sharp!", "Spot on!", "Exactly right!", "You've got it!", "Nice read!"];
@@ -118,6 +121,32 @@
       return '<div class="diagram"><p class="label">Market-wide circuit breakers</p>' +
         row(1, "7%", 35, "15-minute pause (until 3:25 p.m.)") + row(2, "13%", 65, "Another 15-minute pause (until 3:25 p.m.)") + row(3, "20%", 100, "Closed for the rest of the day") +
         '<p class="small">Measured from the previous day\'s close.</p></div>';
+    },
+    "2.1:1": function () {
+      return '<div class="diagram"><p class="label">Lily\'s balance sheet, after buying lemons on credit</p><div class="dg-two num">' +
+        "<div><b>Assets</b><ul><li>Cash $1,000</li><li>Lemons $300</li></ul><b>Total $1,300</b></div>" +
+        "<div><b>Liabilities + Equity</b><ul><li>Owed to the grocer $300</li><li>Lily's equity $1,000</li></ul><b>Total $1,300</b></div>" +
+        '</div><p class="small" style="margin-top:8px">The lemons added $300 to each side, so it still balances.</p></div>';
+    },
+    "2.2:1": function () {
+      return '<div class="diagram"><p class="label">Split by time: within a year, or longer</p><div class="dg-two">' +
+        "<div><b>Current assets</b><br><span class=\"small\">Cash, receivables, inventory</span></div>" +
+        "<div><b>Long-term assets</b><br><span class=\"small\">Equipment, buildings, bought patents</span></div>" +
+        "<div><b>Current liabilities</b><br><span class=\"small\">Supplier bills, wages owed, taxes due</span></div>" +
+        "<div><b>Long-term liabilities</b><br><span class=\"small\">Loans and bonds due after a year</span></div>" +
+        "</div></div>";
+    },
+    "2.3:0": function () {
+      function row(name, v, w, note) { return '<div class="dg-row"><span><b>' + name + '</b><br><span class="small">' + note + '</span></span><div><div class="dg-bar" style="width:' + w + '%"></div><span class="small num">' + v + "</span></div></div>"; }
+      return '<div class="diagram"><p class="label">Lily\'s June, top line to bottom line</p>' +
+        row("Revenue", "$500", 100, "Lemonade sold") + row("Gross profit", "$200", 40, "− lemons $300") +
+        row("Operating profit", "$150", 30, "− helper $50") + row("Net income", "$105", 21, "− interest $10, tax $35") + "</div>";
+    },
+    "2.4:1": function () {
+      return '<div class="diagram"><p class="label">Same two months, profit vs cash</p><div class="dg-two num">' +
+        "<div><b>Profit (accrual)</b><ul><li>June: $500 sales − $300 lemons = <b>$200</b></li><li>July: nothing new earned = <b>$0</b></li><li>Total: <b>$200</b></li></ul></div>" +
+        "<div><b>Cash</b><ul><li>June: +$400 collected</li><li>July: −$300 to grocer, +$100 from PTA = −$200</li><li>Total: <b>+$200</b></li></ul></div>" +
+        '</div><p class="small" style="margin-top:8px">Over both months they match; in any one month they don\'t.</p></div>';
     },
     "1.4:0": function () {
       return '<div class="diagram"><p class="label">The market maker\'s round trip</p><div class="dg-flow">' +
