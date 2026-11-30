@@ -683,5 +683,127 @@ window.P0_RUBRICS = {
         patterns: [/\bbalance sheet\b[^.;]{0,15}\b(is|=)\b[^.;]{0,15}\b(just|the same as)\b[^.;]{0,15}\b(income statement|cash flow)/i,
           /\bcash flow( statement)?\b[^.;]{0,15}\b(is|=)\b[^.;]{0,10}\bthe same\b/i, /\brevenue\b[^.;]{0,40}\b(equals|=)\b[^.;]{0,20}\bcash\b/i] }
     ]
+  },
+  "2.9": {
+    min: 2, need: [[0], [2]],
+    concepts: [
+      { label: "Free cash flow = operating cash flow − capex", hint: "How do you get from operating cash flow to free cash flow?",
+        any: [/\b(free cash flow|fcf)\b[^.;]{0,40}\b(operating cash( flow)?|cash from operations?|operating)\b[^.;]{0,30}(minus|less|−|-|subtract\w*|after)[^.;]{0,20}\b(capex|capital expenditures?|capital spending|equipment)\b/i,
+          /\b(operating cash( flow)?|cash from operations?|operating cash)\b\s*(minus|less|−|-)\s*(capex|capital expenditures?)\b/i,
+          /\b(free cash flow|fcf)\b[^.;]{0,50}\b(left|remaining|after)\b[^.;]{0,30}\b(capex|capital expenditures?|equipment|paying for)\b/i,
+          /\b(fcf|free cash flow)\s*=\s*(operating|cash from)/i, /\bsubtracts? capex\b/i,
+          /\bafter (buying|paying for) the roaster\b[^.;]{0,30}\bfree cash flow\b/i] },
+      { label: "EBITDA = operating profit + D&A", hint: "What does EBITDA add back?",
+        any: [/\bebitda\b[^.;]{0,60}\b(depreciation|amortization|d&a|adds? back)\b/i, /\bebitda\b[^.;]{0,60}\bd\s*&\s*a\b/i,
+          /\bearnings before interest,? taxes,? depreciation\b/i, /\bebit\s*\+\s*d/i] },
+      { label: "EBITDA ignores capex, working capital, interest and tax", hint: "What real cash costs does EBITDA leave out?",
+        any: [/\bebitda\b[^.;]{0,80}\b(ignores?|ignoring|leaves? out|skips?|doesn'?t (count|include|subtract|take)|excludes?|without)\b[^.;]{0,40}\b(capex|capital|equipment|working capital|interest|tax\w*)\b/i,
+          /\bebitda\b[^.;]{0,40}\b(isn'?t|is not|not)\b[^.;]{0,10}\bcash\b/i, /\bebitda\b[^.;]{0,60}\b(burn\w*|negative free cash flow)\b/i,
+          /\b(big|high|strong|positive) ebitda\b[^.;]{0,60}\b(burn\w*|negative)\b/i, /\bebitda\b[^.;]{0,30}\boverstates?\b/i,
+          /\bebitda (was|is)\b[^.;]{0,40}\bbut\b[^.;]{0,40}\bfree cash flow\b/i] }
+    ],
+    wrong: [
+      { say: "EBITDA isn't cash: it ignores capex, working capital, interest and tax, so it's not the same as free cash flow.",
+        patterns: [/\bebitda\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,15}\b(is|=|equals)\b(?:(?!not\b|n't)[^.;]){0,15}\b(cash|the same|same as)\b/i,
+          /\bebitda\b[^.;]{0,30}\b(are|is) the same\b/i, /\bebitda\b[^.;]{0,20}\bincludes? all\b/i] },
+      { say: "Free cash flow is operating cash flow minus capital expenditure.",
+        patterns: [/\bfree cash flow\b[^.;]{0,10}\b(is|=)\b[^.;]{0,15}\b(revenue|net income plus)\b/i, /\bgovernment\b/i] },
+      { say: "EBITDA is earnings before interest, taxes, depreciation and amortization.",
+        patterns: [/\bearnings after interest\b/i] }
+    ]
+  },
+  "2.10": {
+    min: 2, need: [[0], [1]],
+    concepts: [
+      { label: "EPS = net income ÷ shares", hint: "How is earnings per share worked out?",
+        any: [/\b(eps|earnings per share)\b[^.;]{0,40}\b(net income|profits?|earnings)\b[^.;]{0,25}(divided by|÷|\/|over|per|for each|split)[^.;]{0,20}\b(shares?|share count)\b/i,
+          /\b(net income|profits?)\s*(÷|\/|over|divided by)\s*(the )?(number of )?(shares?|share count)/i,
+          /\bprofits? (for|per) (each|every|one) share\b/i, /\bhow much profits? each share\b/i, /\bprofits? per share\b/i,
+          /\bdivide net income by\b[^.;]{0,15}\bshare/i] },
+      { label: "Buybacks raise EPS; new shares dilute it", hint: "What happens to EPS when the number of shares changes?",
+        any: [/\b(buy ?backs?|buying back|bought back|repurchas\w*|fewer shares|share count (drops|falls|shrinks))\b[^.;]{0,60}\b(raises?|raised|boosts?|increases?|goes up|rises?|higher|lifts?|up)\b/i,
+          /\b(issu\w*|new|more) shares\b[^.;]{0,40}\b(dilut\w*|lowers?|falls?|reduces?|decreases?|lower)\b/i, /\bdilut\w*\b/i] },
+      { label: "EPS can rise without the business growing", hint: "Does rising EPS always mean the business grew?",
+        any: [/\b(without|even (if|though|when))\b[^.;]{0,40}\b(grow\w*|more sales|extra|profit (didn'?t|did not)|business|sales)\b/i,
+          /\b(isn'?t|not) always (real )?growth\b/i, /\bprofit is flat\b|\bflat profit\b|\bprofit didn'?t change\b/i, /\bno extra (coffee|sales)\b/i] }
+    ],
+    wrong: [
+      { say: "EPS is net income per share, not the share price or revenue.",
+        patterns: [/\b(eps|earnings per share)\b[^.;]{0,15}\b(is|=)\b[^.;]{0,10}\b(the )?(share )?price\b/i,
+          /\b(eps|earnings per share)\b[^.;]{0,10}\b(is|=)\b[^.;]{0,15}\b(total )?(revenue|sales)\b/i] },
+      { say: "It's the other way round: buybacks raise EPS (fewer shares), and issuing shares lowers it.",
+        patterns: [/\b(buy ?backs?|buying back)\b[^.;]{0,25}\b(lowers?|reduces?|decreases?|falls?)\b[^.;]{0,10}\beps\b/i,
+          /\bissu\w*\b[^.;]{0,20}\bshares\b[^.;]{0,15}\b(increases?|raises?|boosts?)\b[^.;]{0,10}\beps\b/i] },
+      { say: "EPS growth doesn't always mean business growth: share count changes EPS too.",
+        patterns: [/\beps growth\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,10}\balways\b/i, /\bnothing to do with eps\b/i] }
+    ]
+  },
+  "2.11": {
+    min: 2, need: [[0], [1, 2]],
+    concepts: [
+      { label: "Non-GAAP numbers leave out some costs", hint: "What do adjusted numbers do to a company's costs?",
+        any: [/\b(non-?gaap|adjusted)\b[^.;]{0,60}\b(leave|leaves|leaving|left|exclude\w*|strip\w*|remove\w*|ignore\w*|without|take out|takes out|add back|adds back)\b/i,
+          /\b(leave|leaves|leaving|exclude\w*|strip\w*|remove\w*)\b[^.;]{0,30}\b(costs?|expenses?|items)\b/i] },
+      { label: "They can hide real, recurring costs", hint: "Why can adjusted numbers be misleading?",
+        any: [/\b(hide|hides|hiding|mislead\w*|look (better|more profitable)|flatter\w*|overstat\w*)\b/i, /\b(real|recurring|normal|ongoing)\s+(costs?|expenses?)\b/i,
+          /\b(happen|come back|recur)\w*\s+every year\b/i, /\bkeep coming back\b/i] },
+      { label: "Rules require the GAAP number and a reconciliation", hint: "What do the rules make companies do when they show adjusted numbers?",
+        any: [/\breconcil\w*\b/i, /\b(sec|regulators?|rules?)\b[^.;]{0,60}\b(require\w*|make|makes|polic\w*|must|force\w*)\b/i,
+          /\b(equal|same|greater) prominence\b|\bas prominently\b/i, /\bshow the gaap\b/i] }
+    ],
+    wrong: [
+      { say: "Adjusted earnings aren't the \"real\" earnings: they leave out real costs. Start from the GAAP number.",
+        patterns: [/\badjusted\b[^.;]{0,20}\b(are|is)\b(?:(?!not\b|n't)[^.;]){0,10}\b(the )?real\b/i, /\bignore (the )?gaap\b/i] },
+      { say: "Non-GAAP numbers are the company's own measures, not the official accounting numbers; they're legal if shown properly.",
+        patterns: [/\bnon-?gaap\b[^.;]{0,25}\b(official|approved)\b/i, /\billegal\b/i, /\bgaap numbers are made up\b/i, /\badjusted ones are audited\b/i] },
+      { say: "Adjusted numbers usually make results look better, by leaving costs out; they don't add future revenue or taxes.",
+        patterns: [/\blook worse\b/i, /\b(extra|future|expected) revenue\b/i, /\btype of tax\b/i] }
+    ]
+  },
+  "2.12": {
+    min: 2, need: [[0], [1, 2]],
+    concepts: [
+      { label: "Free on SEC EDGAR and investor relations sites", hint: "Where can anyone read a public company's filings for free?",
+        any: [/\bedgar\b/i, /\binvestor relations\b/i, /\bsec('?s)? (website|site|database)\b/i] },
+      { label: "10-K: the annual report with audited statements", hint: "Which filing is the annual report?",
+        any: [/\b10-?ks?\b[^.;]{0,50}\b(annual|yearly|year|audited)\b/i, /\b(annual|yearly)\b[^.;]{0,30}\b10-?ks?\b/i] },
+      { label: "10-Q quarterly; 8-K for major events", hint: "Which filings cover each quarter and big events?",
+        any: [/\b10-?qs?\b[^.;]{0,30}\bquarter\w*/i, /\bquarter\w*\b[^.;]{0,20}\b10-?qs?\b/i,
+          /\b8-?ks?\b[^.;]{0,50}\b(events?|news|earnings|acquisitions?|four business days|major|big)\b/i] }
+    ],
+    wrong: [
+      { say: "Public companies' financials aren't secret: their filings are free on EDGAR.",
+        patterns: [/\bsecret\b/i, /\bonly (insiders|the company'?s bank)\b/i, /\bsocial media\b/i,
+          /\b(pay|charges?|fee)\b[^.;]{0,30}\b(broker|filing|each|to see|to read)\b/i] },
+      { say: "Mixed up: the 10-K is annual, the 10-Q is quarterly and the 8-K reports major events.",
+        patterns: [/\b10-?q\b[^.;]{0,15}\b(is|=)\b[^.;]{0,10}\bannual\b/i, /\b10-?k\b[^.;]{0,15}\b(is|=)\b[^.;]{0,10}\bquarterly\b/i,
+          /\b8-?k\b[^.;]{0,15}\b(is|=)\b[^.;]{0,10}\bannual\b/i] }
+    ]
+  },
+  "2.13": {
+    min: 4, need: [[4]],
+    concepts: [
+      { label: "Early or fake revenue", hint: "What can a company do to its revenue?",
+        any: [/\b(early|fake|fictitious|premature|inflat\w*|invent\w*|fabricat\w*|made[- ]up|booking|booked|recording|record)\b[^.;]{0,25}\b(revenue|sales)\b/i,
+          /\b(revenue|sales)\b[^.;]{0,20}\b(too (soon|early)|early|fake|faked|fabricated)\b/i, /\bchannel stuffing\b/i, /\bfaked its sales\b/i] },
+      { label: "Capitalized expenses", hint: "What can a company do with its everyday costs?",
+        any: [/\bcapitali[sz]\w*\b[^.;]{0,30}\b(expenses?|costs?)\b/i, /\b(expenses?|costs?)\b[^.;]{0,30}\b(as|into) (long[- ]term |capital )?assets?\b/i,
+          /\b(turning|treating|booking|booked|recording|recorded)\b[^.;]{0,20}\b(costs?|expenses?)\b[^.;]{0,20}\b(as|into)\b[^.;]{0,10}\bassets?\b/i] },
+      { label: "Hidden debt", hint: "What can a company do with its borrowing?",
+        any: [/\b(hid\w*|off[- ]balance[- ]sheet|off the (books|balance sheet)|keeping)\b[^.;]{0,30}\b(debt|liabilit\w*|borrowing)\b/i,
+          /\b(debt|liabilit\w*)\b[^.;]{0,30}\b(hidden|off the (books|balance sheet)|off[- ]balance[- ]sheet)\b/i, /\bspecial[- ]purpose\b/i] },
+      { label: "Invented assets", hint: "What can a company claim it owns?",
+        any: [/\b(invent\w*|fake|fictitious|made[- ]up|making up|non-?existent)\b[^.;]{0,20}\bassets?\b/i,
+          /\bassets?\b[^.;]{0,25}\b(don'?t|didn'?t|do not|did not) exist\b/i, /\b(missing|fake) (cash|money)\b/i, /\bcash that (didn'?t|did not) exist\b/i] },
+      { label: "A real case named", hint: "Can you name a real company caught doing one of these?",
+        any: [/\b(worldcom|enron|wirecard|bristol|luckin|super ?micro|lehman)\b/i] }
+    ],
+    wrong: [
+      { say: "Audits give reasonable assurance, not a guarantee: audited numbers can still be wrong.",
+        patterns: [/\baudit\w*\b[^.;]{0,25}\b(can'?t|cannot|never)\b[^.;]{0,10}\b(be )?wrong\b/i] },
+      { say: "Red flags are signs the numbers may be misleading, not good results or share-price moves.",
+        patterns: [/\b(high|rising)\s+(revenue|sales|profits?)\b[^.;]{0,40}\b(high|rising)\b/i, /\b(stock|share) price\b/i, /\btoo profitable\b/i,
+          /\bpays dividends\b/i, /\bwere fine\b|\bfine companies\b/i] }
+    ]
   }
 };

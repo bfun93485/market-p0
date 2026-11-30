@@ -27,21 +27,25 @@
   ];
   var SKILL_ART = { "0.1": "label", "0.2": "pizza", "0.3": "rocket", "0.4": "building", "0.5": "scroll", "0.6": "banknote", "0.7": "basket", "1.1": "ticket", "1.2": "crown", "1.3": "memo", "1.4": "apple", "stall": "store",
     "1.5": "briefcase", "1.6": "barchart", "1.7": "bank", "1.8": "people", "1.9": "package", "1.10": "noentry",
-    "2.1": "scale", "2.2": "harvest", "2.3": "moneybag", "2.4": "juicebox", "2.5": "banknote", "2.6": "gift", "2.7": "numbers", "2.8": "puzzle" };
+    "2.1": "scale", "2.2": "harvest", "2.3": "moneybag", "2.4": "juicebox", "2.5": "banknote", "2.6": "gift", "2.7": "numbers", "2.8": "puzzle",
+    "2.9": "chartup", "2.10": "medal", "2.11": "sparkles", "2.12": "news", "2.13": "informed" };
   var CARD_ART = {
     "0.1": ["puzzle", "ticket"], "0.2": ["numbers", "pizza"], "0.3": ["rocket", "tshirt"], "0.4": ["building", "people"], "0.5": ["scroll", "lemon"],
     "0.6": ["banknote", "juicebox"], "0.7": ["scale", "umbrella"], "1.1": ["ticket", "ticket"], "1.2": ["ticket", "shield"], "1.3": ["bolt", "lock"], "1.4": ["apple", "snowflake"],
     "1.5": ["people", "package"], "1.6": ["people", "chartup"], "1.7": ["scale", "store"], "1.8": ["people", "news"],
     "1.9": ["sunrise", "shield"], "1.10": ["umbrella", "bolt"], "2.1": ["lemon", "scale"], "2.2": ["harvest", "sunrise"],
     "2.3": ["numbers", "moneybag"], "2.4": ["juicebox", "banknote"], "2.5": ["bank", "scroll"], "2.6": ["package", "fire"],
-    "2.7": ["building", "banknote"], "2.8": ["puzzle", "scale"]
+    "2.7": ["building", "banknote"], "2.8": ["puzzle", "scale"], "2.9": ["banknote", "bulb"], "2.10": ["pizza", "scale"],
+    "2.11": ["sparkles", "shield"], "2.12": ["scroll", "informed"], "2.13": ["fire", "noentry"]
   };
   var UNITS = [
     { n: 1, title: "Market basics", sub: "How stocks, prices and markets work", cls: "u1", art: "building", ids: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"] },
     { n: 2, title: "The trading desk", sub: "Quotes, orders and how market makers earn", cls: "u2", art: "store", ids: ["1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6"] },
     { n: 3, title: "How the market is run", sub: "Desk roles, the Volcker Rule, settlement and circuit breakers", cls: "u3", art: "bank", ids: ["1.7", "1.8", "1.9", "1.10"] },
     { n: 4, title: "Financial statements", sub: "What a business owns, owes and earns, and where its cash goes", cls: "u4", art: "lemon",
-      ids: ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8"] }
+      ids: ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8"] },
+    { n: 5, title: "Reading real companies", sub: "Free cash flow, EPS, adjusted numbers, SEC filings and red flags", cls: "u5", art: "informed",
+      ids: ["2.9", "2.10", "2.11", "2.12", "2.13"] }
   ];
   var ZIG = [0, 58, 86, 58, 0, -58, -86, -58];
   var PRAISE = ["Nailed it!", "Sharp!", "Spot on!", "Exactly right!", "You've got it!", "Nice read!"];
@@ -175,6 +179,42 @@
         "<div><b>Income statement</b><br>Net income <b>60</b> (after depreciation 50)</div>" +
         "<div><b>Cash flow statement</b><br>60 + 50 depreciation − 10 working capital = operating 100; investing −250; financing +290; cash <b>+140</b></div>" +
         "<div><b>Balance sheet</b><br>Cash <b>140</b>, roaster 200 (250 − 50), loan 200, equity 150 = owners 90 + retained <b>60</b></div>" +
+        "</div></div>";
+    },
+    "2.9:1": function () {
+      return '<div class="diagram"><p class="label">Sunny Cup, year one (in $ thousands)</p><div class="dg-two num">' +
+        "<div><b>EBITDA +140</b><ul><li>EBIT 90</li><li>+ D&amp;A 50</li></ul></div>" +
+        "<div><b>Free cash flow −150</b><ul><li>EBITDA 140</li><li>− working capital 10</li><li>− interest 10, tax 20</li><li>= operating 100</li><li>− capex 250</li></ul></div>" +
+        '</div><p class="small" style="margin-top:8px">Same company, same year: EBITDA leaves out working capital, interest, tax and capex.</p></div>';
+    },
+    "2.10:1": function () {
+      return '<div class="diagram"><p class="label">Sunny Cup: same $60,000 profit, different share counts</p><div class="dg-book num">' +
+        '<span class="h">Case</span><span class="h">Shares</span><span class="h">EPS</span>' +
+        "<span>Today</span><span>60,000</span><span>$1.00</span>" +
+        "<span>Buy back 5%</span><span>57,000</span><span>$1.053</span>" +
+        "<span>Issue 20%</span><span>72,000</span><span>$0.83</span>" +
+        '</div><p class="small" style="margin-top:8px">EPS rose 5.3% or fell about 17%, with no change in the coffee business.</p></div>';
+    },
+    "2.11:0": function () {
+      return '<div class="diagram"><p class="label">From GAAP EPS to adjusted EPS</p><div class="dg-sum num">' +
+        "<span>GAAP EPS $1.10</span>" + icon("arrow", 18) + "<span>+ restructuring $0.30</span>" + icon("arrow", 18) +
+        "<span>+ stock-based pay $0.20</span>" + icon("arrow", 18) + "<span>= adjusted EPS $1.60</span>" +
+        '</div><p class="small" style="margin-top:8px">Every add-back is a real cost the company chose to leave out. Ask whether it comes back next year.</p></div>';
+    },
+    "2.12:0": function () {
+      return '<div class="diagram"><p class="label">The main filings on EDGAR</p><div class="dg-book wide-mid">' +
+        '<span class="h">Filing</span><span class="h">What</span><span class="h">When</span>' +
+        "<span>10-K</span><span class=\"small\">Annual report, audited statements</span><span class=\"small\">Yearly</span>" +
+        "<span>10-Q</span><span class=\"small\">Quarterly report, unaudited</span><span class=\"small\">3 a year</span>" +
+        "<span>8-K</span><span class=\"small\">Major events, often earnings</span><span class=\"small\">Within 4 business days</span>" +
+        "</div></div>";
+    },
+    "2.13:0": function () {
+      return '<div class="diagram"><p class="label">Four levers and their famous cases</p><div class="dg-two">' +
+        "<div><b>Early or fake revenue</b><br><span class=\"small\">Bristol-Myers Squibb, Luckin Coffee</span></div>" +
+        "<div><b>Capitalized expenses</b><br><span class=\"small\">WorldCom</span></div>" +
+        "<div><b>Hidden debt</b><br><span class=\"small\">Enron</span></div>" +
+        "<div><b>Invented assets</b><br><span class=\"small\">Wirecard</span></div>" +
         "</div></div>";
     },
     "1.4:0": function () {
