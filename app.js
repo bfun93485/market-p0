@@ -29,7 +29,8 @@
     "1.5": "briefcase", "1.6": "barchart", "1.7": "bank", "1.8": "people", "1.9": "package", "1.10": "noentry",
     "2.1": "scale", "2.2": "harvest", "2.3": "moneybag", "2.4": "juicebox", "2.5": "banknote", "2.6": "gift", "2.7": "numbers", "2.8": "puzzle",
     "2.9": "chartup", "2.10": "medal", "2.11": "sparkles", "2.12": "news", "2.13": "informed",
-    "3.1": "brain", "3.2": "pizza", "3.3": "building", "3.4": "barchart" };
+    "3.1": "brain", "3.2": "pizza", "3.3": "building", "3.4": "barchart", "3.5": "trophy",
+    "3.6": "umbrella", "3.7": "gift", "3.8": "people", "3.9": "puzzle", "3.10": "scale" };
   var CARD_ART = {
     "0.1": ["puzzle", "ticket"], "0.2": ["numbers", "pizza"], "0.3": ["rocket", "tshirt"], "0.4": ["building", "people"], "0.5": ["scroll", "lemon"],
     "0.6": ["banknote", "juicebox"], "0.7": ["scale", "umbrella"], "1.1": ["ticket", "ticket"], "1.2": ["ticket", "shield"], "1.3": ["bolt", "lock"], "1.4": ["apple", "snowflake"],
@@ -38,7 +39,9 @@
     "2.3": ["numbers", "moneybag"], "2.4": ["juicebox", "banknote"], "2.5": ["bank", "scroll"], "2.6": ["package", "fire"],
     "2.7": ["building", "banknote"], "2.8": ["puzzle", "scale"], "2.9": ["banknote", "bulb"], "2.10": ["pizza", "scale"],
     "2.11": ["sparkles", "shield"], "2.12": ["scroll", "informed"], "2.13": ["fire", "noentry"],
-    "3.1": ["target", "scale"], "3.2": ["pizza", "fire"], "3.3": ["building", "scale"], "3.4": ["numbers", "basket"]
+    "3.1": ["target", "scale"], "3.2": ["pizza", "fire"], "3.3": ["building", "scale"], "3.4": ["numbers", "basket"],
+    "3.5": ["moneybag", "bank"], "3.6": ["scale", "shield"], "3.7": ["banknote", "fire"], "3.8": ["pizza", "people"],
+    "3.9": ["bank", "store"], "3.10": ["people", "numbers"]
   };
   var UNITS = [
     { n: 1, title: "Market basics", sub: "How stocks, prices and markets work", cls: "u1", art: "building", ids: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"] },
@@ -48,8 +51,10 @@
       ids: ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8"] },
     { n: 5, title: "Reading real companies", sub: "Free cash flow, EPS, adjusted numbers, SEC filings and red flags", cls: "u5", art: "informed",
       ids: ["2.9", "2.10", "2.11", "2.12", "2.13"] },
-    { n: 6, title: "Reading the numbers", sub: "Ratios: how expensive, how good and how risky a company is", cls: "u6", art: "target",
-      ids: ["3.1", "3.2", "3.3", "3.4"] }
+    { n: 6, title: "Reading the numbers", sub: "Ratios: how expensive and how good a company is", cls: "u6", art: "target",
+      ids: ["3.1", "3.2", "3.3", "3.4", "3.5"] },
+    { n: 7, title: "Debt, payouts and peers", sub: "Debt risk, dividends, dilution, industry yardsticks and fair comparisons", cls: "u7", art: "scale",
+      ids: ["3.6", "3.7", "3.8", "3.9", "3.10"] }
   ];
   var ZIG = [0, 58, 86, 58, 0, -58, -86, -58];
   var PRAISE = ["Nailed it!", "Sharp!", "Spot on!", "Exactly right!", "You've got it!", "Nice read!"];
@@ -247,6 +252,54 @@
       return '<div class="diagram"><p class="label">Sunny Cup, year one: where each sales dollar goes</p>' +
         row("Revenue", "$500,000", 100) + row("Gross profit", "$350,000", 70) + row("Operating profit", "$90,000", 18) + row("Net income", "$60,000", 12) +
         '<p class="small">Gross margin 70%, operating margin 18%, net margin 12%.</p></div>';
+    },
+    "3.5:0": function () {
+      return '<div class="diagram"><p class="label">Same profit, different money put in</p><div class="dg-book wide-mid num">' +
+        '<span class="h">Stand</span><span class="h">Profit / money in</span><span class="h">Return</span>' +
+        "<span>A</span><span>$200 / $1,000</span><span>20%</span>" +
+        "<span>B</span><span>$200 / $10,000</span><span>2%</span>" +
+        '</div><p class="small" style="margin-top:8px">Sunny Cup: ROE 40% ($60,000 ÷ $150,000); ROIC about 32% ($67,500 ÷ $210,000).</p></div>';
+    },
+    "3.6:1": function () {
+      return '<div class="diagram"><p class="label">How many times profit covers the interest</p><div class="dg-book wide-mid num">' +
+        '<span class="h">Company</span><span class="h">Profit / interest</span><span class="h">Coverage</span>' +
+        "<span>Sunny Cup</span><span>$90,000 / $10,000</span><span>9×</span>" +
+        "<span>Stretched Co</span><span>$12,000 / $10,000</span><span>1.2×</span>" +
+        '</div><p class="small" style="margin-top:8px">If profit fell by a third, Sunny Cup would still cover its interest 6 times; Stretched Co couldn\'t pay it.</p></div>';
+    },
+    "3.7:1": function () {
+      return '<div class="diagram"><p class="label">A dividend trap, step by step</p><div class="dg-book wide-mid num">' +
+        '<span class="h">Stage</span><span class="h">Price / dividend</span><span class="h">Yield</span>' +
+        "<span>Before</span><span>$50 / $2.00</span><span>4%</span>" +
+        "<span>Price falls</span><span>$20 / $2.00</span><span>10%</span>" +
+        "<span>Dividend cut</span><span>$20 / $0.50</span><span>2.5%</span>" +
+        '</div><p class="small" style="margin-top:8px">The 10% yield was a warning, not a bargain.</p></div>';
+    },
+    "3.8:0": function () {
+      return '<div class="diagram"><p class="label">Sunny Cup: the same $60,000 profit, sliced differently</p><div class="dg-book num">' +
+        '<span class="h">Case</span><span class="h">Shares</span><span class="h">EPS</span>' +
+        "<span>Today</span><span>60,000</span><span>$1.00</span>" +
+        "<span>3,000 to staff</span><span>63,000</span><span>$0.95</span>" +
+        "<span>Then buy 3,000 back</span><span>60,000</span><span>$1.00</span>" +
+        '</div><p class="small" style="margin-top:8px">The buyback only undid the dilution: the cash it cost, in effect, paid the staff.</p></div>';
+    },
+    "3.9:0": function () {
+      return '<div class="diagram"><p class="label">Each industry\'s yardsticks</p><div class="dg-two">' +
+        "<div><b>Banks</b><br><span class=\"small\">Price-to-book, ROE, net interest margin</span></div>" +
+        "<div><b>REITs</b><br><span class=\"small\">FFO, price ÷ FFO</span></div>" +
+        "<div><b>Software</b><br><span class=\"small\">EV/sales, growth, Rule of 40</span></div>" +
+        "<div><b>Retailers</b><br><span class=\"small\">Same-store sales, inventory turnover</span></div>" +
+        "</div></div>";
+    },
+    "3.10:1": function () {
+      return '<div class="diagram"><p class="label">Five peers: which "average"?</p><div class="dg-book wide-mid num">' +
+        '<span class="h">Peer</span><span class="h">Value / profit</span><span class="h">P/E</span>' +
+        "<span>A to D</span><span>$1.2–1.6bn / $100m</span><span>12–16</span>" +
+        "<span>E</span><span>$1.0bn / $5m</span><span>200</span>" +
+        '<span class="tot">Simple average</span><span class="tot"></span><span class="tot">51.4</span>' +
+        '<span class="tot">Median</span><span class="tot"></span><span class="tot">15</span>' +
+        '<span class="tot">Aggregate</span><span class="tot"></span><span class="tot">16.5</span>' +
+        '</div><p class="small" style="margin-top:8px">Aggregate = all five companies\' value ÷ all their profit ($6.7bn ÷ $405m).</p></div>';
     },
     "1.4:0": function () {
       return '<div class="diagram"><p class="label">The market maker\'s round trip</p><div class="dg-flow">' +

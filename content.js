@@ -2086,9 +2086,375 @@ window.P0_CONTENT = {
           { t: "\"Net margin is after interest and tax.\"", why: "That's true." },
           { t: "\"Margins vary by industry.\"", why: "That's true." } ] }
       ]
+    },
+
+    {
+      id: "3.5",
+      title: "Returns on the money invested",
+      needs: ["3.4", "2.8"],
+      hook: {
+        q: "Two lemonade stands each make $200 of profit a summer. Stand A needed $1,000 to start; Stand B needed $10,000. Which is the better business?",
+        o: ["They're equal: same $200 profit", "Stand A: it earns 20% on the money put in, against 2%", "Stand B: it's ten times bigger"],
+        ans: 1,
+        reveal: "Profit in dollars doesn't show quality. Divide the profit by the money it took to earn it: that's a return."
+      },
+      cards: [
+        {
+          title: "Return on equity",
+          body: "Return on equity (ROE) = net income ÷ shareholders' equity: the profit earned on each dollar of the owners' money in the business. Higher is better, all else equal. But borrowing can flatter it: the more of the business is paid for with debt, the smaller the equity, and the bigger the same profit looks. ROE also stops meaning much when equity is tiny or negative, which can happen after years of big buybacks.",
+          scenario: "Sunny Cup's year one: net income $60,000 ÷ equity $150,000 = ROE 40%."
+        },
+        {
+          title: "Return on invested capital",
+          body: "Return on invested capital (ROIC) measures the return on all the money in the business, from lenders and owners: after-tax operating profit ÷ invested capital (debt + equity − cash). Because it counts the debt too, borrowing can't flatter it the way it flatters ROE. A business adds value when its ROIC beats the return its lenders and owners could expect elsewhere (its cost of capital). One that earns less is shrinking value, even while it reports a profit.",
+          scenario: "Sunny Cup: operating profit $90,000 × (1 − 25% tax) = $67,500. Invested capital: loan $200,000 + equity $150,000 − cash $140,000 = $210,000. ROIC ≈ 32%."
+        }
+      ],
+      practice: [
+        { q: "Net income is $50 and equity is $250. What's return on equity?", o: [
+          { t: "20%", ok: true, why: "Right. $50 ÷ $250." },
+          { t: "5%", why: "Check the division: $50 ÷ $250." },
+          { t: "500%", why: "That's upside down." } ] },
+        { q: "Why can borrowing raise return on equity?", o: [
+          { t: "Less of the business is paid for by the owners, so the same profit is a bigger return on their money", ok: true, why: "Right. Smaller equity, bigger ROE, and more risk." },
+          { t: "Borrowed money counts as profit", why: "Borrowing isn't profit." },
+          { t: "It can't", why: "It can, which is why ROIC is checked too." } ] },
+        { q: "Which return counts the lenders' money as well as the owners'?", o: [
+          { t: "Return on invested capital (ROIC)", ok: true, why: "Right. Debt + equity − cash." },
+          { t: "Return on equity (ROE)", why: "That's the owners' money only." },
+          { t: "Net margin", why: "That's profit ÷ revenue, not a return on money invested." } ] }
+      ],
+      explain: {
+        prompt: "Explain what return on equity and return on invested capital measure, and why profit in dollars doesn't show how good a business is.",
+        model: "Return on equity is net income divided by the owners' equity: the profit on each dollar of the owners' money. Return on invested capital is after-tax operating profit divided by all the money lenders and owners have put in. Profit in dollars doesn't show quality, because a business that needed far more money to earn the same profit is the worse business, and borrowing can flatter ROE, which ROIC catches.",
+        checklist: ["ROE = net income ÷ equity", "ROIC = after-tax operating profit ÷ debt + equity − cash", "Compare profit with the money it took", "Borrowing can flatter ROE"]
+      },
+      mastery: [
+        { q: "Stand A earns $200 on $1,000. Stand B earns $300 on $6,000. Which earns the better return?", o: [
+          { t: "Stand A: 20%, against 5%", ok: true, why: "Right. $200 ÷ $1,000 and $300 ÷ $6,000." },
+          { t: "Stand B: it makes more profit", why: "More dollars, but on six times the money." },
+          { t: "They're equal", why: "Their returns differ a lot." } ] },
+        { q: "Two companies earn the same profit on the same total capital, but one is funded mostly with debt. How does its ROE compare?", o: [
+          { t: "Higher, because its equity is smaller, but it carries more risk", ok: true, why: "Right. Debt flatters ROE." },
+          { t: "Lower, because it has debt", why: "Same profit over less equity means a higher ROE." },
+          { t: "The same", why: "Equity differs, so ROE differs." } ] },
+        { q: "A company's ROIC is 4%, and its lenders and owners expect 8% a year. What does that suggest?", o: [
+          { t: "It earns less than its money costs, so investing more may destroy value", ok: true, why: "Right. ROIC below the cost of capital shrinks value." },
+          { t: "It's creating a lot of value", why: "It earns less than its money costs." },
+          { t: "Nothing: only ROE matters", why: "ROIC is the fuller test." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"The company with the most profit in dollars is the best business.\"", ok: true, why: "Right. Compare profit with the money it took." },
+          { t: "\"Borrowing can flatter ROE.\"", why: "That's true." },
+          { t: "\"ROIC counts the lenders' money too.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "3.6",
+      title: "Debt: help or harm?",
+      needs: ["3.5", "2.2"],
+      hook: {
+        q: "Jo and Sam each have a mortgage costing $24,000 a year. Jo earns $150,000 a year; Sam earns $40,000. Whose debt is risky?",
+        o: ["Both equally: same payments", "Sam's: the payments eat 60% of income, against 16% for Jo", "Neither: debt is always fine"],
+        ans: 1,
+        reveal: "Debt isn't good or bad by itself. What matters is how big it is next to what you own and earn, and how easily the interest gets paid."
+      },
+      cards: [
+        {
+          title: "Debt-to-equity",
+          body: "Debt-to-equity = debt ÷ shareholders' equity: how much the company has borrowed for each dollar the owners have in. (The SEC's beginners' guide uses total liabilities instead of debt, so check which version you're looking at.) Debt isn't always bad: it's often cheaper than raising money from new shareholders, interest usually cuts the tax bill, and it can lift the owners' returns. But it amplifies both ways: when profits fall, the interest still has to be paid.",
+          scenario: "Sunny Cup: loan $200,000 ÷ equity $150,000 ≈ 1.3. It has borrowed about $1.30 for each $1 its owners have in."
+        },
+        {
+          title: "Can it pay? Interest coverage",
+          body: "Interest coverage = operating profit ÷ interest expense: how many times over this year's profit could pay this year's interest. Coverage of 8× leaves a big cushion; coverage near 1× means almost all operating profit goes to lenders, and one bad year could mean missed payments. Lenders also watch net debt ÷ EBITDA (debt minus cash, compared with a year's EBITDA), and loans often carry covenants: limits on numbers like these that the borrower must stay within.",
+          scenario: "Sunny Cup: operating profit $90,000 ÷ interest $10,000 = 9× coverage. Net debt ÷ EBITDA: ($200,000 − $140,000) ÷ $140,000 ≈ 0.4×."
+        }
+      ],
+      practice: [
+        { q: "Debt is $600 and equity is $300. What's debt-to-equity?", o: [
+          { t: "2", ok: true, why: "Right. $600 ÷ $300." },
+          { t: "0.5", why: "That's upside down." },
+          { t: "$900", why: "That's a total, not a ratio." } ] },
+        { q: "Operating profit is $120 and interest is $40. What's interest coverage?", o: [
+          { t: "3×", ok: true, why: "Right. $120 ÷ $40." },
+          { t: "$80", why: "That's profit after interest, not coverage." },
+          { t: "0.33×", why: "That's upside down." } ] },
+        { q: "How can debt help a company's owners?", o: [
+          { t: "If the business earns more on borrowed money than the interest costs, the owners keep the difference", ok: true, why: "Right. That's leverage working for them." },
+          { t: "Borrowed money never has to be repaid", why: "It does." },
+          { t: "Debt makes a company safer", why: "It adds risk." } ] }
+      ],
+      explain: {
+        prompt: "Explain how debt-to-equity and interest coverage show a company's debt risk, and why debt isn't always bad.",
+        model: "Debt-to-equity is debt divided by the owners' equity: how much the company has borrowed for each dollar the owners have in. Interest coverage is operating profit divided by interest: how easily profit pays the interest. Debt isn't always bad, since it's often cheaper and can lift the owners' returns, but it amplifies losses too, so a high ratio or thin coverage means more risk if profits fall.",
+        checklist: ["Debt-to-equity = debt ÷ equity", "Interest coverage = operating profit ÷ interest", "Debt can lift returns", "It amplifies losses: thin coverage is risky"]
+      },
+      mastery: [
+        { q: "Company A's interest coverage is 12×; Company B's is 1.5×. Profits fall 40% at both. Which is likelier to struggle with its interest?", o: [
+          { t: "Company B", ok: true, why: "Right. Its profit would no longer cover its interest." },
+          { t: "Company A", why: "At 12×, a 40% fall still leaves about 7× coverage." },
+          { t: "Neither", why: "B's profit would fall below its interest bill." } ] },
+        { q: "Why do debt-to-equity figures for the same company sometimes differ between sources?", o: [
+          { t: "Some use total liabilities, others only borrowings", ok: true, why: "Right. Always check the definition." },
+          { t: "Debt changes every second", why: "Debt is reported each quarter." },
+          { t: "They can't differ", why: "Definitions vary." } ] },
+        { q: "Which company can most safely carry a lot of debt?", o: [
+          { t: "A utility with steady, predictable profits", ok: true, why: "Right. Steady profits make interest reliable to pay." },
+          { t: "A start-up with no profits yet", why: "It has no profit to pay interest from." },
+          { t: "A company whose profits swing wildly", why: "A bad year could leave it unable to pay." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"All debt is bad.\"", ok: true, why: "Right. Debt can lift returns; the risk is in how much and how safely." },
+          { t: "\"Debt amplifies gains and losses.\"", why: "That's true." },
+          { t: "\"Interest coverage shows how easily interest is paid.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "3.7",
+      title: "Dividend yield and payout",
+      needs: ["3.6", "0.6"],
+      hook: {
+        q: "Stock X pays $2 a share each year. After bad news its price falls from $50 to $20, and the dividend hasn't changed yet. What happens to its dividend yield?",
+        o: ["It falls", "It jumps from 4% to 10%, and that may be a warning", "It stays at 4%"],
+        ans: 1,
+        reveal: "Dividend yield = yearly dividend ÷ price. A collapsing price makes the yield look juicy, often just before the dividend is cut. That's a dividend trap."
+      },
+      cards: [
+        {
+          title: "Yield and payout",
+          body: "Dividend yield = yearly dividend per share ÷ share price: the cash return from dividends at today's price. Payout ratio = dividends ÷ net income (or dividend per share ÷ EPS): the share of profit paid out; the rest is kept to reinvest. A payout well below 100% leaves room to keep paying through a bad year. Above 100%, the company is paying out more than it earns, which can't last unless profits recover.",
+          scenario: "If Sunny Cup paid out $30,000 of its $60,000 profit, its payout ratio would be 50%: $0.50 a share. At a share price of $15, that's a yield of about 3.3%."
+        },
+        {
+          title: "The dividend trap",
+          body: "A very high yield is often a warning, not a bargain. It usually means the price has fallen because investors expect the dividend to be cut. Check whether the payout ratio is above 100%, whether profits and free cash flow are falling, and whether the company is borrowing to keep paying. Dividends aren't promised: a company's board can cut or cancel them, and many companies did in 2020.",
+          scenario: "A stock paying $2 a year slides from $50 to $20: its yield jumps from 4% to 10%. Months later the dividend is cut to $0.50, and the yield at $20 is 2.5%."
+        }
+      ],
+      practice: [
+        { q: "A stock pays $3 a year in dividends and trades at $60. What's its dividend yield?", o: [
+          { t: "5%", ok: true, why: "Right. $3 ÷ $60." },
+          { t: "20%", why: "That's upside down." },
+          { t: "3%", why: "Divide the dividend by the price." } ] },
+        { q: "Net income is $100 million and dividends are $40 million. What's the payout ratio?", o: [
+          { t: "40%", ok: true, why: "Right. $40m ÷ $100m." },
+          { t: "60%", why: "That's the share kept (the retention ratio)." },
+          { t: "250%", why: "That's upside down." } ] },
+        { q: "A stock yields 14% while similar companies yield about 3%. What's the most likely reason?", o: [
+          { t: "Its price has fallen because investors expect a dividend cut", ok: true, why: "Right. A classic dividend trap warning." },
+          { t: "It's a guaranteed bargain", why: "Dividends aren't guaranteed." },
+          { t: "It's growing fastest", why: "Fast growers usually yield little." } ] }
+      ],
+      explain: {
+        prompt: "Explain dividend yield and the payout ratio, and why a high dividend yield isn't always safe income.",
+        model: "Dividend yield is the yearly dividend per share divided by the share price, and the payout ratio is dividends divided by net income. A very high yield often comes from a falling price, because investors expect a cut. If the payout ratio is above 100%, the company pays out more than it earns, so the dividend may not last. Dividends aren't guaranteed.",
+        checklist: ["Yield = dividend ÷ price", "Payout = dividends ÷ net income", "A high yield can come from a falling price", "Payout above 100% can't last; dividends can be cut"]
+      },
+      mastery: [
+        { q: "A stock pays $1.20 a year, trades at $30 and has EPS of $1.50. What are its yield and payout ratio?", o: [
+          { t: "4% yield, 80% payout", ok: true, why: "Right. $1.20 ÷ $30 and $1.20 ÷ $1.50." },
+          { t: "80% yield, 4% payout", why: "They're swapped." },
+          { t: "4% yield, 125% payout", why: "Payout is dividend ÷ EPS: $1.20 ÷ $1.50." } ] },
+        { q: "Which is the biggest warning sign for a dividend?", o: [
+          { t: "A payout ratio of 130% while profits are falling", ok: true, why: "Right. It's paying out more than it earns, and earnings are shrinking." },
+          { t: "A payout ratio of 35%", why: "That leaves plenty of room." },
+          { t: "A yield in line with similar companies", why: "That's normal." } ] },
+        { q: "Why do fast-growing companies often pay little or no dividend?", o: [
+          { t: "They reinvest their profits to grow", ok: true, why: "Right. Kept profit funds growth." },
+          { t: "They're not allowed to pay one", why: "They can; they usually choose not to." },
+          { t: "They never make profits", why: "Many do; they reinvest them." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"A high dividend yield means safe income.\"", ok: true, why: "Right. It often signals an expected cut." },
+          { t: "\"A board can cut a dividend.\"", why: "That's true." },
+          { t: "\"Payout ratio = dividends ÷ net income.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "3.8",
+      title: "Buybacks, stock pay and dilution",
+      needs: ["3.7", "2.10"],
+      hook: {
+        q: "A pizza is cut into 8 slices and you own 2. The owner cuts 2 more slices from the same pizza to pay the cooks. What happened to your share?",
+        o: ["Nothing: you still have 2 slices", "It shrank from 25% to 20% of the pizza", "It grew"],
+        ans: 1,
+        reveal: "Paying staff in new shares works the same way. No cash leaves, but every other owner's slice shrinks. That's dilution, and it's a real cost."
+      },
+      cards: [
+        {
+          title: "Your slice can grow or shrink",
+          body: "Your slice of a company is your shares ÷ all its shares. New shares, whether sold to raise money, used to buy another company or given to staff, dilute you: the same profit is shared among more slices. Buybacks do the opposite: the company uses cash to buy its own shares and cancel them, so each remaining share owns more. Watch the diluted share count over several years: is it rising, flat or falling?",
+          scenario: "Sunny Cup has 60,000 shares and EPS of $1.00. If it gave 3,000 new shares to staff, the same $60,000 of profit would be split 63,000 ways: EPS about $0.95."
+        },
+        {
+          title: "Stock pay is a real cost",
+          body: "Many companies, especially in tech, pay staff partly in shares or options: stock-based compensation. It's recorded as an expense, but because no cash leaves, it's added back in the cash flow statement and is often left out of adjusted profit. The owners still pay, through dilution. Many companies also spend cash on buybacks partly to cancel out those new shares, so a buyback that only keeps the share count flat is really paying staff, not returning cash to owners.",
+          scenario: "A company gives staff 2% more shares each year and spends $1 billion on buybacks that shrink the count by 2%. The share count stays flat: in effect, the $1 billion went to employees."
+        }
+      ],
+      practice: [
+        { q: "The share count rises from 100 million to 105 million while net income stays the same. What happens to EPS?", o: [
+          { t: "It falls about 4.8%", ok: true, why: "Right. 100 ÷ 105 ≈ 0.952." },
+          { t: "It rises 5%", why: "More shares means less profit per share." },
+          { t: "Nothing", why: "The same profit is split over more shares." } ] },
+        { q: "Why is stock-based pay added back in the cash flow statement?", o: [
+          { t: "It's an expense, but no cash leaves when the shares are granted", ok: true, why: "Right. It's non-cash." },
+          { t: "Because it isn't a cost at all", why: "Owners pay through dilution." },
+          { t: "Because the government pays it", why: "The company's owners bear it." } ] },
+        { q: "A company buys back 3% of its shares in a year while issuing 3% new shares to staff. What happens to your slice?", o: [
+          { t: "It stays about the same", ok: true, why: "Right. The buyback only cancelled out the new shares." },
+          { t: "It grows 3%", why: "The new shares offset the buyback." },
+          { t: "It shrinks 6%", why: "The two cancel out." } ] }
+      ],
+      explain: {
+        prompt: "Explain how buybacks and stock-based pay change your slice of a company, and why stock-based pay isn't free.",
+        model: "Buybacks use cash to cancel shares, so each remaining share owns a bigger slice and EPS rises. Stock-based pay gives staff new shares, which dilutes every other owner: the same profit is split among more shares. It's non-cash, so it's added back in cash flow and often left out of adjusted profit, but owners still pay through dilution, so it's a real cost.",
+        checklist: ["Buybacks shrink the share count", "New shares dilute existing owners", "Stock pay is non-cash but paid through dilution", "Check the share count over time"]
+      },
+      mastery: [
+        { q: "A company's free cash flow looks strong, but it adds back $2 billion of stock-based pay every year. What should an analyst do?", o: [
+          { t: "Treat the stock-based pay as a real cost when judging the cash", ok: true, why: "Right. Owners pay for it through dilution." },
+          { t: "Ignore it: it's non-cash", why: "Non-cash isn't free." },
+          { t: "Add it back a second time", why: "That would overstate cash even more." } ] },
+        { q: "Over five years, a company's share count rose 15% and its net income rose 15%. What happened to EPS?", o: [
+          { t: "It stayed roughly flat", ok: true, why: "Right. Profit grew, but so did the slices." },
+          { t: "It rose 15%", why: "The extra shares soaked up the growth." },
+          { t: "It rose 30%", why: "More shares lower EPS, they don't raise it." } ] },
+        { q: "When does a buyback most clearly help the owners who don't sell?", o: [
+          { t: "When the company buys its shares for less than they're worth", ok: true, why: "Right. Value moves from sellers to remaining owners." },
+          { t: "Whenever the share price is at a record high", why: "Overpaying moves value to the sellers." },
+          { t: "Always, at any price", why: "Price matters." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Stock-based pay is free because no cash is spent.\"", ok: true, why: "Right. Owners pay through dilution." },
+          { t: "\"New shares dilute existing owners.\"", why: "That's true." },
+          { t: "\"Buybacks shrink the share count.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "3.9",
+      title: "Different industries, different yardsticks",
+      needs: ["3.8"],
+      hook: {
+        q: "You'd judge a bakery by the profit it makes on its bread. Would you judge a bank by its EBITDA, profit before interest?",
+        o: ["Yes: every company is measured the same way", "No: interest is a bank's main business, so a measure before interest leaves out the core", "Banks don't make profits"],
+        ans: 1,
+        reveal: "Each industry has its own yardsticks, built around how it makes money. Use the right one, then compare within the industry."
+      },
+      cards: [
+        {
+          title: "Banks and REITs",
+          body: "Banks borrow and lend for a living, so interest is their raw material: EBITDA, enterprise value and debt-to-equity tell you little. Analysts use price-to-book (share price ÷ book equity per share), return on equity and the net interest margin (interest earned minus interest paid, compared with the assets that earn it). Real estate investment trusts (REITs) own buildings, and depreciation can understate what those are worth, so they report funds from operations (FFO): net income with real-estate depreciation added back and gains from selling property taken out. They're valued on price ÷ FFO per share.",
+          scenario: "A REIT reports net income of $50 million, real-estate depreciation of $80 million and a $10 million gain from selling a building. FFO = 50 + 80 − 10 = $120 million."
+        },
+        {
+          title: "Software and retailers",
+          body: "Young software companies often have no profit yet, so analysts look at EV/sales, recurring revenue and the \"Rule of 40\": revenue growth (%) plus profit margin (%) should be at least 40. It's a rule of thumb, not a law, and companies pick which margin to use. Retailers are judged on same-store sales (growth at stores open for over a year, leaving out new openings), inventory turnover and gross margin. Match the yardstick to the business, then compare within the industry.",
+          scenario: "A software firm growing 30% a year with a 15% free-cash-flow margin scores 45 on the Rule of 40. One growing 50% with a −20% margin scores 30."
+        }
+      ],
+      practice: [
+        { q: "Which yardsticks suit a bank best?", o: [
+          { t: "Price-to-book and return on equity", ok: true, why: "Right. Plus the net interest margin." },
+          { t: "EV/EBITDA", why: "Interest is a bank's business, so a before-interest measure misses the core." },
+          { t: "Same-store sales", why: "That's for retailers." } ] },
+        { q: "What does FFO add back to a REIT's net income?", o: [
+          { t: "Depreciation on its buildings", ok: true, why: "Right. And it takes out gains from selling property." },
+          { t: "Its rent", why: "Rent is already in revenue." },
+          { t: "Its dividends", why: "Dividends are paid out of earnings; they aren't added back." } ] },
+        { q: "What do same-store sales measure?", o: [
+          { t: "Sales growth at stores open for over a year, leaving out new openings", ok: true, why: "Right. It shows whether existing stores are selling more." },
+          { t: "How many stores a retailer owns", why: "That's a store count." },
+          { t: "Sales at rivals' stores", why: "It's the retailer's own stores." } ] }
+      ],
+      explain: {
+        prompt: "Explain why different industries use different metrics, with an example.",
+        model: "Each industry makes money differently, so the right yardstick differs. Banks earn from interest, so EBITDA and EV don't fit; they're judged on price-to-book and return on equity. REITs use funds from operations because depreciation understates their buildings. Software companies are judged on sales growth and the Rule of 40, and retailers on same-store sales. Match the metric to the business and compare within the industry.",
+        checklist: ["Industries make money differently", "Banks: price-to-book, ROE", "REITs: FFO", "Software: growth, Rule of 40; retailers: same-store sales", "Compare within the industry"]
+      },
+      mastery: [
+        { q: "Why is EV/EBITDA rarely used for banks?", o: [
+          { t: "Interest is a bank's main business, so a measure before interest leaves out the core", ok: true, why: "Right. Deposits and loans are its raw material." },
+          { t: "Banks have no debt", why: "Banks are mostly funded by deposits and debt." },
+          { t: "Banks aren't allowed to report EBITDA", why: "It's just not meaningful for them." } ] },
+        { q: "A REIT's P/E is 60, but its price ÷ FFO is 15. Why the gap?", o: [
+          { t: "Big depreciation on its buildings cuts net income but not FFO", ok: true, why: "Right. FFO adds real-estate depreciation back." },
+          { t: "FFO includes next year's rent", why: "It uses this year's results." },
+          { t: "The P/E must be a mistake", why: "Both are right; they measure different things." } ] },
+        { q: "A software company grows revenue 25% a year with a 20% profit margin. What's its Rule of 40 score?", o: [
+          { t: "45: it passes", ok: true, why: "Right. 25 + 20." },
+          { t: "5", why: "Add, don't subtract." },
+          { t: "500", why: "Add, don't multiply." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"You can compare ratios across any industries.\"", ok: true, why: "Right. Each industry has its own yardsticks and typical levels." },
+          { t: "\"Banks are often judged on price-to-book.\"", why: "That's true." },
+          { t: "\"REITs use FFO.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "3.10",
+      title: "Peers, not the whole market",
+      needs: ["3.9"],
+      hook: {
+        q: "Five similar companies have P/Es of 12, 14, 15, 16 and 200. The last one's profit nearly vanished this year. What's a fair \"typical\" P/E for the group?",
+        o: ["51.4, the simple average", "About 15: the middle value, since one outlier wrecks the average", "200, the highest"],
+        ans: 1,
+        reveal: "One tiny profit made a giant P/E and dragged the simple average to 51. The median (15), or the group's total value ÷ total profit (about 16.5), describes the group far better."
+      },
+      cards: [
+        {
+          title: "Compare with true peers",
+          body: "A company's ratios mean most next to its peers: companies in the same business, of similar size, growth and risk. Comparing a grocer's P/E with the whole stock market's mixes in software and chip companies that grow faster and trade at very different multiples. Analysts build a comparables (\"comps\") table of peers and ask why the company trades at a premium or a discount. Cheaper than peers can be a bargain, or deserved: slower growth, more debt or lower returns.",
+          scenario: "\"Trading at 12 times earnings against peers at 15\" is a classic pitch line. The next question is always: why is it cheaper?"
+        },
+        {
+          title: "Averages can mislead",
+          body: "A simple average of ratios is easily wrecked by one outlier: a company whose profit almost vanished can have a P/E of 200. The median (the middle value) ignores outliers, and the aggregate (the group's total market value ÷ its total profit) weights each company by size. Loss-making companies have no meaningful P/E, so they drop out of P/E averages, which can hide how many in a group lose money. Always ask which average you're looking at.",
+          scenario: "In one January 2026 dataset of about 6,000 U.S. listed companies, 57% had lost money over the previous year, so most had no meaningful P/E at all."
+        }
+      ],
+      practice: [
+        { q: "What's the best yardstick for a grocery chain's P/E?", o: [
+          { t: "Other grocery chains' P/Es", ok: true, why: "Right. Same business model." },
+          { t: "The whole stock market's P/E", why: "That mixes in very different businesses." },
+          { t: "A software company's P/E", why: "A very different business." } ] },
+        { q: "Five P/Es: 10, 11, 12, 13 and 90. What's the median?", o: [
+          { t: "12", ok: true, why: "Right. The middle value." },
+          { t: "27.2", why: "That's the simple average, dragged up by the 90." },
+          { t: "90", why: "That's the outlier." } ] },
+        { q: "Why can a simple average of P/Es mislead?", o: [
+          { t: "One company with tiny profits and a huge P/E can drag it far up", ok: true, why: "Right. Use the median or the aggregate." },
+          { t: "Averages are always wrong", why: "They're fine without outliers." },
+          { t: "P/Es can't be added", why: "They can; the problem is outliers." } ] }
+      ],
+      explain: {
+        prompt: "Explain why you compare a company with its peers rather than the whole market, and why an average ratio can mislead.",
+        model: "Peers are companies in the same business with similar size, growth and risk, so their ratios are a fair yardstick; the whole market mixes in very different businesses. A simple average of ratios can be dragged far off by one outlier, like a P/E of 200 from a company whose profit nearly vanished, so use the median or the group's total value divided by its total profit, and ask which average you're looking at.",
+        checklist: ["Peers: same business, similar size, growth and risk", "Not the whole market", "One outlier can wreck a simple average", "Use the median or the aggregate"]
+      },
+      mastery: [
+        { q: "A chipmaker trades at 30 times earnings. The whole market trades at 22 times; similar chipmakers at 38 times. Next to its peers, it looks…", o: [
+          { t: "Cheaper", ok: true, why: "Right. 30 against 38. Then ask why." },
+          { t: "More expensive", why: "That's against the whole market, not its peers." },
+          { t: "Exactly fairly priced", why: "Ratios alone can't show that." } ] },
+        { q: "Peers' P/Es: 8, 9, 10, 11 and 120. Which number best describes a typical peer?", o: [
+          { t: "10, the median", ok: true, why: "Right. The 120 is an outlier." },
+          { t: "31.6, the simple average", why: "The outlier drags it up." },
+          { t: "120", why: "That's the outlier." } ] },
+        { q: "A company trades at a 20% discount to its peers. What should you ask first?", o: [
+          { t: "Why: slower growth, more debt or lower returns?", ok: true, why: "Right. A discount can be deserved." },
+          { t: "Nothing: buy it", why: "Cheap can be cheap for a reason." },
+          { t: "Whether its peers have more shares", why: "Share count doesn't explain a P/E discount." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"An average P/E always describes a typical company.\"", ok: true, why: "Right. One outlier can wreck it." },
+          { t: "\"The median ignores outliers.\"", why: "That's true." },
+          { t: "\"Peers should be similar businesses.\"", why: "That's true." } ] }
+      ]
     }
   ],
 
   // The order the path shows, and the stall game that unlocks after skill 1.4.
-  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4"]
+  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10"]
 };

@@ -921,5 +921,167 @@ window.P0_RUBRICS = {
       { say: "Net margin is after interest and tax, not before.",
         patterns: [/\bnet margins?\b[^.;]{0,30}\bbefore (interest|tax)/i] }
     ]
+  },
+  "3.5": {
+    min: 3, need: [[0], [2]],
+    concepts: [
+      { label: "ROE = net income ÷ equity", hint: "How is return on equity worked out?",
+        any: [/\b(roe|return on equity)\b[^.;]{0,40}\b(net income|profits?|earnings)\b[^.;]{0,25}(divided by|÷|\/|over|per|on|for each|relative to)[^.;]{0,25}\b(equity|owners'?|shareholders'?|book value)\b/i,
+          /\b(net income|profits?|earnings)\s*(÷|\/|divided by|over)\s*(the )?(owners'? |shareholders'? )?(equity|book value)\b/i,
+          /\bprofits?\b[^.;]{0,20}\b(per|for each|on each|on every)\b[^.;]{0,15}\b(dollar|\$\s?1)\b[^.;]{0,25}\b(owners|equity|shareholders)\b/i,
+          /\b(roe|return on equity)\b[^.;]{0,30}\b(owners'?|shareholders'?) (money|investment|equity)\b/i,
+          /\b(roe|return on equity)\b[^.;]{0,10}\bdivides?\b[^.;]{0,20}\b(net income|profits?|earnings)\b[^.;]{0,10}\bby\b[^.;]{0,20}\bequity\b/i] },
+      { label: "ROIC counts all the money invested", hint: "What does return on invested capital compare profit with?",
+        any: [/\b(roic|return on (invested )?capital)\b[^.;]{0,80}\b(debt|lenders|all the money|invested capital|capital|both)\b/i,
+          /\b(debt (plus|and|\+) equity|lenders and owners|owners and lenders|lenders and shareholders|shareholders and lenders)\b/i,
+          /\b(after[- ]tax )?operating profit\b[^.;]{0,30}(divided by|÷|\/|over)/i] },
+      { label: "Compare profit with the money it took", hint: "Why doesn't profit in dollars show how good a business is?",
+        any: [/\b(compare\w*|relative to|divided by|÷|per|against|for each)\b[^.;]{0,40}\b(money|capital|investment|invested|equity|put in|it took|needed)\b/i,
+          /\b(same|equal)\s+profits?\b[^.;]{0,60}\b(more|less|different|bigger|smaller)\b[^.;]{0,20}\b(money|capital|investment)\b/i,
+          /\b(dollars?|size)\b[^.;]{0,30}\b(doesn'?t|don'?t|does not|do not|isn'?t|not)\b[^.;]{0,20}\b(show|tell|mean)\b/i,
+          /\bneeded (far |much |a lot )?(more|less) (money|capital)\b/i, /\bhow much (money|capital)\b[^.;]{0,30}\b(took|needed|it takes|invested|put in)\b/i,
+          /\bdivid\w* (it |them )?by\b[^.;]{0,25}\b(money|capital|investment|equity)\b/i, /\bneeded\b[^.;]{0,15}\$?[\d,]+[^.;]{0,30}\bprofits?\b/i] },
+      { label: "Borrowing can flatter ROE", hint: "What can debt do to return on equity?",
+        any: [/\b(debt|borrow\w*|leverage)\b[^.;]{0,50}\b(raise|raises|boost|boosts|inflat\w*|flatter\w*|lift|lifts|increase|increases|higher|bigger)\b[^.;]{0,20}\b(roe|return on equity)\b/i,
+          /\b(roe|return on equity)\b[^.;]{0,50}\b(debt|borrow\w*|leverage)\b/i, /\b(smaller|less) equity\b/i,
+          /\b(debt|borrow\w*|leverage)\b[^.;]{0,30}\b(roe|return on equity)\b/i] }
+    ],
+    wrong: [
+      { say: "More profit in dollars doesn't mean a better business: compare the profit with the money it took to earn it.",
+        patterns: [/\b(most|more|higher|bigger)\s+profits?\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,15}\b(means?|=|is|makes?)\b(?:(?!not\b|n't)[^.;]){0,15}\b(better|best|higher quality)\b/i] },
+      { say: "Return on equity is net income divided by equity, not by revenue.",
+        patterns: [/\b(roe|return on equity)\b[^.;]{0,15}\b(is|=)\b[^.;]{0,15}\b(profits?|net income)\b\s*(÷|\/|divided by|over)\s*(the )?(revenue|sales)\b/i] },
+      { say: "ROIC counts the debt as well as the equity.",
+        patterns: [/\broic\b[^.;]{0,20}\b(ignores?|excludes?|leaves out)\b[^.;]{0,10}\bdebt\b/i] }
+    ]
+  },
+  "3.6": {
+    min: 3, need: [[0], [1], [2]],
+    concepts: [
+      { label: "Debt-to-equity = debt ÷ equity", hint: "How does debt-to-equity compare borrowing with the owners' money?",
+        any: [/\bdebt[- ]to[- ]equity\b/i, /\bdebt\b\s*(÷|\/|divided by|over|compared (with|to)|relative to)\s*(the )?(owners'? |shareholders'? )?equity\b/i,
+          /\bborrow\w*\b[^.;]{0,30}\b(for each|per|every)\b[^.;]{0,15}\b(dollar|\$\s?1)\b[^.;]{0,25}\b(equity|owners)\b/i, /\bd\s*\/\s*e\b/i] },
+      { label: "Interest coverage = operating profit ÷ interest", hint: "How do you check whether profit easily pays the interest?",
+        any: [/\binterest coverage\b/i, /\b(operating profit|ebit|operating income|profits?)\b\s*(÷|\/|divided by|over)\s*(the )?interest\b/i,
+          /\b(times|x)\b[^.;]{0,20}\b(cover|pay)\w*\b[^.;]{0,20}\binterest\b/i, /\b(how easily|how many times|able to|can)\b[^.;]{0,30}\b(pay|cover)\w*\b[^.;]{0,20}\binterest\b/i] },
+      { label: "Debt can help", hint: "Why isn't debt always bad?",
+        any: [/\b(cheaper|cheap|tax[- ]deductible|deduct\w*|lift\w*|boost\w*|raise\w*|increase\w*|amplif\w*|magnif\w*|leverage)\b[^.;]{0,40}\b(returns?|roe|gains?|profits?|owners|growth)\b/i,
+          /\b(not always|isn'?t always|not necessarily|can be (good|useful|helpful))\b/i, /\bdebt\b[^.;]{0,60}\b(can|could|may)\b[^.;]{0,12}\b(help|be good|be useful)\b/i, /\bdebt (is|can be) fine\b/i,
+          /\b(earn\w*|returns?)\b[^.;]{0,30}\bmore than\b[^.;]{0,20}\binterest\b/i] },
+      { label: "It amplifies losses: thin coverage is risky", hint: "What happens to a borrower when profits fall?",
+        any: [/\b(amplif\w*|magnif\w*|cuts both ways|both ways|works both ways)\b/i,
+          /\b(profits?|earnings|sales)\b[^.;]{0,20}\b(fall|falls|drop|drops|decline|declines|shrink|shrinks)\b[^.;]{0,60}\b(interest|debt|payments?|lenders)\b/i,
+          /\b(thin|low|weak|near 1|close to 1)\b[^.;]{0,20}\bcoverage\b/i, /\b(still|must|has to|have to)\b[^.;]{0,15}\b(be )?pa(y|id)\w*\b[^.;]{0,20}\b(interest|debt|lenders)\b/i,
+          /\b(more risk|riskier|risky|dangerous|default\w*|bankrupt\w*|miss\w* payments?)\b/i] }
+    ],
+    wrong: [
+      { say: "Debt isn't always bad: it can lift the owners' returns. The risk is in how much there is and how easily it's paid.",
+        patterns: [/\b(all|any)\s+debt\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,10}\b(is|=)\b(?:(?!not\b|n't)[^.;]){0,10}\b(bad|dangerous|terrible)\b/i,
+          /\bdebt\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,10}\balways\b[^.;]{0,10}\b(bad|dangerous)\b/i] },
+      { say: "Interest coverage is operating profit divided by interest, not the other way round.",
+        patterns: [/\binterest coverage\b[^.;]{0,15}\b(is|=)\b[^.;]{0,10}\binterest\b\s*(÷|\/|divided by|over)/i] }
+    ]
+  },
+  "3.7": {
+    min: 3, need: [[0, 1], [2, 3]],
+    concepts: [
+      { label: "Yield = dividend ÷ price", hint: "How is dividend yield worked out?",
+        any: [/\byield\b[^.;]{0,40}\b(dividends?|payouts?|cash)\b[^.;]{0,30}(divided by|÷|\/|over|relative to|compared (with|to)|as a (share|percent\w*) of)[^.;]{0,20}\b(share )?price\b/i,
+          /\bdividends?\b[^.;]{0,15}\s*(÷|\/|divided by|over)\s*(the )?(share |stock )?price\b/i,
+          /\bdividends?\b[^.;]{0,30}\bas a (share|percent\w*) of\b[^.;]{0,10}\bprice\b/i,
+          /\byield\b[^.;]{0,20}\bcompar\w*\b[^.;]{0,25}\bdividends?\b[^.;]{0,20}\b(with|to|against)\b[^.;]{0,15}\bprice\b/i] },
+      { label: "Payout = dividends ÷ net income", hint: "How much of its profit does the company pay out?",
+        any: [/\bpayout( ratio)?\b[^.;]{0,40}\b(dividends?|paid out|pays out)\b[^.;]{0,30}(divided by|÷|\/|over|as a (share|percent\w*) of|of (its |the )?)[^.;]{0,15}\b(net income|profits?|earnings|eps)\b/i,
+          /\bdividends?\b\s*(÷|\/|divided by|over)\s*(the )?(net income|profits?|earnings|eps)\b/i,
+          /\b(share|portion|part|percent\w*|how much)\b[^.;]{0,15}\bof (its |the )?(profits?|earnings|net income)\b[^.;]{0,20}\bpaid out\b/i, /\bpayout ratio\b/i] },
+      { label: "A high yield can come from a falling price", hint: "Why might a yield suddenly look very high?",
+        any: [/\b(high|big|juicy|huge)\b[^.;]{0,30}\byields?\b[^.;]{0,60}\b(fall\w*|drop\w*|collaps\w*|crash\w*|plung\w*|lower)\b[^.;]{0,15}\b(price|shares?|stock)\b/i,
+          /\b(price|shares?|stock)\b[^.;]{0,20}\b(fall\w*|fell|drop\w*|collaps\w*|crash\w*|plung\w*)\b/i, /\b(dividend|yield) traps?\b/i, /\bexpect\w*\b[^.;]{0,30}\bcut\b/i,
+          /\b(fall\w*|drop\w*|collaps\w*|crash\w*|plung\w*|lower)\s+(share |stock )?price\b/i] },
+      { label: "Payout above 100% can't last; dividends can be cut", hint: "Can a company always keep paying its dividend?",
+        any: [/\b(over|above|more than)\s+100\s?%/i, /\b(pay|pays|paying) out more than (it|they) earns?\b/i, /\b(have|has|need|needs) to cut\b/i, /\bbefore (a|the) (dividend )?cut\b/i, /\b(cut|cuts|cancel\w*|reduc\w*|suspend\w*)\b[^.;]{0,20}\b(the )?dividends?\b/i,
+          /\bdividends?\b[^.;]{0,40}\b(cut|cancel\w*|not guaranteed|aren'?t guaranteed|isn'?t guaranteed|not promised|can stop|might stop)\b/i,
+          /\b(not|n't) (guaranteed|promised|safe)\b/i, /\bunsustainable\b|\bcan'?t last\b|\bwon'?t last\b|\bmay not last\b/i] }
+    ],
+    wrong: [
+      { say: "A high dividend yield isn't automatically safe: it often means the price fell because a cut is expected.",
+        patterns: [/\b(high|big)\s+(dividend )?yields?\b(?:(?!not\b|n't|\bno\b|never|might|may\b|could|can\b|often|sometimes|but)[^.;]){0,20}\b(means?|=|is|always)\b(?:(?!not\b|n't)[^.;]){0,20}\b(safe|safer|guaranteed|secure|reliable|good income|bargain)\b/i] },
+      { say: "Dividend yield is the dividend divided by the price, not the price divided by the dividend.",
+        patterns: [/\byield\b[^.;]{0,10}\b(is|=)\b[^.;]{0,10}\b(share )?price\b\s*(÷|\/|divided by|over)\s*(the )?dividends?\b/i] },
+      { say: "Dividends aren't guaranteed: a company's board can cut or cancel them.",
+        patterns: [/\bdividends?\b(?:(?!not\b|n't|\bno\b|never|aren|isn)[^.;]){0,15}\b(are|is)\s+(always\s+)?(guaranteed|promised)\b/i] }
+    ]
+  },
+  "3.8": {
+    min: 3, need: [[0], [1], [2]],
+    concepts: [
+      { label: "Buybacks shrink the share count", hint: "What does a buyback do to the number of shares?",
+        any: [/\b(buy ?backs?|buying back|repurchas\w*|bought back)\b[^.;]{0,60}\b(fewer|reduc\w*|shrink\w*|retire\w*|cancel\w*|lower\w*|less)\b/i,
+          /\b(buy ?backs?|buying back|repurchas\w*)\b[^.;]{0,60}\b(bigger|larger|grow\w*|increase\w*|raises?|rises?)\b[^.;]{0,15}\b(slice|share of|stake|eps|ownership)\b/i, /\bfewer shares\b/i,
+          /\bbuys? back\b[^.;]{0,40}\b(retir\w*|cancel\w*|fewer|bigger|grows?)\b/i, /\b(buy ?backs?|buying back|repurchas\w*)\s+(grow|grows|raise|raises|increase|increases|lift|lifts)\b/i] },
+      { label: "New shares dilute existing owners", hint: "What do new shares do to everyone else's slice?",
+        any: [/\bdilut\w*\b/i, /\b(new|more|extra) shares\b[^.;]{0,60}\b(smaller|shrink\w*|less|reduc\w*|splits?|split|spread|shared)\b/i,
+          /\b(slice|stake|ownership|share of)\b[^.;]{0,30}\b(smaller|shrink\w*|falls?|drops?)\b/i] },
+      { label: "Stock pay is non-cash but a real cost", hint: "Who really pays for stock-based pay?",
+        any: [/\b(stock[- ]based (pay|comp\w*)|sbc|stock pay|paying (staff|employees|workers) (in|with) (stock|shares|options))\b[^.;]{0,80}\b(real cost|costs?|expense|not free|isn'?t free|pay\w*)\b/i,
+          /\b(not|isn'?t|never)\s+(really |actually |truly )?free\b/i, /\b(owners|shareholders|investors)\b[^.;]{0,20}\b(still )?pay\w*\b/i,
+          /\bstock comp\w*\b[^.;]{0,40}\b(cost|expense)\b/i, /\b(genuine|real) cost\b/i, /\bnon-?cash\b[^.;]{0,40}\b(but|yet|still|real)\b/i] },
+      { label: "Check the share count over time", hint: "What number shows whether you're being diluted?",
+        any: [/\bshare count\b/i, /\bnumber of shares\b[^.;]{0,30}\b(over time|years?|trend|rising|falling|flat)\b/i, /\b(offset|cancel\w* out|keeps? (the count|it) flat)\b/i] }
+    ],
+    wrong: [
+      { say: "Stock-based pay isn't free: no cash leaves, but owners pay through dilution.",
+        patterns: [/\b(stock[- ]based (pay|comp\w*)|sbc|stock pay)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,30}\b(is|=)\s+(totally |completely |basically )?free\b/i,
+          /\bfree because\b[^.;]{0,20}\bno cash\b/i] },
+      { say: "Buybacks cancel shares; it's new shares that dilute.",
+        patterns: [/\b(buy ?backs?|buying back)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,15}\b(dilut\w*|creates? (more|new) shares|increases? the share count)\b/i] }
+    ]
+  },
+  "3.9": {
+    min: 3, need: [[0, 4], [1, 2, 3]],
+    concepts: [
+      { label: "Industries make money differently", hint: "Why would one yardstick not fit every industry?",
+        any: [/\b(industr\w*|sectors?|businesses|companies)\b[^.;]{0,40}\b(make|makes|earn|earns)\s+(their\s+|its\s+)?money\b[^.;]{0,20}\b(differ\w*|in different ways)\b/i,
+          /\bdifferent (ways|business models?)\b/i, /\b(depend\w*|based) on\b[^.;]{0,20}\bhow\b/i, /\bbusiness models?\b/i,
+          /\b(doesn'?t|don'?t|wouldn'?t|won'?t|not)\b[^.;]{0,15}\b(fit|work|apply|make sense|mean much)\b/i] },
+      { label: "Banks: price-to-book, ROE", hint: "What do analysts use for banks?",
+        any: [/\bbanks?\b[^.;]{0,80}\b(price[- ]to[- ]book|p\s*\/\s*b|book value|roe|return on equity|net interest margin)\b/i, /\b(price[- ]to[- ]book|p\s*\/\s*b)\b[^.;]{0,40}\bbanks?\b/i,
+          /\bbanks?\b[^.;]{0,60}\binterest\b[^.;]{0,40}\b(business|main|core|raw material|what they do)\b/i] },
+      { label: "REITs: FFO", hint: "What do REITs report instead of plain net income?",
+        any: [/\b(ffo|funds from operations)\b/i, /\breits?\b[^.;]{0,60}\bdepreciation\b/i] },
+      { label: "Software or retail yardsticks", hint: "What do analysts use for software companies or retailers?",
+        any: [/\b(rule of 40|ev\s*\/\s*sales|recurring revenue|arr|same[- ]store sales|inventory turnover|subscriptions?)\b/i, /\bsoftware\b[^.;]{0,60}\b(growth|sales|revenue)\b/i,
+          /\bretail\w*\b[^.;]{0,60}\b(same|stores?|inventory)\b/i] },
+      { label: "Compare within the industry", hint: "Who should the numbers be compared with?",
+        any: [/\b(compare|comparing|compared)\b[^.;]{0,40}\b(within|same|similar|peers?|industry|sector)\b/i, /\bwithin (an|the|each|its|their) (industry|sector)\b/i,
+          /\bmatch\w*\b[^.;]{0,25}\b(metric|yardstick|measure)\b/i, /\b(right|different|own|its own|their own)\s+(yardsticks?|metrics?|measures?)\b/i, /\bcompar\w*\b[^.;]{0,25}\b(other|similar|rival)\b/i] }
+    ],
+    wrong: [
+      { say: "You can't compare ratios across any industries: each has its own yardsticks and typical levels.",
+        patterns: [/\b(compare|use)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,20}\b(the same|one|any)\b[^.;]{0,15}\b(ratios?|metrics?|measures?)\b[^.;]{0,20}\b(any|every|all)\s+(industr\w*|compan\w*|sectors?)\b/i,
+          /\b(all|every)\s+(industries|companies|sectors)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,25}\b(use|measured|judged)\b[^.;]{0,10}\b(the )?same\b/i] }
+    ]
+  },
+  "3.10": {
+    min: 3, need: [[0], [2, 3]],
+    concepts: [
+      { label: "Peers: similar businesses", hint: "Which companies make a fair comparison?",
+        any: [/\bpeers?\b/i, /\b(similar|same)\b[^.;]{0,20}\b(businesses|companies|industry|sector|size|growth|risk)\b/i, /\bcomps?\b|\bcomparables\b/i, /\bcomparable (companies|firms|businesses)\b/i,
+          /\b(other|rival|similar)\s+(grocers|banks|retailers|companies|firms|businesses|chipmakers|bakeries|airlines|drugmakers)\b/i] },
+      { label: "Not the whole market", hint: "Why not compare with the market as a whole?",
+        any: [/\b(whole|entire|overall|broad)\s+(stock )?market\b/i, /\bs&p\s*500\b/i, /\b(different|other|unrelated)\s+(businesses|industries|sectors|kinds of companies)\b/i] },
+      { label: "One outlier can wreck a simple average", hint: "What can one extreme number do to an average?",
+        any: [/\boutliers?\b/i, /\b(one|a single|a few)\b[^.;]{0,30}\b(huge|giant|big|extreme|massive|crazy|high|tiny|weird)\b[^.;]{0,30}\b(p\s*\/?\s*e|ratio|number|value|profits?)\b/i,
+          /\b(drag\w*|skew\w*|distort\w*|pull\w*|throw\w* off|blow\w* up|inflat\w*)\b[^.;]{0,30}\b(average|mean)\b/i,
+          /\b(average|mean)\b[^.;]{0,40}\b(drag\w*|skew\w*|distort\w*|pull\w*|thrown off|blown up|inflat\w*|misleading|mislead\w*)\b/i, /\bloss[- ]?makers?\b|\blos(e|ing) money\b/i] },
+      { label: "Use the median or the aggregate", hint: "Which kind of average resists outliers?",
+        any: [/\bmedian\b/i, /\bmiddle (value|one|number)\b/i, /\b(aggregate|total (market )?value)\b[^.;]{0,40}\b(total (profits?|earnings|net income)|divided|÷|\/)/i, /\bweight\w*\b[^.;]{0,20}\b(by size|market cap)\b/i] }
+    ],
+    wrong: [
+      { say: "An average isn't always typical: one outlier can drag a simple average far from most companies.",
+        patterns: [/\b(average|mean)\b(?:(?!not\b|n't|\bno\b|never|can\b|could|may\b|might)[^.;]){0,20}\b(always|is always)\b[^.;]{0,20}\b(typical|right|accurate|fair|representative)\b/i] },
+      { say: "Compare with similar companies, not the whole market, which mixes in very different businesses.",
+        patterns: [/\bcompare\b(?:(?!not\b|n't|\bno\b|never|rather|instead)[^.;]){0,20}\b(it )?(with|to|against)\s+the\s+(whole|entire|overall)\s+market\b/i] }
+    ]
   }
 };
