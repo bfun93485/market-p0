@@ -2452,9 +2452,256 @@ window.P0_CONTENT = {
           { t: "\"The median ignores outliers.\"", why: "That's true." },
           { t: "\"Peers should be similar businesses.\"", why: "That's true." } ] }
       ]
+    },
+
+    // ---------- Branch 4: What makes a business good (D58). Sources: Porter, "The Five Competitive Forces That Shape
+    // Strategy", HBR January 2008; Damodaran January 2026 U.S. industry data (margins, % of money-losing firms). ----------
+    {
+      id: "4.1",
+      title: "Supply and demand",
+      needs: ["0.1"],
+      hook: {
+        q: "On a sunny day a street vendor sells umbrellas for $5. When a sudden storm hits, the price jumps to $15. Why?",
+        o: ["The vendor is just greedy", "Many more people want umbrellas right now, and there are only so many to sell", "The city set a new price"],
+        ans: 1,
+        reveal: "Prices move when demand or supply shifts. When buyers suddenly want more than sellers have, the price rises until the two balance again."
+      },
+      cards: [
+        {
+          title: "Demand and supply set the price",
+          body: "Demand is how much buyers want to buy at each price: at higher prices they usually buy less. Supply is how much sellers offer at each price: at higher prices they usually offer more. The market price settles where the two meet, at the price where the amount buyers want equals the amount sellers offer. No single seller decides it; it comes out of everyone's buying and selling.",
+          scenario: "Concert tickets: if 10,000 fans want seats and only 5,000 seats exist, resale prices climb until enough fans drop out."
+        },
+        {
+          title: "When demand or supply shifts",
+          body: "If demand rises (more buyers, or buyers wanting more), the price tends to rise; if supply rises (more sellers, or cheaper production), the price tends to fall. And the other way round. High prices and profits also attract new sellers, which adds supply and pulls prices back down, unless something keeps the newcomers out. That's why a business earning high profits needs protection from competition, which the next lessons explore.",
+          scenario: "A sneaker drop sells out and resale prices jump. When the brand restocks, supply rises and resale prices fall back."
+        }
+      ],
+      practice: [
+        { q: "A frost destroys half the orange crop. What happens to orange prices, all else equal?", o: [
+          { t: "They rise: supply has fallen", ok: true, why: "Right. Fewer oranges for the same buyers." },
+          { t: "They fall", why: "Less supply pushes prices up." },
+          { t: "Nothing: prices are fixed", why: "Prices move with supply and demand." } ] },
+        { q: "A study shows oranges are very healthy, and demand jumps. What happens to prices?", o: [
+          { t: "They rise", ok: true, why: "Right. More buyers want the same oranges." },
+          { t: "They fall", why: "More demand pushes prices up." },
+          { t: "They can't change", why: "They move with demand." } ] },
+        { q: "Why do high profits in an industry tend not to last if nothing keeps rivals out?", o: [
+          { t: "New sellers enter, adding supply and pushing prices down", ok: true, why: "Right. Profit attracts competition." },
+          { t: "The government always caps profits", why: "It usually doesn't." },
+          { t: "Customers refuse to pay for profitable products", why: "Competition, not customers' views on profit, erodes it." } ] }
+      ],
+      explain: {
+        prompt: "Explain how supply and demand set a price, and what happens when demand suddenly rises.",
+        model: "The price settles where the amount buyers want to buy equals the amount sellers want to sell. If demand suddenly rises, buyers want more than sellers have at the old price, so the price goes up until enough buyers drop out or sellers bring more to market. It isn't set by one greedy seller; it comes out of everyone's buying and selling.",
+        checklist: ["Price settles where demand meets supply", "More demand pushes the price up", "More supply pushes it down", "Not set by one greedy seller"]
+      },
+      mastery: [
+        { q: "A new factory doubles the supply of a phone chip while demand stays the same. What happens to the chip's price?", o: [
+          { t: "It tends to fall", ok: true, why: "Right. More supply, same demand." },
+          { t: "It tends to rise", why: "More supply pushes prices down." },
+          { t: "Nothing changes", why: "Supply changed, so the price moves." } ] },
+        { q: "Umbrellas jump from $5 to $15 in a storm. What best explains it?", o: [
+          { t: "Demand rose sharply while supply stayed the same", ok: true, why: "Right. Everyone wants one at once." },
+          { t: "The vendor suddenly became greedy", why: "The vendor could ask $15 on a sunny day, but nobody would pay it." },
+          { t: "Umbrellas cost more to make that day", why: "Costs didn't change; demand did." } ] },
+        { q: "An industry earns very high profits and nothing stops new firms from joining. What usually happens over time?", o: [
+          { t: "New firms join, supply rises and profits shrink", ok: true, why: "Right. Competition erodes unprotected profits." },
+          { t: "Profits keep rising forever", why: "Newcomers compete them away." },
+          { t: "Prices are frozen by law", why: "Usually they aren't." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Prices are set by whoever is greediest.\"", ok: true, why: "Right. Supply and demand set them." },
+          { t: "\"More supply tends to lower prices.\"", why: "That's true." },
+          { t: "\"More demand tends to raise prices.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "4.2",
+      title: "Elasticity and pricing power",
+      needs: ["4.1"],
+      hook: {
+        q: "A campus coffee shop raises its prices 10% and sells 4% fewer cups. What happens to its revenue?",
+        o: ["It falls 4%", "It rises about 5.6%", "It rises 10%"],
+        ans: 1,
+        reveal: "1.10 × 0.96 = 1.056. Customers barely cut back, so the higher price more than made up for the lost cups. That's pricing power."
+      },
+      cards: [
+        {
+          title: "Price elasticity",
+          body: "Price elasticity of demand measures how strongly buyers react to a price change: the % change in the amount bought ÷ the % change in price. If buyers cut back by a smaller percentage than the price rose, demand is inelastic, and raising the price raises revenue. If they cut back by a bigger percentage, demand is elastic, and raising the price loses revenue. Necessities and products with few substitutes tend to be inelastic; products with many close substitutes tend to be elastic.",
+          scenario: "The coffee shop: price +10%, cups −4%. Elasticity is about −0.4, so demand is inelastic, and revenue rises 5.6%."
+        },
+        {
+          title: "Pricing power",
+          body: "Pricing power is the ability to raise prices without losing many customers. It comes from whatever makes customers stick: a strong brand, few substitutes, high switching costs, or a product people need. It shows up in margins: companies that can pass rising costs on to customers protect their margins during inflation, while those that can't get squeezed. In January 2026 data, U.S. tobacco companies earned an average pre-tax operating margin of about 44%; grocery chains earned about 2%.",
+          scenario: "Analysts read earnings reports for \"price\" versus \"volume\". A company that raised prices 6% and sold only 1% less has pricing power that's working."
+        }
+      ],
+      practice: [
+        { q: "A price rises 10% and the amount sold falls 20%. Demand is…", o: [
+          { t: "Elastic: revenue falls", ok: true, why: "Right. Buyers cut back more than the price rose." },
+          { t: "Inelastic: revenue rises", why: "A 20% drop is bigger than the 10% rise." },
+          { t: "Impossible to tell", why: "Compare the two percentages." } ] },
+        { q: "Which product probably has the most pricing power?", o: [
+          { t: "A medicine with no alternative", ok: true, why: "Right. No substitutes, and people need it." },
+          { t: "A store-brand bottle of water", why: "Many close substitutes." },
+          { t: "A plain white T-shirt", why: "Many close substitutes." } ] },
+        { q: "If demand is inelastic and a company raises its price, its revenue…", o: [
+          { t: "Rises", ok: true, why: "Right. Buyers cut back less than the price rose." },
+          { t: "Falls", why: "That's elastic demand." },
+          { t: "Must stay exactly the same", why: "It rises when demand is inelastic." } ] }
+      ],
+      explain: {
+        prompt: "Explain price elasticity and pricing power, and why raising prices doesn't always lose revenue.",
+        model: "Price elasticity measures how much buyers cut back when the price rises. If they cut back by a smaller percentage than the price went up, demand is inelastic and revenue rises; if they cut back by more, demand is elastic and revenue falls. Pricing power is the ability to raise prices without losing many customers, which comes from things like strong brands, few substitutes or switching costs.",
+        checklist: ["Elasticity: how much buyers react to a price change", "Inelastic: revenue rises with price", "Elastic: revenue falls", "Pricing power comes from brands, few substitutes, switching costs"]
+      },
+      mastery: [
+        { q: "A streaming service raises its price 20% and loses 5% of its subscribers. About how does its revenue change?", o: [
+          { t: "Up about 14%", ok: true, why: "Right. 1.20 × 0.95 = 1.14." },
+          { t: "Down 5%", why: "The higher price more than makes up for the lost subscribers." },
+          { t: "Up 20%", why: "It lost some subscribers." } ] },
+        { q: "Gas prices jump, but people still drive to work. In the short run, demand for gas is…", o: [
+          { t: "Inelastic", ok: true, why: "Right. People can't easily cut back." },
+          { t: "Elastic", why: "They barely cut back." },
+          { t: "Unrelated to price", why: "It responds a little, just not much." } ] },
+        { q: "During inflation, which company is likeliest to protect its margins?", o: [
+          { t: "One that can raise prices without losing many customers", ok: true, why: "Right. Pricing power passes costs on." },
+          { t: "One selling a product with many cheap substitutes", why: "Its customers would switch." },
+          { t: "Whichever has the most revenue", why: "Size isn't pricing power." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Raising prices always loses revenue.\"", ok: true, why: "Right. Not when demand is inelastic." },
+          { t: "\"Products with few substitutes tend to have pricing power.\"", why: "That's true." },
+          { t: "\"With elastic demand, buyers react strongly to price.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "4.3",
+      title: "Market structures",
+      needs: ["4.2"],
+      hook: {
+        q: "A few big airlines carry most U.S. passengers. Does having so few competitors guarantee them big profits?",
+        o: ["Yes: few competitors means big profits", "No: in January 2026 data, about 61% of U.S.-listed air transport companies had lost money over the year", "Airlines aren't allowed to make profits"],
+        ans: 1,
+        reveal: "Few rivals isn't enough. Airlines sell nearly identical seats, carry huge fixed costs and fight fare wars, so profits stay thin."
+      },
+      cards: [
+        {
+          title: "Four market structures",
+          body: "Perfect competition: many sellers of an identical product and easy entry, so nobody can charge more than the market price, and long-run profits are competed away. Monopolistic competition: many sellers with slightly different products, so each has a little pricing power. Oligopoly: a few big firms that watch and react to each other's moves. Monopoly: one seller with no close substitutes, often regulated so it can't overcharge.",
+          scenario: "Tomatoes at a farmers' market, the pizza places near campus, the two or three airlines at a hub airport, and the only bridge into town."
+        },
+        {
+          title: "Few rivals isn't enough",
+          body: "Fewer, better-protected competitors usually means more profit can survive, but not always. When rivals sell nearly identical products, carry high fixed costs and fight over price, profits stay thin even with only a few players. If one cuts its price, the others usually match, so everyone keeps the same share and earns less: a price war. Agreeing with rivals to fix prices is illegal.",
+          scenario: "In January 2026 data, about 61% of U.S.-listed air transport companies had lost money over the previous year, and the industry's average operating margin was under 5%."
+        }
+      ],
+      practice: [
+        { q: "Many farmers sell identical wheat, and anyone can start farming. Which market structure is that?", o: [
+          { t: "Perfect competition", ok: true, why: "Right. Many sellers, identical product, easy entry." },
+          { t: "Monopoly", why: "That's one seller." },
+          { t: "Oligopoly", why: "That's a few big firms." } ] },
+        { q: "Three big carriers serve most of a country's mobile phone customers. Which structure is that?", o: [
+          { t: "Oligopoly", ok: true, why: "Right. A few big firms." },
+          { t: "Perfect competition", why: "That needs many small sellers." },
+          { t: "Monopoly", why: "There are three, not one." } ] },
+        { q: "Why is a monopoly, like a local water company, often regulated?", o: [
+          { t: "With no competitors, it could charge too much", ok: true, why: "Right. Regulators cap its prices or profits." },
+          { t: "Monopolies always lose money", why: "Unregulated, they could earn a lot." },
+          { t: "To make it compete with itself", why: "Regulation limits its pricing." } ] }
+      ],
+      explain: {
+        prompt: "Explain the main market structures and why having few competitors doesn't guarantee profits.",
+        model: "Markets range from perfect competition, with many sellers of identical products where profits get competed away, through monopolistic competition and oligopoly, with a few big rivals, to monopoly, with one seller. Fewer protected rivals usually means more profit, but not always: if the few sell identical products, carry high fixed costs and start price wars, as airlines do, profits stay thin.",
+        checklist: ["Perfect competition: many sellers, identical products", "Oligopoly: a few big rivals", "Monopoly: one seller", "Few rivals isn't enough: identical products and price wars keep profits thin"]
+      },
+      mastery: [
+        { q: "A city has hundreds of restaurants, each with a slightly different menu. Which structure is that?", o: [
+          { t: "Monopolistic competition", ok: true, why: "Right. Many sellers, each a little different." },
+          { t: "Monopoly", why: "That's one seller." },
+          { t: "Perfect competition", why: "Their products aren't identical." } ] },
+        { q: "In perfect competition, what happens to profits above the normal return in the long run?", o: [
+          { t: "They're competed away", ok: true, why: "Right. New sellers keep entering until they're gone." },
+          { t: "They grow forever", why: "Easy entry erodes them." },
+          { t: "The government sets them", why: "Competition does." } ] },
+        { q: "Two gas stations face each other at a crossing. One cuts its price by 10 cents. What usually happens?", o: [
+          { t: "The other matches, and both earn less", ok: true, why: "Right. A price war." },
+          { t: "The one that cut wins every customer forever", why: "The rival matches." },
+          { t: "Nothing changes", why: "The rival reacts." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Few competitors guarantees profit.\"", ok: true, why: "Right. Airlines show it doesn't." },
+          { t: "\"Price wars shrink margins.\"", why: "That's true." },
+          { t: "\"Monopolies are often regulated.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "4.4",
+      title: "Porter's five forces",
+      needs: ["4.3"],
+      hook: {
+        q: "Ride-hailing grew enormously for a decade, yet the biggest companies lost money for most of that time. What's the best explanation?",
+        o: ["Growth always brings profit, so the accounts must be wrong", "Riders and drivers switch apps easily and rivals compete on price, so growth didn't protect profits", "Cars are free to run"],
+        ans: 1,
+        reveal: "Michael Porter's five forces explain it: an industry's structure, not how fast it grows, decides how much profit it keeps."
+      },
+      cards: [
+        {
+          title: "Five forces",
+          body: "Michael Porter of Harvard Business School argued that five forces decide how much profit an industry keeps: rivalry among existing competitors, the threat of new entrants, the threat of substitutes (other ways to meet the same need), the bargaining power of buyers, and the bargaining power of suppliers. The stronger the forces, the more profit leaks away to rivals, newcomers, customers and suppliers.",
+          scenario: "A campus pizza shop: new shops open easily (entrants), there's only one cheese supplier nearby (suppliers), students compare prices on apps (buyers), instant noodles are cheap (substitutes), and three shops share the block (rivalry). Expect thin margins.",
+          source: "Michael E. Porter, \"The Five Competitive Forces That Shape Strategy\", Harvard Business Review, January 2008 (updating his 1979 article)"
+        },
+        {
+          title: "Structure beats growth",
+          body: "Porter argued that industry structure, not growth or short-term factors, sets long-run profitability. A fast-growing industry can still be a poor one if customers switch easily, newcomers keep arriving and rivals cut prices. A slow-growing industry can be very profitable if the forces are weak: loyal customers, few substitutes, high barriers to entry and suppliers with little power.",
+          scenario: "Ride-hailing: many riders and drivers use more than one app and switch on price, and new rivals can launch city by city, so years of fast growth didn't bring steady profits."
+        }
+      ],
+      practice: [
+        { q: "Which is one of Porter's five forces?", o: [
+          { t: "The threat of substitutes", ok: true, why: "Right. Other ways to meet the same need." },
+          { t: "The CEO's salary", why: "That isn't a competitive force." },
+          { t: "The share price", why: "That isn't a competitive force." } ] },
+        { q: "Students compare pizza prices on an app and switch shops to save a dollar. Which force is strong?", o: [
+          { t: "The bargaining power of buyers", ok: true, why: "Right. Customers can easily take their business elsewhere." },
+          { t: "The bargaining power of suppliers", why: "This is about customers." },
+          { t: "The threat of new entrants", why: "This is about existing customers switching." } ] },
+        { q: "An industry where anyone can start up with little money faces…", o: [
+          { t: "A high threat of new entrants", ok: true, why: "Right. Low barriers to entry." },
+          { t: "A low threat of new entrants", why: "Easy entry means a high threat." },
+          { t: "No rivalry at all", why: "Easy entry usually means more rivals." } ] }
+      ],
+      explain: {
+        prompt: "Explain Porter's five forces and why a fast-growing industry isn't always a profitable one.",
+        model: "Porter's five forces are rivalry among competitors, the threat of new entrants, the threat of substitutes, and the bargaining power of buyers and of suppliers. The stronger they are, the more profit leaks away. Industry structure, not growth, sets long-run profitability, so a fast-growing industry where customers switch easily and newcomers keep arriving, like ride-hailing, can still struggle to make money.",
+        checklist: ["Rivalry", "New entrants", "Substitutes", "Buyer and supplier power", "Structure, not growth, sets profitability"]
+      },
+      mastery: [
+        { q: "Only one company makes a key part that every carmaker needs. Which force is strong for the carmakers?", o: [
+          { t: "The bargaining power of suppliers", ok: true, why: "Right. The supplier can name its price." },
+          { t: "The bargaining power of buyers", why: "The carmakers are the buyers here, and they're weak." },
+          { t: "The threat of substitutes", why: "There's no substitute part, which is the problem." } ] },
+        { q: "Video calls let companies skip many business trips. For airlines, that's…", o: [
+          { t: "A threat of substitutes", ok: true, why: "Right. Another way to meet the same need." },
+          { t: "The bargaining power of suppliers", why: "Video-call firms don't supply airlines." },
+          { t: "A new entrant into flying", why: "They don't fly planes; they replace the trip." } ] },
+        { q: "Which industry is likely to keep the most profit?", o: [
+          { t: "Loyal customers, few substitutes, high barriers to entry and weak suppliers", ok: true, why: "Right. Weak forces everywhere." },
+          { t: "Easy entry, many substitutes and price-shopping customers", why: "Strong forces leak profit." },
+          { t: "Any industry that's growing fast", why: "Growth doesn't fix a bad structure." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Growth is what makes an industry profitable.\"", ok: true, why: "Right. Structure does." },
+          { t: "\"Easy entry tends to compete profits away.\"", why: "That's true." },
+          { t: "\"Powerful suppliers can squeeze an industry's margins.\"", why: "That's true." } ] }
+      ]
     }
   ],
 
   // The order the path shows, and the stall game that unlocks after skill 1.4.
-  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10"]
+  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "4.1", "4.2", "4.3", "4.4"]
 };

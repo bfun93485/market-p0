@@ -30,7 +30,8 @@
     "2.1": "scale", "2.2": "harvest", "2.3": "moneybag", "2.4": "juicebox", "2.5": "banknote", "2.6": "gift", "2.7": "numbers", "2.8": "puzzle",
     "2.9": "chartup", "2.10": "medal", "2.11": "sparkles", "2.12": "news", "2.13": "informed",
     "3.1": "brain", "3.2": "pizza", "3.3": "building", "3.4": "barchart", "3.5": "trophy",
-    "3.6": "umbrella", "3.7": "gift", "3.8": "people", "3.9": "puzzle", "3.10": "scale" };
+    "3.6": "umbrella", "3.7": "gift", "3.8": "people", "3.9": "puzzle", "3.10": "scale",
+    "4.1": "umbrella", "4.2": "label", "4.3": "people", "4.4": "shield" };
   var CARD_ART = {
     "0.1": ["puzzle", "ticket"], "0.2": ["numbers", "pizza"], "0.3": ["rocket", "tshirt"], "0.4": ["building", "people"], "0.5": ["scroll", "lemon"],
     "0.6": ["banknote", "juicebox"], "0.7": ["scale", "umbrella"], "1.1": ["ticket", "ticket"], "1.2": ["ticket", "shield"], "1.3": ["bolt", "lock"], "1.4": ["apple", "snowflake"],
@@ -41,7 +42,8 @@
     "2.11": ["sparkles", "shield"], "2.12": ["scroll", "informed"], "2.13": ["fire", "noentry"],
     "3.1": ["target", "scale"], "3.2": ["pizza", "fire"], "3.3": ["building", "scale"], "3.4": ["numbers", "basket"],
     "3.5": ["moneybag", "bank"], "3.6": ["scale", "shield"], "3.7": ["banknote", "fire"], "3.8": ["pizza", "people"],
-    "3.9": ["bank", "store"], "3.10": ["people", "numbers"]
+    "3.9": ["bank", "store"], "3.10": ["people", "numbers"],
+    "4.1": ["umbrella", "tshirt"], "4.2": ["juicebox", "crown"], "4.3": ["harvest", "fire"], "4.4": ["pizza", "rocket"]
   };
   var UNITS = [
     { n: 1, title: "Market basics", sub: "How stocks, prices and markets work", cls: "u1", art: "building", ids: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"] },
@@ -54,7 +56,9 @@
     { n: 6, title: "Reading the numbers", sub: "Ratios: how expensive and how good a company is", cls: "u6", art: "target",
       ids: ["3.1", "3.2", "3.3", "3.4", "3.5"] },
     { n: 7, title: "Debt, payouts and peers", sub: "Debt risk, dividends, dilution, industry yardsticks and fair comparisons", cls: "u7", art: "scale",
-      ids: ["3.6", "3.7", "3.8", "3.9", "3.10"] }
+      ids: ["3.6", "3.7", "3.8", "3.9", "3.10"] },
+    { n: 8, title: "What makes a business good", sub: "Supply and demand, pricing power, competition and the five forces", cls: "u8", art: "store",
+      ids: ["4.1", "4.2", "4.3", "4.4"] }
   ];
   var ZIG = [0, 58, 86, 58, 0, -58, -86, -58];
   var PRAISE = ["Nailed it!", "Sharp!", "Spot on!", "Exactly right!", "You've got it!", "Nice read!"];
@@ -252,6 +256,38 @@
       return '<div class="diagram"><p class="label">Sunny Cup, year one: where each sales dollar goes</p>' +
         row("Revenue", "$500,000", 100) + row("Gross profit", "$350,000", 70) + row("Operating profit", "$90,000", 18) + row("Net income", "$60,000", 12) +
         '<p class="small">Gross margin 70%, operating margin 18%, net margin 12%.</p></div>';
+    },
+    "4.1:0": function () {
+      return '<div class="diagram"><p class="label">Where the price settles</p><div class="dg-book num">' +
+        '<span class="h">Price</span><span class="h">Buyers want</span><span class="h">Sellers offer</span>' +
+        "<span>$3</span><span>900</span><span>300</span>" +
+        '<span class="best">$5</span><span class="best">600</span><span class="best">600</span>' +
+        "<span>$7</span><span>300</span><span>900</span>" +
+        '</div><p class="small" style="margin-top:8px">At $3 buyers want more than is offered (a shortage); at $7 more is offered than buyers want (a surplus). The price settles at $5, where they match.</p></div>';
+    },
+    "4.2:0": function () {
+      return '<div class="diagram"><p class="label">The campus coffee shop raises prices 10%</p><div class="dg-book wide-mid num">' +
+        '<span class="h">Week</span><span class="h">Price × cups</span><span class="h">Revenue</span>' +
+        "<span>Before</span><span>$4.00 × 1,000</span><span>$4,000</span>" +
+        '<span class="best">After</span><span class="best">$4.40 × 960</span><span class="best">$4,224</span>' +
+        '</div><p class="small" style="margin-top:8px">Cups fell 4%, less than the 10% price rise: demand is inelastic, so revenue rose 5.6%.</p></div>';
+    },
+    "4.3:0": function () {
+      return '<div class="diagram"><p class="label">From many sellers to one</p><div class="dg-two">' +
+        "<div><b>Perfect competition</b><br><span class=\"small\">Many sellers, identical product: wheat</span></div>" +
+        "<div><b>Monopolistic competition</b><br><span class=\"small\">Many sellers, each a bit different: restaurants</span></div>" +
+        "<div><b>Oligopoly</b><br><span class=\"small\">A few big firms: airlines</span></div>" +
+        "<div><b>Monopoly</b><br><span class=\"small\">One seller, often regulated: the water company</span></div>" +
+        "</div></div>";
+    },
+    "4.4:0": function () {
+      return '<div class="diagram"><p class="label">Five forces on a campus pizza shop</p><div class="dg-stack">' +
+        "<div><b>Rivalry</b> · three shops on the same block</div>" +
+        "<div><b>New entrants</b> · new shops open easily</div>" +
+        "<div><b>Substitutes</b> · cheap instant noodles</div>" +
+        "<div><b>Buyer power</b> · students compare prices on apps</div>" +
+        "<div><b>Supplier power</b> · only one cheese supplier nearby</div>" +
+        '</div><p class="small" style="margin-top:8px">Every force is strong, so expect thin margins.</p></div>';
     },
     "3.5:0": function () {
       return '<div class="diagram"><p class="label">Same profit, different money put in</p><div class="dg-book wide-mid num">' +

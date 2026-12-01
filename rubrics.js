@@ -1083,5 +1083,98 @@ window.P0_RUBRICS = {
       { say: "Compare with similar companies, not the whole market, which mixes in very different businesses.",
         patterns: [/\bcompare\b(?:(?!not\b|n't|\bno\b|never|rather|instead)[^.;]){0,20}\b(it )?(with|to|against)\s+the\s+(whole|entire|overall)\s+market\b/i] }
     ]
+  },
+
+  // ---------- Branch 4: What makes a business good (D58) ----------
+  "4.1": {
+    min: 2, need: [[0], [1]],
+    concepts: [
+      { label: "Price settles where demand meets supply", hint: "Where does the market price settle?",
+        any: [/\b(supply and demand|demand and supply)\b/i, /\b(where|when)\b[^.;]{0,40}\b(buyers|demand)\b[^.;]{0,40}\b(equals?|matches?|meets?|balances?)\b[^.;]{0,30}\b(sellers|supply)\b/i,
+          /\b(meet|meets|balance|balances|equal|equals|match|matches)\b[^.;]{0,30}\b(supply|demand)\b/i, /\bbuyers\b[^.;]{0,40}\bsellers\b/i,
+          /\b(matches|equals|meets)\b[^.;]{0,30}\b(quantity|amount) (offered|supplied|for sale)\b/i] },
+      { label: "More demand pushes the price up", hint: "What happens to the price when demand suddenly rises?",
+        any: [/\b(demand|buyers|people want)\b[^.;]{0,40}\b(rises?|rose|jumps?|increases?|goes up|grows?|more|surges?|spikes?)\b[^.;]{0,60}\bprices?\b[^.;]{0,20}\b(rises?|goes up|increases?|jumps?|up|higher|climbs?)\b/i,
+          /\b(more|higher)\s+demand\b[^.;]{0,40}\b(higher|raises?|pushes?|up)\b/i, /\bprices?\b[^.;]{0,20}\b(rises?|goes up|climbs?|jumps?|increases?)\b[^.;]{0,40}\b(until|till)\b/i,
+          /\bwant more than\b/i, /\bmore (buyers|people) than\b/i, /\b(gets?|becomes?) more expensive\b/i] },
+      { label: "More supply pushes it down", hint: "And when supply rises?",
+        any: [/\b(supply|sellers)\b[^.;]{0,40}\b(rises?|increases?|grows?|more|goes up)\b[^.;]{0,50}\bprices?\b[^.;]{0,15}\b(falls?|drops?|down|lower|decreases?)\b/i,
+          /\bmore (supply|sellers)\b[^.;]{0,40}\b(lower|down|falls?|drops?)\b/i, /\b(sellers|suppliers)\b[^.;]{0,20}\b(supply|sell|make|produce|bring)\b[^.;]{0,15}\bmore\b/i] },
+      { label: "Not set by one greedy seller", hint: "Does one seller decide the price?",
+        any: [/\b(greed\w*|isn'?t set|not set|no ?one (sets|decides)|nobody (sets|decides)|not (decided|chosen) by|no single seller)\b/i,
+          /\b(everyone'?s|everybody'?s|all the)\b[^.;]{0,20}\b(buying|selling|choices|trades?)\b/i] }
+    ],
+    wrong: [
+      { say: "Prices aren't set by greed: they move with supply and demand.",
+        patterns: [/\b(seller|vendor|company|store|shop)\b[^.;]{0,20}\b(is|are|was|being|gets?)\s+(just\s+|so\s+)?greedy\b/i, /\bgreed\w*\b[^.;]{0,20}\b(sets?|decides?)\b[^.;]{0,10}\bprices?\b/i] },
+      { say: "More demand pushes prices up, not down.",
+        patterns: [/\b(demand|buyers)\b[^.;]{0,20}\b(rises?|increases?|jumps?)\b(?:(?!not\b|n't)[^.;]){0,30}\bprices?\b[^.;]{0,10}\b(falls?|drops?|goes down|decreases?)\b/i] }
+    ]
+  },
+  "4.2": {
+    min: 3, need: [[1, 2]],
+    concepts: [
+      { label: "Elasticity: how much buyers react to a price change", hint: "What does price elasticity measure?",
+        any: [/\belasticity\b/i, /\b(how much|how many|how strongly)\b[^.;]{0,40}\b(buy|buyers|customers|people|demand|quantity)\b[^.;]{0,40}\bprices?\b/i,
+          /\b(cut back|buy less|buy fewer|sell fewer|stop buying|react|respond|sensitive)\b[^.;]{0,40}\bprices?\b/i, /\b(%|percent\w*) change in (quantity|demand|the amount)\b/i,
+          /\b(in)?elastic\b[^.;]{0,30}\b(people|buyers|customers)\b[^.;]{0,30}\b(switch\w*|leave|cut back|stop|buy less|react|barely)\b/i,
+          /(%|\bpercent\w*)\s+(drop|fall|change|decline)\s+in\s+(sales|quantity|demand|units)\b/i] },
+      { label: "Inelastic: revenue rises with price", hint: "When does raising the price raise revenue?",
+        any: [/\binelastic\b/i, /\b(smaller|less|fewer|only a little|a little|barely)\b[^.;]{0,50}\b(revenue|sales|takes? in)\b[^.;]{0,15}\b(rises?|goes up|increases?|up|more)\b/i,
+          /\brevenue\b[^.;]{0,30}\b(rises?|goes up|increases?)\b/i, /\bbarely (cut back|buy less|change)\b/i, /\b(raises?|increases?|boosts?|lifts?)\s+(its |the )?revenue\b/i] },
+      { label: "Elastic: revenue falls", hint: "When does raising the price lose revenue?",
+        any: [/\belastic\b/i, /\b(more|bigger|a lot|lots)\b[^.;]{0,40}\b(revenue|sales)\b[^.;]{0,15}\b(falls?|drops?|goes down|decreases?|less)\b/i, /\brevenue\b[^.;]{0,20}\b(falls?|drops?|goes down|decreases?)\b/i] },
+      { label: "Pricing power comes from brands, few substitutes, switching costs", hint: "What gives a company pricing power?",
+        any: [/\bpricing power\b/i, /\b(brands?|few substitutes|no substitutes|no alternatives?|switching costs?|necessit\w*|loyal\w*|addict\w*)\b/i, /\bno (good |real |close )?(alternatives?|substitutes?)\b/i,
+          /\braise\w* (its |their )?prices?\b[^.;]{0,40}\b(without|and still|keep)\b/i] }
+    ],
+    wrong: [
+      { say: "Raising prices doesn't always lose revenue: with inelastic demand, revenue rises.",
+        patterns: [/\b(raising|raise|higher)\s+(the\s+)?prices?\b(?:(?!not\b|n't|\bno\b|never|doesn|don)[^.;]){0,20}\balways\b[^.;]{0,25}\b(loses?|lose|lowers?|cuts?|falls?|less)\b/i] },
+      { say: "With inelastic demand, a higher price raises revenue, because buyers barely cut back.",
+        patterns: [/\binelastic\b(?:(?!not\b|n't)[^.;]){0,40}\brevenue\b[^.;]{0,10}\b(falls?|drops?|goes down|decreases?)\b/i] }
+    ]
+  },
+  "4.3": {
+    min: 3, need: [[0, 1, 2], [3]],
+    concepts: [
+      { label: "Perfect competition: many sellers, identical products", hint: "What's the most competitive structure?",
+        any: [/\bperfect(ly)? competi\w*\b/i, /\bmany (sellers|firms|companies|competitors)\b/i, /\b(identical|same) products?\b/i] },
+      { label: "Oligopoly: a few big rivals", hint: "What's it called when a few big firms dominate?",
+        any: [/\boligopol\w*\b/i, /\b(a few|few|two or three|handful of)\s+(big |large |major )?(firms|companies|rivals|players|competitors|sellers|airlines|carriers)\b/i] },
+      { label: "Monopoly: one seller", hint: "And when there's only one seller?",
+        any: [/\bmonopol(y|ies|ist)\b/i, /\b(one|single|only one)\s+(seller|firm|company|provider|supplier)\b/i, /\b(vs\.?|versus|to just|to) one\b/i] },
+      { label: "Few rivals isn't enough", hint: "Why might a few rivals still earn thin profits?",
+        any: [/\b(identical|same|similar) (products?|seats|services?)\b[^.;]{0,60}\b(thin|low|small|price wars?|compete)\b/i, /\bprice wars?\b/i, /\b(high )?fixed costs?\b/i,
+          /\b(not|n't|doesn'?t|don'?t|never)\b[^.;]{0,20}\bguarantee\w*\b/i, /\bairlines?\b[^.;]{0,80}\b(lose|lost|losing|thin|low|money)\b/i, /\bmatch\w*\b[^.;]{0,25}\b(price|cut)\w*\b/i, /\bearn\w* (little|less|very little)\b/i] }
+    ],
+    wrong: [
+      { say: "Few competitors doesn't guarantee profit: identical products, high fixed costs and price wars can keep profits thin.",
+        patterns: [/\b(few|fewer|less)\s+(competitors|rivals|firms|companies)\b(?:(?!not\b|n't|\bno\b|never|doesn|don)[^.;]){0,20}\b(guarantee\w*|always|means?)\b(?:(?!not\b|n't)[^.;]){0,20}\b(profits?|profitable|money)\b/i] },
+      { say: "Perfect competition has many sellers; a monopoly has one.",
+        patterns: [/\bperfect competition\b[^.;]{0,20}\b(is|=|means|has)\b[^.;]{0,15}\b(one|single) (seller|firm|company)\b/i] }
+    ]
+  },
+  "4.4": {
+    min: 4, need: [[4]],
+    concepts: [
+      { label: "Rivalry", hint: "What about the competitors already in the industry?",
+        any: [/\brival\w*\b/i, /\bcompetition (between|among)\b/i, /\bexisting competitors\b/i] },
+      { label: "New entrants", hint: "What about newcomers?",
+        any: [/\bentrants?\b/i, /\bnew (competitors|rivals|firms|companies|players)\b/i, /\bbarriers? to entry\b|\beasy (to )?(enter|entry|start)\b/i, /\b(newcomers?|entry)\b/i] },
+      { label: "Substitutes", hint: "What about other ways to meet the same need?",
+        any: [/\bsubstitut\w*\b/i, /\b(other ways|alternatives?)\b/i] },
+      { label: "Buyer and supplier power", hint: "What about the customers and the suppliers?",
+        any: [/\b(buyers?|customers?)\b[^.;]{0,30}\b(power|bargaining|leverage|switch\w*)\b/i, /\bsuppliers?\b[^.;]{0,30}\b(power|bargaining|leverage)\b/i, /\bbargaining power\b/i,
+          /\bpower of (buyers|suppliers|customers)\b/i] },
+      { label: "Structure, not growth, sets profitability", hint: "Why doesn't fast growth guarantee profit?",
+        any: [/\b(structure|forces)\b[^.;]{0,60}\b(not|rather than|instead of|more than)\b[^.;]{0,20}\bgrowth\b/i,
+          /\b(grow\w*|fast[- ]growing)\b[^.;]{0,60}\b(doesn'?t|does not|isn'?t|not|can still|still)\b[^.;]{0,40}\b(profit\w*|money|guarantee\w*|struggl\w*|lose|losing|help|helps)\b/i,
+          /\bride[- ]hailing\b/i, /\b(grow\w*)\b[^.;]{0,40}\b(but|yet)\b[^.;]{0,40}\b(lose|losing|lost|thin|struggl\w*|no profit)\b/i] }
+    ],
+    wrong: [
+      { say: "Growth doesn't make an industry profitable: its structure (the five forces) does.",
+        patterns: [/\b(growth|growing|fast[- ]growing)\b(?:(?!not\b|n't|\bno\b|never|isn|doesn|but|yet|still)[^.;]){0,25}\b(makes?|means?|guarantees?|=|always)\b(?:(?!not\b|n't)[^.;]){0,20}\b(profit\w*|money)\b/i] }
+    ]
   }
 };
