@@ -1839,9 +1839,256 @@ window.P0_CONTENT = {
           { t: "\"Receivables outrunning sales is a warning sign.\"", why: "That's true." },
           { t: "\"Hidden debt can sit off the balance sheet.\"", why: "That's true." } ] }
       ]
+    },
+
+    // ---------- Branch 3: Reading the numbers (D56). Sunny Cup's year one carries on: revenue 500, gross profit 350,
+    // operating profit 90, net income 60, EBITDA 140, loan 200, cash 140 (in $ thousands); 60,000 shares, EPS $1.00.
+    // Where a share price is needed, the lessons say "if its shares sold at $15" (it isn't a listed company). ----------
+    {
+      id: "3.1",
+      title: "The four questions ratios answer",
+      needs: ["2.8"],
+      hook: {
+        q: "A friend says: \"This stock's P/E is only 6, so it's a great buy.\" What's missing from that argument?",
+        o: ["Nothing: a low P/E proves it's cheap and good", "Whether the business is good, how risky it is, and what's happening to each share", "The company's logo and ticker symbol"],
+        ans: 1,
+        reveal: "One ratio answers one question. Investors ask four: how expensive is it, how good is the business, how risky is it, and what's happening to my slice?"
+      },
+      cards: [
+        {
+          title: "Four questions, four kinds of ratio",
+          body: "A ratio compares two numbers, such as price with profit. Most ratios answer one of four questions. How expensive is it? Valuation ratios like the price-to-earnings ratio (P/E) compare the price with what you get. How good is the business? Profitability ratios like profit margins and return on equity. How risky is it? Debt ratios like debt compared with equity, and interest coverage. What's happening to my slice? Per-share figures like earnings per share, dividends per share and the share count.",
+          scenario: "Buying a used car: you check the price against similar cars, its condition, whether a loan is still owed on it, and whether anyone else has a claim on it. Four different checks."
+        },
+        {
+          title: "One ratio is never enough",
+          body: "Each ratio answers only its own question, and means little without a yardstick: the company's own past and similar companies. A low P/E might be a bargain or a business whose profits are about to fall; high margins don't help if the company can't pay its debts; rising EPS can come from buybacks rather than growth. Read several ratios together, and for each one ask what it does and doesn't tell you.",
+          scenario: "Two stocks both trade at 10 times earnings. One is a steady supermarket chain; the other is a carmaker whose profits are forecast to halve next year. Same ratio, very different stories."
+        }
+      ],
+      practice: [
+        { q: "Which question does the price-to-earnings ratio (P/E) mainly answer?", o: [
+          { t: "How expensive is the stock?", ok: true, why: "Right. It compares the price with the profit you get." },
+          { t: "How risky is its debt?", why: "That's a debt ratio's job." },
+          { t: "How many shares are there?", why: "P/E compares price with earnings." } ] },
+        { q: "Debt compared with equity mainly tells you…", o: [
+          { t: "How risky the company is", ok: true, why: "Right. More borrowing means more risk if profits fall." },
+          { t: "How expensive the stock is", why: "That's valuation, like P/E." },
+          { t: "How big its profit margins are", why: "That's profitability." } ] },
+        { q: "Why does a ratio need a yardstick?", o: [
+          { t: "A number like \"P/E of 15\" means little until you compare it with the company's past and similar companies", ok: true, why: "Right. Context turns a number into information." },
+          { t: "Because ratios are always wrong", why: "They're useful in context." },
+          { t: "It doesn't: every ratio is good or bad on its own", why: "That's the misconception this lesson fixes." } ] }
+      ],
+      explain: {
+        prompt: "Explain the four questions ratios help answer, and why one ratio isn't enough to judge a stock.",
+        model: "Ratios answer four questions: how expensive the stock is (like P/E), how good the business is (like profit margins), how risky it is (like debt compared with equity), and what's happening to each share (like EPS or dilution). One ratio answers only one question, so you read several together and compare them with the company's past and its peers.",
+        checklist: ["How expensive (valuation)", "How good (profitability)", "How risky (debt)", "What's happening to my slice (per share)", "One ratio isn't enough"]
+      },
+      mastery: [
+        { q: "Which kind of ratio answers \"how risky is this company?\"", o: [
+          { t: "Debt ratios, like debt compared with equity", ok: true, why: "Right. Debt raises the risk if profits fall." },
+          { t: "Valuation ratios, like P/E", why: "Those answer \"how expensive?\"" },
+          { t: "Per-share figures, like dividends per share", why: "Those answer \"what's happening to my slice?\"" } ] },
+        { q: "A stock has the lowest P/E in its industry. What should you check before calling it a bargain?", o: [
+          { t: "Whether its profits are shrinking, it's heavily in debt or it keeps issuing shares", ok: true, why: "Right. A low price can have a good reason." },
+          { t: "Nothing: the lowest P/E is always the best buy", why: "Low can mean trouble ahead." },
+          { t: "Only yesterday's share price", why: "That doesn't explain why the P/E is low." } ] },
+        { q: "Company X keeps 30 cents of profit from every dollar of sales but owes ten times its equity. What does that show?", o: [
+          { t: "A good business can still be risky: each question needs its own ratio", ok: true, why: "Right. Profitability and risk are separate questions." },
+          { t: "High margins cancel out any amount of debt", why: "Debt can sink a profitable company if sales fall." },
+          { t: "Debt doesn't matter to shareholders", why: "Lenders are paid first; heavy debt puts owners at risk." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"One ratio tells you if a stock is good.\"", ok: true, why: "Right. Each ratio answers one question." },
+          { t: "\"A ratio needs a yardstick, like the company's past or its peers.\"", why: "That's true." },
+          { t: "\"Debt ratios measure risk.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "3.2",
+      title: "The P/E ratio",
+      needs: ["3.1", "2.10"],
+      hook: {
+        q: "Two pizza shops are each for sale for $300,000. Shop A makes $60,000 of profit a year; Shop B makes $15,000. Which costs more for each dollar of profit?",
+        o: ["Shop A, because it makes more", "Shop B: $20 for each $1 of profit, against $5 for Shop A", "They cost the same: both are $300,000"],
+        ans: 1,
+        reveal: "That's the price-to-earnings ratio: price ÷ earnings. Shop A sells for 5 times its profit; Shop B for 20 times. Whether Shop B is too expensive depends on what happens to its profit next."
+      },
+      cards: [
+        {
+          title: "Price ÷ earnings",
+          body: "The price-to-earnings ratio (P/E) is the share price divided by earnings per share. (Market cap ÷ net income gives the same answer.) It tells you how many dollars investors pay for each $1 of a year's profit. A trailing P/E uses the last 12 months' earnings; a forward P/E uses analysts' forecasts for the next 12 months, so it's only as good as the forecast.",
+          scenario: "A $30 share with earnings per share of $1.50 has a P/E of 20: you pay $20 for each $1 of yearly profit. If Sunny Cup's shares sold at $15, with EPS of $1.00, its P/E would be 15."
+        },
+        {
+          title: "Low isn't automatically cheap",
+          body: "A high P/E usually means investors expect profits to grow; a low P/E can mean a bargain, or that investors expect profits to fall. A stock that looks cheap for a good reason is called a value trap. P/E also jumps around when profits include one-off gains or losses. And when a company makes a loss, P/E isn't meaningful: data sites leave it blank or show \"n/m\" (not meaningful).",
+          scenario: "A carmaker at 6 times this year's profit looks cheap, until you learn this year was a record and next year's profit is forecast to halve. On next year's profit, it's 12 times."
+        }
+      ],
+      practice: [
+        { q: "A share trades at $40 and earnings per share are $2. What's the P/E?", o: [
+          { t: "20", ok: true, why: "Right. $40 ÷ $2." },
+          { t: "80", why: "Divide, don't multiply." },
+          { t: "0.05", why: "That's upside down: it's price ÷ earnings." } ] },
+        { q: "A P/E of 25 means investors pay…", o: [
+          { t: "$25 for each $1 of a year's earnings", ok: true, why: "Right." },
+          { t: "25% interest a year", why: "P/E isn't an interest rate." },
+          { t: "$25 a share", why: "That would be the price, not the ratio." } ] },
+        { q: "A company lost money over the last year. What's its P/E?", o: [
+          { t: "Not meaningful: P/E doesn't work with losses", ok: true, why: "Right. Data sites leave it blank or show n/m." },
+          { t: "Negative, which makes it a bargain", why: "A loss doesn't make a stock cheap; P/E just stops working." },
+          { t: "Zero", why: "It isn't zero; it isn't meaningful." } ] }
+      ],
+      explain: {
+        prompt: "Explain what the P/E ratio tells you, and why a low P/E doesn't always mean a bargain.",
+        model: "P/E is the share price divided by earnings per share: how many dollars investors pay for each $1 of a year's profit. A low P/E can mean a bargain, but it can also mean investors expect profits to fall, so you need to know why it's low. If a company makes a loss, P/E isn't meaningful.",
+        checklist: ["P/E = price ÷ earnings per share", "Dollars paid for each $1 of profit", "Low P/E can mean profits are expected to fall", "Not meaningful for losses"]
+      },
+      mastery: [
+        { q: "Market cap is $600 million and net income is $40 million. What's the P/E?", o: [
+          { t: "15", ok: true, why: "Right. $600m ÷ $40m: the same as price ÷ EPS." },
+          { t: "24", why: "Check the division: 600 ÷ 40." },
+          { t: "6.7%", why: "That's earnings ÷ price, the earnings yield." } ] },
+        { q: "Stock A trades at 40 times earnings and Stock B at 10 times. What does the market most likely expect?", o: [
+          { t: "Faster profit growth from Stock A", ok: true, why: "Right. Investors pay up for expected growth." },
+          { t: "That Stock A's profits will fall", why: "A high P/E usually signals expected growth." },
+          { t: "Nothing: P/E says nothing about expectations", why: "It reflects what investors expect." } ] },
+        { q: "This year's profit included a one-off $50 million gain from selling a building. What does that do to the P/E?", o: [
+          { t: "Makes it look lower than the ongoing business deserves", ok: true, why: "Right. A one-off gain inflates earnings, shrinking the P/E." },
+          { t: "Makes it look higher", why: "Bigger earnings make the P/E smaller." },
+          { t: "Nothing: one-off gains aren't in net income", why: "They are, which is why analysts adjust for them." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"A low P/E means the stock is a bargain.\"", ok: true, why: "Right. It can mean profits are expected to fall." },
+          { t: "\"P/E isn't meaningful when a company makes a loss.\"", why: "That's true." },
+          { t: "\"A forward P/E depends on forecasts.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "3.3",
+      title: "Enterprise value: price plus debt",
+      needs: ["3.2", "2.2"],
+      hook: {
+        q: "You buy a house for $300,000, take over the seller's $200,000 mortgage, and keep $20,000 of cash left in the safe. What did the house really cost you?",
+        o: ["$300,000, the price", "$480,000: the price plus the mortgage, minus the cash", "$100,000"],
+        ans: 1,
+        reveal: "Buying a whole company works the same way. Enterprise value is market cap plus debt minus cash: the price of the whole business, not just its shares."
+      },
+      cards: [
+        {
+          title: "The price of the whole business",
+          body: "Market cap is the value of the shares only. Someone buying the whole company also takes on its debt, but gets its cash. Enterprise value (EV) = market cap + debt − cash. (Strictly, other claims such as preferred shares are added too.) It's the value of the whole business, which belongs to its lenders as well as its owners.",
+          scenario: "If Sunny Cup's 60,000 shares sold at $15: market cap $900,000 + loan $200,000 − cash $140,000 = enterprise value $960,000."
+        },
+        {
+          title: "Why debt matters",
+          body: "Two companies with the same market cap can have very different enterprise values if one carries far more debt. Because EV covers lenders and owners, it's compared with profit before interest, which both share: EV/EBITDA and EV/sales. P/E uses net income, which is left after interest, so it pairs with market cap. Mixing them, such as market cap ÷ EBITDA, makes a company with lots of debt look cheaper than it is.",
+          scenario: "Two shops each have a $1 million market cap. One has no debt; the other owes $2 million. A buyer of the second pays $3 million in total."
+        }
+      ],
+      practice: [
+        { q: "Market cap is $500, debt is $200 and cash is $50. What's enterprise value?", o: [
+          { t: "$650", ok: true, why: "Right. $500 + $200 − $50." },
+          { t: "$750", why: "Cash is subtracted, not added." },
+          { t: "$350", why: "Debt is added, not subtracted." } ] },
+        { q: "Why is debt added to get enterprise value?", o: [
+          { t: "A buyer of the whole company takes on its debt", ok: true, why: "Right. The debt comes with the business." },
+          { t: "Debt is extra cash for the buyer", why: "Debt is owed; it has to be repaid." },
+          { t: "To make the number bigger", why: "It's added because it's part of the price." } ] },
+        { q: "Which pairing is consistent?", o: [
+          { t: "Enterprise value with EBITDA; market cap with net income", ok: true, why: "Right. Before-interest profit goes with EV; after-interest profit with market cap." },
+          { t: "Market cap with EBITDA", why: "That mixes the shares' value with profit shared with lenders." },
+          { t: "Enterprise value with earnings per share", why: "EPS is a per-share, after-interest figure." } ] }
+      ],
+      explain: {
+        prompt: "Explain what enterprise value is and why it includes debt.",
+        model: "Enterprise value is market cap plus debt minus cash: the price of the whole business. A buyer of the company takes on its debt but gets its cash, so market cap alone understates the cost when a company owes money. Because EV covers both owners and lenders, it's compared with profit before interest, like EBITDA.",
+        checklist: ["EV = market cap + debt − cash", "A buyer takes on the debt and gets the cash", "It's the whole business, for owners and lenders", "Compared with EBITDA or sales"]
+      },
+      mastery: [
+        { q: "Company A: market cap $1 billion, no debt, cash $100 million. Company B: market cap $1 billion, debt $600 million, cash $100 million. Which has the higher enterprise value?", o: [
+          { t: "Company B: $1.5 billion against $0.9 billion", ok: true, why: "Right. Same market cap, but B's buyer takes on $600 million of debt." },
+          { t: "Company A", why: "A's EV is $1 billion − $100 million = $0.9 billion." },
+          { t: "Neither: their market caps match", why: "Debt makes the difference." } ] },
+        { q: "Enterprise value is $800 million and EBITDA is $100 million. What's EV/EBITDA?", o: [
+          { t: "8×", ok: true, why: "Right. $800m ÷ $100m." },
+          { t: "12.5%", why: "That's upside down." },
+          { t: "80×", why: "Check the division." } ] },
+        { q: "Why do analysts compare enterprise value with EBITDA rather than with net income?", o: [
+          { t: "EBITDA is profit before interest, shared by lenders and owners, just as EV is", ok: true, why: "Right. Keep the top and bottom of the ratio for the same group." },
+          { t: "Net income is always negative", why: "It isn't; it just belongs to the owners only." },
+          { t: "EBITDA is cash", why: "EBITDA isn't cash (lesson 2.9)." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Market cap is what it costs to buy the whole company.\"", ok: true, why: "Right. A buyer also takes on the debt and gets the cash." },
+          { t: "\"Enterprise value adds debt and subtracts cash.\"", why: "That's true." },
+          { t: "\"EV/EBITDA helps compare companies with different amounts of debt.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "3.4",
+      title: "Profit margins",
+      needs: ["3.3", "2.3"],
+      hook: {
+        q: "Store A sells $10 million a year and keeps $100,000 as profit. Store B sells $2 million and keeps $300,000. Which keeps more of each dollar of sales?",
+        o: ["Store A: it sells five times as much", "Store B: 15 cents of every dollar, against 1 cent", "They're the same"],
+        ans: 1,
+        reveal: "That's a margin: profit ÷ revenue. Bigger sales don't make a better business; what matters is how much of each dollar it keeps, compared with similar businesses."
+      },
+      cards: [
+        {
+          title: "Three margins",
+          body: "A margin is a profit divided by revenue, shown as a percentage. Gross margin = gross profit ÷ revenue: what's left after the direct cost of the goods sold. Operating margin = operating profit ÷ revenue: what's left after running costs such as wages and rent too. Net margin = net income ÷ revenue: what's left after interest and tax as well. Reading them from top to bottom shows where each dollar of sales goes.",
+          scenario: "Sunny Cup's year one (in $ thousands): revenue 500, gross profit 350, operating profit 90, net income 60. Gross margin 70%, operating margin 18%, net margin 12%."
+        },
+        {
+          title: "Compare like with like",
+          body: "Margins depend on the business model. Supermarkets usually keep only a few cents of profit from each dollar of sales but sell huge volumes; big software companies can keep 20 cents or more, because each extra copy costs almost nothing to make. So compare a company's margins with similar companies and with its own past, not with a different industry. Margins falling while sales rise can mean costs are growing faster than prices.",
+          scenario: "A grocery chain with a 3% net margin may be beating rivals at 2%, while a software company at 3% may be struggling next to peers at 25%."
+        }
+      ],
+      practice: [
+        { q: "Revenue is $200 and gross profit is $80. What's the gross margin?", o: [
+          { t: "40%", ok: true, why: "Right. $80 ÷ $200." },
+          { t: "80%", why: "Divide by revenue: $80 ÷ $200." },
+          { t: "250%", why: "That's upside down." } ] },
+        { q: "Which margin is left after interest and tax?", o: [
+          { t: "Net margin", ok: true, why: "Right. It uses net income, the bottom line." },
+          { t: "Gross margin", why: "That's only after the cost of goods." },
+          { t: "Operating margin", why: "That's before interest and tax." } ] },
+        { q: "What's the best way to judge a grocery chain's 3% net margin?", o: [
+          { t: "Compare it with other grocery chains and with its own past", ok: true, why: "Right. Margins depend on the business model." },
+          { t: "Compare it with a software company's margin", why: "Different business models have very different margins." },
+          { t: "Call it bad: anything under 10% is weak", why: "There's no single cut-off across industries." } ] }
+      ],
+      explain: {
+        prompt: "Explain what gross, operating and net margins measure, and why you compare them within an industry.",
+        model: "A margin is profit divided by revenue. Gross margin is after the direct cost of the goods, operating margin is after running costs too, and net margin is after interest and tax. Margins depend on the business model, so a grocer's thin margins and a software firm's fat ones aren't comparable: compare a company with similar companies and its own past.",
+        checklist: ["Margin = profit ÷ revenue", "Gross, operating and net", "What each level takes off", "Compare within an industry and over time"]
+      },
+      mastery: [
+        { q: "Revenue is $800, operating profit is $120 and net income is $80. What's the operating margin?", o: [
+          { t: "15%", ok: true, why: "Right. $120 ÷ $800." },
+          { t: "10%", why: "That's the net margin: $80 ÷ $800." },
+          { t: "6.7×", why: "That's upside down: $800 ÷ $120." } ] },
+        { q: "A company's sales grew 20%, but its operating margin fell from 15% to 9%. What should you ask?", o: [
+          { t: "Why its costs are rising faster than its sales", ok: true, why: "Right. Growth that keeps less of each dollar needs explaining." },
+          { t: "Nothing: sales growth is all that matters", why: "Profit per dollar of sales fell sharply." },
+          { t: "Whether its share count changed", why: "Share count doesn't affect margins." } ] },
+        { q: "Which comparison makes most sense for a supermarket's 2% net margin?", o: [
+          { t: "Other supermarkets' net margins", ok: true, why: "Right. Same business model." },
+          { t: "A software company's net margin", why: "Very different business model." },
+          { t: "The interest rate on a savings account", why: "A margin isn't a rate of return." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"The company with the most revenue is the better business.\"", ok: true, why: "Right. What matters is how much of each dollar it keeps." },
+          { t: "\"Net margin is after interest and tax.\"", why: "That's true." },
+          { t: "\"Margins vary by industry.\"", why: "That's true." } ] }
+      ]
     }
   ],
 
   // The order the path shows, and the stall game that unlocks after skill 1.4.
-  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13"]
+  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4"]
 };

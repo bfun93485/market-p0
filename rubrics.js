@@ -805,5 +805,121 @@ window.P0_RUBRICS = {
         patterns: [/\b(high|rising)\s+(revenue|sales|profits?)\b[^.;]{0,40}\b(high|rising)\b/i, /\b(stock|share) price\b/i, /\btoo profitable\b/i,
           /\bpays dividends\b/i, /\bwere fine\b|\bfine companies\b/i] }
     ]
+  },
+
+  // ---------- Branch 3: Reading the numbers (D56) ----------
+  "3.1": {
+    min: 4, need: [[4]],
+    concepts: [
+      { label: "How expensive (valuation)", hint: "Which question compares the price with what you get?",
+        any: [/\b(expensive|cheap|cheaper|pricey|overpriced|underpriced|overvalued|undervalued)\b/i, /\bvaluations?\b/i,
+          /\bp\s*\/\s*e\b|\bprice[- ](to[- ])?earnings\b/i, /\bev\s*\/\s*ebitda\b/i,
+          /\bprice\b[^.;]{0,30}\b(compared|relative|versus|vs\.?|against|for what you get)\b/i] },
+      { label: "How good a business (profitability)", hint: "Which question asks how well the business makes money?",
+        any: [/\bgood\b[^.;]{0,15}\b(the )?(business|company|firm)\b/i, /\b(quality|profitab\w*|margins?|return on (equity|capital)|roe|roic)\b/i] },
+      { label: "How risky (debt)", hint: "Which question is about what the company owes?",
+        any: [/\b(risk|risky|riskier|risks|debts?|leverage|borrow\w*|interest coverage|owes?)\b/i] },
+      { label: "What's happening to my slice (per share)", hint: "Which question is about each share you own?",
+        any: [/\b(slice|per[- ]share|eps|earnings per share|dilut\w*|share count|dividends?|buy ?backs?|each share|my share|ownership)\b/i] },
+      { label: "One ratio isn't enough", hint: "Can a single ratio judge a stock on its own?",
+        any: [/\b(one|single|a|any|each)\s+(ratio|number|metric)\b[^.;]{0,50}\b(isn'?t|is not|not|can'?t|cannot|never|doesn'?t|won'?t|only|just)\b/i,
+          /\b(several|multiple|many|more than one|a few|all four|a mix of|a set of|different)\b[^.;]{0,20}\b(ratios?|numbers|questions|metrics)\b/i,
+          /\b(ratios?|numbers)\b[^.;]{0,30}\b(together|in context|side by side)\b/i,
+          /\bcompar\w*\b[^.;]{0,40}\b(peers|past|history|similar|other companies|industry|rivals|competitors)\b/i,
+          /\b(yardstick|context|benchmark)\b/i,
+          // added after the blind holdout7 run (22/24): both misses said this in other words
+          /\b(looking at|using|relying on|checking) (just|only) one\b/i, /\bcombin\w*\b[^.;]{0,20}\b(them|ratios?|numbers|metrics)\b/i,
+          /\beach (ratio|one)\b[^.;]{0,20}\banswers? (just |only )?one\b/i] }
+    ],
+    wrong: [
+      { say: "One ratio answers only one question: read several together, compared with the company's past and its peers.",
+        patterns: [/\b(one|a single|just one)\s+(good )?ratio\b(?:(?!not\b|n't|\bno\b|never|only)[^.;]){0,30}\b(tells you (if|whether|everything|all)|is enough|is all you need|shows (if|whether|everything))\b/i,
+          /\blow p\s*\/?\s*e\b(?:(?!not\b|n't|\bno\b|never|might|may\b|could|can\b|sometimes|often|but)[^.;]){0,20}\b(always|means|proves)\b(?:(?!not\b|n't|might|may\b|could|can\b|sometimes|often)[^.;]){0,20}\b(bargain|cheap|good buy|great buy|undervalued)\b/i] }
+    ]
+  },
+  "3.2": {
+    min: 2, need: [[0, 1], [2, 3]],
+    concepts: [
+      { label: "P/E = price ÷ earnings per share", hint: "How do you work out P/E?",
+        any: [/\bprice\b[^.;]{0,30}(divided by|÷|\/|over)[^.;]{0,15}\b(earnings|eps|profits?|net income)\b/i,
+          /\b(share price|price per share|market cap\w*)\b[^.;]{0,25}\b(divided by|÷|over|relative to|compared (with|to))\b[^.;]{0,20}\b(earnings|eps|profits?|net income)\b/i,
+          /\bprice[- ]to[- ]earnings\b/i, /\bp\s*\/\s*e\s*(=|is)\s*(the )?(share )?price\b/i,
+          /\b(expensive|cheap|price|pay\w*)\b[^.;]{0,30}\b(compared (to|with)|relative to|against|versus)\b[^.;]{0,15}\b(its |the |each |a year'?s )?(earnings|profits?|eps)\b/i] },
+      { label: "Dollars paid for each $1 of profit", hint: "What does a P/E of 20 mean in dollars?",
+        any: [/\b(pay|pays|paying|paid|costs?|spend\w*)\b[^.;]{0,30}\b(each|every|per|one|a)\s+(\$\s?1|dollar)\b[^.;]{0,25}\b(profits?|earnings|income)\b/i,
+          /\bhow (much|many dollars)\b[^.;]{0,40}\b(earnings|profits?)\b/i, /\b(times|x)\s+(its |the |a year'?s |yearly |annual )?(earnings|profits?)\b/i,
+          /\b(years?|how long)\b[^.;]{0,30}\b(earnings|profits?)\b[^.;]{0,20}\b(pay back|to earn back|to match)\b/i] },
+      { label: "Low can mean profits are expected to fall", hint: "Why might a stock have a low P/E for a good reason?",
+        any: [/\b(low|cheap)\b[^.;]{0,60}\b(fall|falls|falling|drop|drops|decline|shrink\w*|trouble|problems?|worse|bad news|value trap|trap|for a reason|risk\w*|struggl\w*)\b/i,
+          /\b(profits?|earnings)\b[^.;]{0,30}\b(expected to |might |may |could |will |are going to )?(fall|drop|decline|shrink)\b/i,
+          /\bvalue trap\b/i, /\bwhy (it'?s|it is|the p\s*\/?\s*e is) (so )?(low|cheap)\b/i,
+          /\bhigh(er)? p\s*\/?\s*e\b[^.;]{0,40}\b(expect\w*|growth|grow\w*)\b/i] },
+      { label: "Not meaningful for losses", hint: "What happens to P/E when a company loses money?",
+        any: [/\b(loss|losses|negative (earnings|profits?)|loses money|losing money|lost money|no (profits?|earnings)|unprofitable|loss[- ]makers?)\b/i] }
+    ],
+    wrong: [
+      { say: "A low P/E doesn't always mean a bargain: it can mean investors expect profits to fall.",
+        patterns: [/\blow p\s*\/?\s*e\b(?:(?!not\b|n't|\bno\b|never|might|may\b|could|can\b|sometimes|often|but)[^.;]){0,20}\b(always|means|=|proves)\b(?:(?!not\b|n't|might|may\b|could|can\b|sometimes|often)[^.;]){0,20}\b(bargain|cheap|good buy|great buy|undervalued|a buy)\b/i] },
+      { say: "P/E is price divided by earnings, not earnings divided by price.",
+        patterns: [/\b(p\s*\/?\s*e|price[- ]to[- ]earnings( ratio)?)\b[^.;]{0,15}\b(is|=|means)\b[^.;]{0,10}\b(earnings|eps|profits?)\s*(divided by|÷|\/|over)\s*(the )?(share )?price\b/i] },
+      { say: "A loss doesn't make a stock cheap: P/E just isn't meaningful when a company makes a loss.",
+        patterns: [/\bnegative p\s*\/?\s*e\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,25}\b(bargain|cheap|good|great)\b/i] }
+    ]
+  },
+  "3.3": {
+    min: 2, need: [[0], [1, 2]],
+    concepts: [
+      { label: "EV = market cap + debt − cash", hint: "What do you add to market cap, and what do you take away?",
+        any: [/\bmarket (cap\w*|value)\b[^.;]{0,20}(plus|\+|add\w*|and)[^.;]{0,15}\bdebts?\b[^.;]{0,30}(minus|less|−|-|subtract\w*|take away|takes away|taking away|without)[^.;]{0,10}\bcash\b/i,
+          /\b(adds?|adding|plus)\b[^.;]{0,15}\bdebts?\b[^.;]{0,40}\b(subtracts?|subtracting|minus|takes? (off|away)|less|removes?|taking away)\b[^.;]{0,10}\bcash\b/i,
+          /\bdebts?\b[^.;]{0,15}\b(added|on top)\b[^.;]{0,40}\bcash\b[^.;]{0,15}\b(subtracted|taken (off|away)|removed)\b/i,
+          /\b(equity value|market cap\w*|market value)\b[^.;]{0,20}(plus|\+|add\w*)[^.;]{0,10}\bnet debt\b/i] },
+      { label: "A buyer takes on the debt and gets the cash", hint: "What happens to the company's debt and cash when someone buys it?",
+        any: [/\b(takes? on|taking on|took on|takes? over|taking over|assum\w*|inherit\w*|be responsible for|pay off|repay|pays? off|comes? with|on the hook for)\b[^.;]{0,30}\b(its |the |their )?(debts?|loans?|liabilit\w*|mortgage)\b/i,
+          /\b(debts?|loans?)\b[^.;]{0,40}\b(comes? with|goes with|part of the (price|cost)|has to be (paid|repaid)|must be (paid|repaid)|still (has to|must) be)\b/i,
+          /\b(gets?|keeps?|receives?|gains?)\b[^.;]{0,15}\b(its |the |their )?cash\b/i] },
+      { label: "The whole business, for owners and lenders", hint: "Whose claims does enterprise value cover?",
+        any: [/\b(whole|entire|total)\s+(business|company|firm|enterprise)\b/i,
+          /\b(owners|shareholders|equity|stockholders)\b[^.;]{0,30}\b(and|plus|as well as)\b[^.;]{0,20}\b(lenders|debt ?holders|creditors|bondholders)\b/i,
+          /\b(lenders|creditors|debt ?holders|bondholders)\b[^.;]{0,30}\b(and|plus|as well as)\b[^.;]{0,20}\b(owners|shareholders|stockholders)\b/i] },
+      { label: "Compared with EBITDA or sales", hint: "Which profit figure goes with enterprise value?",
+        any: [/\bev\s*\/\s*(ebitda|sales|revenue)\b/i, /\b(ebitda|before interest)\b/i, /\benterprise value\b[^.;]{0,40}\b(sales|revenue)\b/i] }
+    ],
+    wrong: [
+      { say: "Market cap is only the value of the shares: a buyer of the whole company also takes on its debt and gets its cash.",
+        patterns: [/\bmarket cap\w*\b(?:(?!not\b|n't|\bno\b|never|only|just)[^.;]){0,25}\b(is|=|shows)\b(?:(?!not\b|n't|only|just)[^.;]){0,20}\b(what it costs|the (full |total |whole )?(price|cost)|what you('d| would)? pay)\b[^.;]{0,20}\b(to buy|buy|for) (the )?(whole|entire|company|business)\b/i] },
+      { say: "Enterprise value adds debt and subtracts cash, not the other way round.",
+        patterns: [/\b(ev|enterprise value)\b[^.;]{0,30}\b(minus|less|subtracts?|subtracting)\s+(the |its )?debts?\b/i,
+          /\b(ev|enterprise value)\b[^.;]{0,40}\b(plus|adds?|adding)\s+(the |its )?cash\b/i] }
+    ]
+  },
+  "3.4": {
+    min: 3, need: [[0], [3]],
+    concepts: [
+      { label: "Margin = profit ÷ revenue", hint: "What do you divide to get a margin?",
+        any: [/\bmargins?\b[^.;]{0,50}\b(profits?|income|earnings)\b[^.;]{0,25}(divided by|÷|\/|over|as a (share|percent\w*|%) of|per|out of|of (each|every))[^.;]{0,25}\b(revenue|sales)\b/i,
+          /\b(profits?|income|earnings)\b\s*(÷|\/|divided by|over|as a (share|percent\w*) of)\s*(the )?(revenue|sales)\b/i,
+          /\b(cents?|share|percent\w*|how much|portion|part|fraction)\b[^.;]{0,30}\b(of )?(each|every|a)\s+(sales\s+)?(dollar|\$\s?1)\b/i,
+          /\bkeeps?\b[^.;]{0,20}\b(from|of|out of) (each|every)\b/i] },
+      { label: "Gross, operating and net", hint: "Name the three margins.",
+        all: [[/\bgross\b/i], [/\boperating\b/i], [/\bnet\b/i]] },
+      { label: "What each level takes off", hint: "What comes off at each step: the goods, running costs, then interest and tax?",
+        any: [/\bgross\b[^.;]{0,60}\b(cost of (the )?(goods|sales)|direct costs?|cogs|product costs?|ingredients|goods sold)\b/i,
+          /\boperating\b[^.;]{0,60}\b(running|wages|rent|overheads?|operating (costs|expenses)|day-to-day)\b/i,
+          /\bnet\b[^.;]{0,60}\b(interest|tax\w*|everything|all (the )?costs)\b/i] },
+      { label: "Compare within an industry", hint: "Who should you compare a company's margins with?",
+        any: [/\b(compare|comparing|compared|against|versus|vs\.?|relative to|next to|benchmark\w*)\b[^.;]{0,40}\b(industr\w*|peers?|similar|same (industry|sector|business|kind)|rivals?|competitors?|its own past|own history|history|over time|previous years?)\b/i,
+          /\b(industr\w*|business models?|sectors?)\b[^.;]{0,40}\b(differ\w*|vary|varies|depend\w*)\b/i,
+          /\bdepend\w*\b[^.;]{0,20}\b(industry|business model|sector)\b/i,
+          /\bgroc\w*\b[^.;]{0,80}\bsoftware\b/i, /\bsoftware\b[^.;]{0,80}\bgroc\w*\b/i, /\bsupermarkets?\b[^.;]{0,80}\bsoftware\b/i] }
+    ],
+    wrong: [
+      { say: "More revenue doesn't make a better business: what matters is how much of each dollar it keeps, compared with similar companies.",
+        patterns: [/\b(more|higher|bigger|most)\s+(revenue|sales)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,15}\b(means?|=|is|makes?)\b(?:(?!not\b|n't)[^.;]){0,15}\b(better|more profitable|the best|stronger)\b/i] },
+      { say: "A margin is profit divided by revenue, not revenue divided by profit.",
+        patterns: [/\bmargins?\b[^.;]{0,15}\b(is|=)\b[^.;]{0,10}\b(revenue|sales)\b\s*(÷|\/|divided by|over)\s*(the )?(profits?|income)\b/i] },
+      { say: "Net margin is after interest and tax, not before.",
+        patterns: [/\bnet margins?\b[^.;]{0,30}\bbefore (interest|tax)/i] }
+    ]
   }
 };

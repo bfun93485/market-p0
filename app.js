@@ -28,7 +28,8 @@
   var SKILL_ART = { "0.1": "label", "0.2": "pizza", "0.3": "rocket", "0.4": "building", "0.5": "scroll", "0.6": "banknote", "0.7": "basket", "1.1": "ticket", "1.2": "crown", "1.3": "memo", "1.4": "apple", "stall": "store",
     "1.5": "briefcase", "1.6": "barchart", "1.7": "bank", "1.8": "people", "1.9": "package", "1.10": "noentry",
     "2.1": "scale", "2.2": "harvest", "2.3": "moneybag", "2.4": "juicebox", "2.5": "banknote", "2.6": "gift", "2.7": "numbers", "2.8": "puzzle",
-    "2.9": "chartup", "2.10": "medal", "2.11": "sparkles", "2.12": "news", "2.13": "informed" };
+    "2.9": "chartup", "2.10": "medal", "2.11": "sparkles", "2.12": "news", "2.13": "informed",
+    "3.1": "brain", "3.2": "pizza", "3.3": "building", "3.4": "barchart" };
   var CARD_ART = {
     "0.1": ["puzzle", "ticket"], "0.2": ["numbers", "pizza"], "0.3": ["rocket", "tshirt"], "0.4": ["building", "people"], "0.5": ["scroll", "lemon"],
     "0.6": ["banknote", "juicebox"], "0.7": ["scale", "umbrella"], "1.1": ["ticket", "ticket"], "1.2": ["ticket", "shield"], "1.3": ["bolt", "lock"], "1.4": ["apple", "snowflake"],
@@ -36,7 +37,8 @@
     "1.9": ["sunrise", "shield"], "1.10": ["umbrella", "bolt"], "2.1": ["lemon", "scale"], "2.2": ["harvest", "sunrise"],
     "2.3": ["numbers", "moneybag"], "2.4": ["juicebox", "banknote"], "2.5": ["bank", "scroll"], "2.6": ["package", "fire"],
     "2.7": ["building", "banknote"], "2.8": ["puzzle", "scale"], "2.9": ["banknote", "bulb"], "2.10": ["pizza", "scale"],
-    "2.11": ["sparkles", "shield"], "2.12": ["scroll", "informed"], "2.13": ["fire", "noentry"]
+    "2.11": ["sparkles", "shield"], "2.12": ["scroll", "informed"], "2.13": ["fire", "noentry"],
+    "3.1": ["target", "scale"], "3.2": ["pizza", "fire"], "3.3": ["building", "scale"], "3.4": ["numbers", "basket"]
   };
   var UNITS = [
     { n: 1, title: "Market basics", sub: "How stocks, prices and markets work", cls: "u1", art: "building", ids: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"] },
@@ -45,7 +47,9 @@
     { n: 4, title: "Financial statements", sub: "What a business owns, owes and earns, and where its cash goes", cls: "u4", art: "lemon",
       ids: ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8"] },
     { n: 5, title: "Reading real companies", sub: "Free cash flow, EPS, adjusted numbers, SEC filings and red flags", cls: "u5", art: "informed",
-      ids: ["2.9", "2.10", "2.11", "2.12", "2.13"] }
+      ids: ["2.9", "2.10", "2.11", "2.12", "2.13"] },
+    { n: 6, title: "Reading the numbers", sub: "Ratios: how expensive, how good and how risky a company is", cls: "u6", art: "target",
+      ids: ["3.1", "3.2", "3.3", "3.4"] }
   ];
   var ZIG = [0, 58, 86, 58, 0, -58, -86, -58];
   var PRAISE = ["Nailed it!", "Sharp!", "Spot on!", "Exactly right!", "You've got it!", "Nice read!"];
@@ -216,6 +220,33 @@
         "<div><b>Hidden debt</b><br><span class=\"small\">Enron</span></div>" +
         "<div><b>Invented assets</b><br><span class=\"small\">Wirecard</span></div>" +
         "</div></div>";
+    },
+    "3.1:0": function () {
+      return '<div class="diagram"><p class="label">Four questions, four kinds of ratio</p><div class="dg-two">' +
+        "<div><b>How expensive?</b><br><span class=\"small\">P/E, EV/EBITDA</span></div>" +
+        "<div><b>How good a business?</b><br><span class=\"small\">Margins, return on equity</span></div>" +
+        "<div><b>How risky?</b><br><span class=\"small\">Debt-to-equity, interest coverage</span></div>" +
+        "<div><b>My slice?</b><br><span class=\"small\">EPS, dividends, share count</span></div>" +
+        "</div></div>";
+    },
+    "3.2:0": function () {
+      return '<div class="diagram"><p class="label">Two pizza shops, each for sale at $300,000</p><div class="dg-book num">' +
+        '<span class="h">Shop</span><span class="h">Profit a year</span><span class="h">P/E</span>' +
+        "<span>A</span><span>$60,000</span><span>5</span>" +
+        "<span>B</span><span>$15,000</span><span>20</span>" +
+        '</div><p class="small" style="margin-top:8px">Same price, four times the price per $1 of profit. Whether B is worth it depends on how fast its profit grows.</p></div>';
+    },
+    "3.3:0": function () {
+      return '<div class="diagram"><p class="label">Sunny Cup, if its shares sold at $15</p><div class="dg-sum num">' +
+        "<span>Market cap $900,000</span>" + icon("arrow", 18) + "<span>+ loan $200,000</span>" + icon("arrow", 18) +
+        "<span>− cash $140,000</span>" + icon("arrow", 18) + "<span>= EV $960,000</span>" +
+        '</div><p class="small" style="margin-top:8px">EV/EBITDA: $960,000 ÷ $140,000 ≈ 6.9×. A buyer takes on the loan and gets the cash.</p></div>';
+    },
+    "3.4:0": function () {
+      function row(name, v, p) { return '<div class="dg-row"><span><b>' + name + '</b><br><span class="small num">' + v + '</span></span><div><div class="dg-bar" style="width:' + p + '%"></div><span class="small num">' + p + "% of sales</span></div></div>"; }
+      return '<div class="diagram"><p class="label">Sunny Cup, year one: where each sales dollar goes</p>' +
+        row("Revenue", "$500,000", 100) + row("Gross profit", "$350,000", 70) + row("Operating profit", "$90,000", 18) + row("Net income", "$60,000", 12) +
+        '<p class="small">Gross margin 70%, operating margin 18%, net margin 12%.</p></div>';
     },
     "1.4:0": function () {
       return '<div class="diagram"><p class="label">The market maker\'s round trip</p><div class="dg-flow">' +
