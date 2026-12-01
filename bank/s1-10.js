@@ -1,7 +1,9 @@
 /* Question bank, skill 1.10: Trading pauses and circuit breakers (D44, D50). Levels: 1 Foundation, 2 Applied, 3 Desk-level.
    Sources behind the facts: U.S. market-wide circuit breaker rules (e.g. NYSE Rule 7.12: Level 1 7%, Level 2 13%, 15-minute
    halts until 3:25 p.m.; Level 3 20% closes the day); the Limit Up-Limit Down plan (5% bands for Tier 1 stocks above $3,
-   10% for Tier 2 above $3, 15-second limit state, 5-minute pause; pilot 2013, permanent 2019); SEC Exchange Act 12(k)
+   doubled to 10% from 3:35 p.m. to the close; 10% for Tier 2 above $3, not doubled; the Eighteenth Amendment, approved
+   April 2019 and live February 2020, ended doubling at the open; 15-second limit state, 5-minute pause; pilot 2013,
+   permanent 2019; Amendment 27, approved 5 August 2026, adds 20% overnight bands); SEC Exchange Act 12(k)
    (suspensions up to 10 trading days). History: adopted 1988 after the October 1987 crash; triggered 27 Oct 1997 and four
    times in March 2020; China's January 2016 circuit breaker was suspended after four days. */
 (function (B) {
@@ -92,7 +94,7 @@
       var P = R.int(1000, 20000) / 100, low = Math.random() < 0.5, right = c2(R, r2(P * (low ? 0.95 : 1.05)));
       return { q: "A large company's stock (above $3) has a 5% Limit Up-Limit Down band. Its average price over the last five minutes is " + c2(R, P) + ". What's its " + (low ? "lower" : "upper") + " band?",
         a: [right, c2(R, P) + " × " + (low ? "0.95" : "1.05") + " = " + right + "."],
-        d: R.uniq(right, [[c2(R, r2(P * (low ? 0.9 : 1.1))), "That's a 10% band, used for smaller companies' stocks."], [c2(R, r2(P * (low ? 1.05 : 0.95))), "That's the " + (low ? "upper" : "lower") + " band."], [c2(R, r2(P + (low ? -0.05 : 0.05))), "The band is 5% of the price, not 5 cents."]]) };
+        d: R.uniq(right, [[c2(R, r2(P * (low ? 0.9 : 1.1))), "That's a 10% band; this stock's band is 5%."], [c2(R, r2(P * (low ? 1.05 : 0.95))), "That's the " + (low ? "upper" : "lower") + " band."], [c2(R, r2(P + (low ? -0.05 : 0.05))), "The band is 5% of the price, not 5 cents."]]) };
     }),
     tf("1.10-23", 2, [
       ["Level 1 and Level 2 pauses only happen until 3:25 p.m. Eastern; after that, trading carries on.", true, "Late in the day, only a 20% fall stops trading."],
@@ -120,7 +122,9 @@
         d: [["Halts attract new companies to list", "It's about prices near a halt level."], ["Prices always bounce back after a halt", "Not always; that isn't the magnet effect."]] }]),
     tf("1.10-30", 2, [
       ["Smaller or cheaper stocks get wider Limit Up-Limit Down bands than big-company stocks above $3.", true, "For example 10% instead of 5%, and wider still for stocks under $3."],
-      ["Every stock has exactly the same 5% band.", false, "Bands are wider for smaller and cheaper stocks."]]),
+      ["Every stock has exactly the same 5% band.", false, "Bands are wider for smaller and cheaper stocks."],
+      ["In the last 25 minutes of trading, a big-company stock's 5% band widens to 10%.", true, "From 3:35 p.m. to the 4 p.m. close, Tier 1 bands double."],
+      ["A big-company stock keeps a 5% band right up to the 4 p.m. close.", false, "From 3:35 p.m. its band doubles to 10%."]]),
     mc("1.10-31", 2, [
       { q: "A company is about to announce a takeover during market hours. What might its listing exchange do?", a: ["Halt the stock briefly so the news reaches everyone before trading resumes", "A news halt levels the playing field."],
         d: [["Close the whole market", "News about one company only halts that stock."], ["Nothing: it's not allowed to act", "Exchanges can halt a stock for pending news."]] }]),
@@ -147,9 +151,9 @@
     }),
     gen("1.10-41", 3, function (R) {
       var big = Math.random() < 0.5, P = R.int(500, 9000) / 100, band = big ? 5 : 10, right = c2(R, r2(P * (1 - band / 100)));
-      return { q: (big ? "A stock in the S&P 500" : "A small company's stock that isn't in the S&P 500 or Russell 1000") + " trades above $3, with a 5-minute average of " + c2(R, P) + ". About where is its lower band?",
-        a: [right, (big ? "Big-company (Tier 1) stocks above $3 have 5% bands" : "Other (Tier 2) stocks above $3 have 10% bands") + ": " + c2(R, P) + " × " + (1 - band / 100).toFixed(2) + " = " + right + "."],
-        d: R.uniq(right, [[c2(R, r2(P * (1 - (big ? 10 : 5) / 100))), big ? "That uses a 10% band; S&P 500 stocks above $3 have 5%." : "That uses a 5% band; this smaller stock has 10%."], [c2(R, r2(P * (1 + band / 100))), "That's the upper band."], [c2(R, r2(P - band / 100)), "The band is a percentage, not cents."]]) };
+      return { q: (big ? "A stock in the S&P 500" : "A small company's stock that isn't in the S&P 500 or Russell 1000") + " trades above $3. At 11 a.m. its 5-minute average is " + c2(R, P) + ". About where is its lower band?",
+        a: [right, (big ? "Big-company (Tier 1) stocks above $3 have 5% bands until 3:35 p.m." : "Other (Tier 2) stocks above $3 have 10% bands") + ": " + c2(R, P) + " × " + (1 - band / 100).toFixed(2) + " = " + right + "."],
+        d: R.uniq(right, [[c2(R, r2(P * (1 - (big ? 10 : 5) / 100))), big ? "That uses a 10% band; S&P 500 stocks above $3 have 5% until 3:35 p.m." : "That uses a 5% band; this smaller stock has 10%."], [c2(R, r2(P * (1 + band / 100))), "That's the upper band."], [c2(R, r2(P - band / 100)), "The band is a percentage, not cents."]]) };
     }),
     tf("1.10-42", 3, [
       ["Level 1 and Level 2 can each pause trading only once a day.", true, "After a Level 1 pause, another 7% fall doesn't pause trading again; the next trigger is 13%."],

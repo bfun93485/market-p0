@@ -805,7 +805,7 @@ window.P0_CONTENT = {
           title: "Serving clients, not betting the bank's money",
           body: "Proprietary trading means a firm trading only to profit for itself from price moves, with no client involved. The Volcker Rule, part of the 2010 Dodd-Frank Act passed after the 2008 financial crisis, generally bans U.S. banks and the companies connected to them from proprietary trading. The idea: banks that hold government-insured deposits shouldn't gamble with them. It's named after Paul Volcker, a former chair of the Federal Reserve.",
           scenario: "A grocery store earns by selling food to its shoppers, not by betting its cash on whether the price of eggs will rise.",
-          source: "Bank Holding Company Act section 13, added by section 619 of the Dodd-Frank Act (2010); rules adopted 2013, amended 2019"
+          source: "Bank Holding Company Act section 13, added by section 619 of the Dodd-Frank Act (2010); rules adopted 2013, amended 2019 and 2020"
         },
         {
           title: "What banks can still do",
@@ -995,7 +995,7 @@ window.P0_CONTENT = {
         },
         {
           title: "Single-stock pauses",
-          body: "Each stock also has price bands around its average price over the last five minutes, under the Limit Up-Limit Down plan. If a stock hits a band and doesn't come back inside it within 15 seconds, its trading pauses for 5 minutes. For most large companies' stocks above $3 the band is 5%; it's wider for others. Exchanges can also halt a stock while big news, such as a takeover, comes out. The plan grew out of the 2010 Flash Crash.",
+          body: "Each stock also has price bands around its average price over the last five minutes, under the Limit Up-Limit Down plan. If a stock hits a band and doesn't come back inside it within 15 seconds, its trading pauses for 5 minutes. For most large companies' stocks above $3 the band is 5%, widening to 10% in the last 25 minutes of the day; it's wider for others. Exchanges can also halt a stock while big news, such as a takeover, comes out. The plan grew out of the 2010 Flash Crash.",
           scenario: "A ticket site pauses sales for a few minutes when prices suddenly jump, so a glitch or a panic doesn't set the price."
         }
       ],

@@ -2,7 +2,7 @@
    Strategy: network first, so a new version always shows when the server is reachable; the cache is only a fallback
    for when it isn't (offline, or opened from the Home Screen with no connection). Progress itself is NOT here: it stays
    in localStorage, which the service worker never touches. Bump CACHE when files are added or removed. */
-var CACHE = "p0-shell-v8";
+var CACHE = "p0-shell-v9";
 var ART = ["apple", "backpack", "bank", "banknote", "barchart", "basket", "bolt", "brain", "briefcase", "building", "bulb",
   "chartup", "crown", "farmer", "fire", "gift", "harvest", "informed", "juicebox", "label", "lemon", "lock", "medal", "memo",
   "moneybag", "news", "noentry", "numbers", "package", "people", "pizza", "puzzle", "rocket", "scale", "scroll", "shield",

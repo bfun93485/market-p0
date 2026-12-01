@@ -1,7 +1,9 @@
 /* Question bank, skill 1.7: The Volcker Rule (D44, D50). Levels: 1 Foundation, 2 Applied, 3 Desk-level.
    Sources behind the facts: Bank Holding Company Act section 13 (added by Dodd-Frank Act section 619, 2010); final rule by
    the Federal Reserve, OCC, FDIC, SEC and CFTC (December 2013; full conformance July 2015); 2019 amendments tailoring
-   compliance by trading assets and liabilities (significant at $20 billion or more, limited under $1 billion). */
+   compliance by trading assets and liabilities (significant at $20 billion or more, limited under $1 billion); 2020 covered-fund
+   amendments. Fact-checked 2026-11-30: no adopted 2025-26 change to the proprietary-trading ban found (a March 2026 capital
+   proposal, FR 2026-05959, could shift the "trading account" scope via the market-risk prong; not adopted). */
 (function (B) {
   var mc = B.mc, tf = B.tf, gen = B.gen, sc = B.sc;
   B.add("1.7", [
