@@ -32,7 +32,8 @@
     "3.1": "brain", "3.2": "pizza", "3.3": "building", "3.4": "barchart", "3.5": "trophy",
     "3.6": "umbrella", "3.7": "gift", "3.8": "people", "3.9": "puzzle", "3.10": "scale",
     "4.1": "umbrella", "4.2": "label", "4.3": "people", "4.4": "shield",
-    "4.5": "crown", "4.6": "bolt", "4.7": "shopper", "4.8": "trophy" };
+    "4.5": "crown", "4.6": "bolt", "4.7": "shopper", "4.8": "trophy",
+    "5.1": "sunrise", "5.2": "target", "5.3": "moneybag", "5.4": "rocket" };
   var CARD_ART = {
     "0.1": ["puzzle", "ticket"], "0.2": ["numbers", "pizza"], "0.3": ["rocket", "tshirt"], "0.4": ["building", "people"], "0.5": ["scroll", "lemon"],
     "0.6": ["banknote", "juicebox"], "0.7": ["scale", "umbrella"], "1.1": ["ticket", "ticket"], "1.2": ["ticket", "shield"], "1.3": ["bolt", "lock"], "1.4": ["apple", "snowflake"],
@@ -45,7 +46,8 @@
     "3.5": ["moneybag", "bank"], "3.6": ["scale", "shield"], "3.7": ["banknote", "fire"], "3.8": ["pizza", "people"],
     "3.9": ["bank", "store"], "3.10": ["people", "numbers"],
     "4.1": ["umbrella", "tshirt"], "4.2": ["juicebox", "crown"], "4.3": ["harvest", "fire"], "4.4": ["pizza", "rocket"],
-    "4.5": ["shield", "noentry"], "4.6": ["building", "chartup"], "4.7": ["shopper", "moneybag"], "4.8": ["scale", "rocket"]
+    "4.5": ["shield", "noentry"], "4.6": ["building", "chartup"], "4.7": ["shopper", "moneybag"], "4.8": ["scale", "rocket"],
+    "5.1": ["harvest", "sunrise"], "5.2": ["shield", "fire"], "5.3": ["lemon", "scale"], "5.4": ["harvest", "chartup"]
   };
   var UNITS = [
     { n: 1, title: "Market basics", sub: "How stocks, prices and markets work", cls: "u1", art: "building", ids: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"] },
@@ -62,7 +64,9 @@
     { n: 8, title: "What makes a business good", sub: "Supply and demand, pricing power, competition, the five forces and moats", cls: "u8", art: "store",
       ids: ["4.1", "4.2", "4.3", "4.4", "4.5"] },
     { n: 9, title: "Costs, customers and value", sub: "Operating leverage, unit economics and when a business creates value", cls: "u9", art: "trophy",
-      ids: ["4.6", "4.7", "4.8"] }
+      ids: ["4.6", "4.7", "4.8"] },
+    { n: 10, title: "What a stock is worth", sub: "Money over time, the discount rate, future cash and when growth earns a higher price", cls: "u10", art: "moneybag",
+      ids: ["5.1", "5.2", "5.3", "5.4"] }
   ];
   var ZIG = [0, 58, 86, 58, 0, -58, -86, -58];
   var PRAISE = ["Nailed it!", "Sharp!", "Spot on!", "Exactly right!", "You've got it!", "Nice read!"];
@@ -323,6 +327,37 @@
         "<span>Utilities</span><span>6%</span><span>4.4%</span>" +
         "<span>Carmakers</span><span>2%</span><span>9%</span>" +
         '</div><p class="small" style="margin-top:8px">Only returns above the cost of capital create value: software by a wide margin, utilities just, carmakers not at all.</p></div>';
+    },
+    "5.1:0": function () {
+      return '<div class="diagram"><p class="label">$100 invested at 5% a year</p>' +
+        '<div class="dg-row"><span><b>Today</b></span><div><div class="dg-bar alt" style="width:48%"></div><span class="small num">$100</span></div></div>' +
+        '<div class="dg-row"><span><b>After 1 year</b></span><div><div class="dg-bar" style="width:50%"></div><span class="small num">$105</span></div></div>' +
+        '<div class="dg-row"><span><b>After 2 years</b></span><div><div class="dg-bar" style="width:53%"></div><span class="small num">$110.25</span></div></div>' +
+        '<div class="dg-row"><span><b>After 15 years</b></span><div><div class="dg-bar" style="width:100%"></div><span class="small num">about $208</span></div></div>' +
+        '<p class="small">Read it backwards and that\'s discounting: about $208 in 15 years is worth $100 today at 5%.</p></div>';
+    },
+    "5.2:1": function () {
+      return '<div class="diagram"><p class="label">$100 due in 10 years, worth today at…</p>' +
+        '<div class="dg-row"><span><b>A 4% rate</b></span><div><div class="dg-bar" style="width:68%"></div><span class="small num">about $68</span></div></div>' +
+        '<div class="dg-row"><span><b>A 7% rate</b></span><div><div class="dg-bar" style="width:51%"></div><span class="small num">about $51</span></div></div>' +
+        '<div class="dg-row"><span><b>A 10% rate</b></span><div><div class="dg-bar" style="width:39%"></div><span class="small num">about $39</span></div></div>' +
+        '<p class="small">Same cash, same date. Only the rate changed.</p></div>';
+    },
+    "5.3:1": function () {
+      return '<div class="diagram"><p class="label">The stand: $10 next year ÷ (required return − growth)</p><div class="dg-book wide-mid num">' +
+        '<span class="h">Case</span><span class="h">Required return, growth</span><span class="h">Value</span>' +
+        '<span class="best">Today</span><span class="best">7%, 2%</span><span class="best">$200</span>' +
+        "<span>Rates up</span><span>8%, 2%</span><span>≈ $167</span>" +
+        "<span>Faster growth</span><span>7%, 3%</span><span>$250</span>" +
+        '</div><p class="small" style="margin-top:8px">One point on either input moves the value by a sixth or more.</p></div>';
+    },
+    "5.4:1": function () {
+      return '<div class="diagram"><p class="label">Required return 9%, every company growing 4%</p><div class="dg-book num">' +
+        '<span class="h">ROE</span><span class="h">Fair P/E</span><span class="h">Growth…</span>' +
+        '<span class="best">15%</span><span class="best">≈ 14.7</span><span class="best">adds value</span>' +
+        "<span>9%</span><span>≈ 11.1</span><span>adds nothing</span>" +
+        "<span>8%</span><span>10</span><span>destroys value</span>" +
+        '</div><p class="small" style="margin-top:8px">With no growth at all, the fair P/E would be 1 ÷ 9% ≈ 11.1.</p></div>';
     },
     "3.5:0": function () {
       return '<div class="diagram"><p class="label">Same profit, different money put in</p><div class="dg-book wide-mid num">' +

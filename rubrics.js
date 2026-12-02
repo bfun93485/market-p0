@@ -1274,5 +1274,100 @@ window.P0_RUBRICS = {
       { say: "Growth doesn't always add value: below the cost of capital it destroys value.",
         patterns: [/\bgrowth\b(?:(?!not\b|n't|\bno\b|never|only)[^.;]){0,15}\balways\b[^.;]{0,20}\b(adds?|creates?) value\b/i] }
     ]
+  },
+
+  // ---------- Branch 5: Valuation (D60). Note: spelling repair turns "profit" into "profits": always write profits?. ----------
+  "5.1": {
+    min: 2, need: [[0, 1], [2, 3]],
+    concepts: [
+      { label: "Money today can earn a return", hint: "What can you do with money today that you can't do with money later?",
+        any: [/\b(invest\w*|earn\w*|grow\w*|interest|returns?)\b[^.;]{0,40}\b(today|now)\b/i, /\b(today|now)\b[^.;]{0,60}\b(invest\w*|earn\w*|grows?|growing|interest|returns?)\b/i, /\bcompound\w*\b/i] },
+      { label: "Later money is less certain", hint: "Is money promised later guaranteed to arrive?",
+        any: [/\b(might not|may not|could not|won'?t|might never)\b[^.;]{0,20}\b(arrive|come|be paid|get paid|happen|show up)\b/i, /\b(uncertain\w*|risk\w*|less certain|not guaranteed)\b/i, /\binflation\b/i] },
+      { label: "Discounting finds today's value of later money", hint: "What does discounting work out?",
+        any: [/\bdiscount\w*\b/i, /\bpresent value\b/i, /\b(worth|value)\b[^.;]{0,15}\b(today|now)\b/i] },
+      { label: "Further away or a higher rate: worth less today", hint: "What makes future money worth less today?",
+        any: [/\b(further|longer|later|more years|higher (rate|interest|discount))\b[^.;]{0,50}\b(less|lower|smaller|shrinks?)\b/i, /\b(divid\w*|÷)\b[^.;]{0,25}\b(1\s*\+|one plus)/i, /\(\s*1\s*\+\s*r/i] }
+    ],
+    wrong: [
+      { say: "$100 later isn't worth $100 now: money now can earn a return, and later money is less certain.",
+        patterns: [/\b(\$?100|money|a dollar)\b[^.;]{0,20}\b(later|in the future|next year)\b(?:(?!not\b|n't|\bno\b|never|less)[^.;]){0,20}\b(is|=)\b(?:(?!not\b|n't|less)[^.;]){0,15}\b(worth )?(the same|same|equal)\b/i] },
+      { say: "Discounting makes future money worth less today, not more.",
+        patterns: [/\bdiscount\w*\b(?:(?!not\b|n't)[^.;]){0,30}\b(increases?|raises?)\b[^.;]{0,15}\b(value|worth)\b/i] },
+      { say: "Discounting works backwards: it finds what later money is worth today. Adding interest to money now is compounding.",
+        patterns: [/\bdiscount\w*\b(?:(?!not\b|n't|\bno\b)[^.;]){0,15}\b(adds?|adding|grows?|growing)\b[^.;]{0,20}\b(interest|returns?|money|value)\b/i] }
+    ]
+  },
+  "5.2": {
+    min: 3, need: [[0, 1], [2], [3]],
+    concepts: [
+      { label: "The return investors require", hint: "What is the discount rate, in plain words?",
+        any: [/\b(returns?|rates?)\b[^.;]{0,30}\b(investors?|people|owners|lenders)\b[^.;]{0,20}\b(require|requires|want|wants|demand|demands|expect|expects|need)\b/i, /\brequired returns?\b/i,
+          /\b(investors?|people)\b[^.;]{0,20}\b(require|want|demand|expect|need)\b[^.;]{0,30}\b(returns?|more)\b/i] },
+      { label: "A safe rate plus a risk premium", hint: "What is it built from?",
+        any: [/\brisk[- ]free\b/i, /\b(equity )?risk premium\b/i, /\b(safe|government|treasury)\b[^.;]{0,30}\b(rates?|bonds?|yields?)\b/i, /\bbeta\b/i] },
+      { label: "Rises with risk", hint: "What happens to it for a riskier business?",
+        any: [/\b(risk\w*|uncertain\w*)\b[^.;]{0,50}\b(higher|more|bigger|raise\w*|increase\w*|rises?)\b/i, /\b(higher|more|bigger)\b[^.;]{0,30}\b(for|with|because of)\b[^.;]{0,15}\b(risk\w*|chance of losing)\b/i] },
+      { label: "Rises with interest rates; a higher rate means a lower value", hint: "What do interest rates do to it, and to value?",
+        any: [/\binterest rates?\b[^.;]{0,50}\b(rise|rises|rising|go up|goes up|higher|increase\w*)\b/i, /\b(higher|rising|bigger)\b[^.;]{0,20}\b(discount rate|rates?)\b[^.;]{0,40}\b(lower|less|smaller|falls?|drops?|reduces?)\b/i,
+          /\bbonds?\b[^.;]{0,20}\bpay more\b/i, /\b(future cash|it)\b[^.;]{0,20}\bworth less\b/i,
+          /\b(higher|rising)\s+(interest rates?|treasury (rates?|yields?)|bond yields?)\b/i, /\b(interest |treasury )?rates?\s*(rise|rises|rising|go up|goes up|climb\w*|up\b|->\s*up|increase\w*)/i,
+          /\b(values?|prices?|valuations?)\b[^.;]{0,6}\b(down|fall|falls|drop|drops)\b/i, /\b(lower|falling|smaller)\s+(present |stock )?(values?|prices?|valuations?)\b/i,
+          /\byields?\s+(rise|rises|rising|go up|goes up|climb\w*|increase\w*)\b/i, /\b(push\w*|drives?|brings?|knocks?)\s+down\s+(the )?(present )?(values?|valuations?|prices?)\b/i] }
+    ],
+    wrong: [
+      { say: "A stock's value does depend on interest rates: they feed into the discount rate.",
+        patterns: [/\b(value|price)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,25}\b(doesn'?t|does not|don'?t)\s+depend\b[^.;]{0,15}\b(interest )?rates?\b/i] },
+      { say: "A higher discount rate lowers today's value, not raises it.",
+        patterns: [/\bhigher (discount )?rates?\b(?:(?!not\b|n't)[^.;]){0,30}\b(raises?|increases?|higher|more)\b[^.;]{0,10}\b(value|worth|prices?)\b/i] }
+    ]
+  },
+  "5.3": {
+    min: 2, need: [[0], [1, 2, 3]],
+    concepts: [
+      { label: "Worth its future cash, discounted to today", hint: "What is a stock worth?",
+        any: [/\b(future|later|coming)\b[^.;]{0,30}\b(cash|dividends?|payments?|profits?)\b/i, /\b(cash|dividends?)\b[^.;]{0,40}\b(discount\w*|today|present value)\b/i, /\bpresent value\b/i,
+          /\b(cash|dividends?|payments?|money)\b[^.;]{0,30}\b(in the future|later on|over time)\b/i,
+          /\b(cash|dividends?|money)\b[^.;]{0,30}\b(will|going to)\b[^.;]{0,10}\b(pay|hand|give|return)\w*\b[^.;]{0,30}\b(owners|shareholders|investors|holders)\b/i,
+          /\b(cash|dividends?)\b[^.;]{0,20}\b(pays?|hands?|gives?|returns?)\b[^.;]{0,15}\b(owners|shareholders|investors|holders)\b/i] },
+      { label: "Value = next dividend ÷ (required return − growth)", hint: "What's the Gordon growth formula?",
+        any: [/\b(dividends?|payments?|cash)\b[^.;]{0,30}(÷|\/|divided by|over)[^.;]{0,30}\b(required returns?|discount rates?|returns?|rates?)\b[^.;]{0,15}(−|-|minus|less)[^.;]{0,10}\bgrowth\b/i,
+          /\bgordon\b/i, /\(\s*(r|required returns?)\s*[−-]\s*g(rowth)?\s*\)/i,
+          /\bdivid\w*\b[^.;]{0,40}\bby\b[^.;]{0,20}\b(required returns?|discount rates?|returns?|rates?)\b[^.;]{0,15}(−|-|minus|less)[^.;]{0,10}\bgrowth\b/i,
+          /(÷|\/)\s*\(\s*\d+(\.\d+)?\s*%?\s*[−-]\s*\d+(\.\d+)?\s*%?\s*\)/] },
+      { label: "Faster growth raises the value", hint: "What does faster growth do?",
+        any: [/\b(faster|more|higher)\s+growth\b[^.;]{0,30}\b(raises?|increases?|higher|more|boosts?|lifts?)\b/i, /\bgrowth\b[^.;]{0,20}\b(raises?|increases?|boosts?|lifts?)\b[^.;]{0,15}\b(value|price|worth)\b/i] },
+      { label: "A higher required return lowers it", hint: "What does a higher required return do?",
+        any: [/\b(higher|bigger|rising|more)\s+(required returns?|discount rates?|rates?|returns?)\b[^.;]{0,40}\b(lowers?|reduces?|cuts?|lower|less|falls?|smaller)\b/i,
+          /\b(required returns?|discount rates?)\b[^.;]{0,30}\b(rises?|goes up|increases?)\b[^.;]{0,30}\b(value|price)\b[^.;]{0,15}\b(falls?|drops?|lower)\b/i] }
+    ],
+    wrong: [
+      { say: "A stock's price is anchored to the cash it will pay, discounted to today, not just to mood.",
+        patterns: [/\b(price|value)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,20}\b(just )?whatever\b[^.;]{0,30}\b(people|buyers)\b[^.;]{0,15}\b(feel|want|like)\b/i] },
+      { say: "A higher required return lowers the value, not raises it.",
+        patterns: [/\b(higher|rising)\s+(required returns?|discount rates?)\b(?:(?!not\b|n't)[^.;]){0,30}\b(raises?|increases?|higher)\b[^.;]{0,10}\b(value|price)\b/i] }
+    ]
+  },
+  "5.4": {
+    min: 2, need: [[1, 3]],
+    concepts: [
+      { label: "Growth needs reinvested profit", hint: "What does a company have to do to grow?",
+        any: [/\breinvest\w*\b/i, /\b(retain\w*|keep|keeps|plough\w*|plow\w*)\b[^.;]{0,30}\bprofits?\b/i, /\bgrowth\b[^.;]{0,30}\b(costs?|isn'?t free|needs?|requires?)\b/i] },
+      { label: "ROE above the required return: growth adds value", hint: "When does growth deserve a higher price?",
+        any: [/\b(roe|return on (equity|capital)|roic|returns?)\b[^.;]{0,40}\b(above|higher than|more than|beats?|exceeds?|greater than)\b[^.;]{0,30}\b(required returns?|cost of (equity|capital)|what investors (require|want|expect)|discount rates?)\b/i,
+          /\b(earns?|earning)\b[^.;]{0,20}\bmore than\b[^.;]{0,30}\b(investors|required|require)\b/i,
+          /\b(roe|roic)\b[^.;]{0,10}\b(is |are )?(above|higher than|more than|beats?|exceeds?|greater than|bigger than)\s+(r|k|the required|cost)\b/i, /\b(roe|roic)\s*>\s*(r|k|cost|required)\b/i,
+          /\b(roe|roic|return on (equity|capital))\b\s*(vs\.?|versus|compared (with|to)|against|relative to)\s*(the )?(required returns?|cost of (equity|capital)|discount rates?|what investors)/i] },
+      { label: "ROE equal: growth adds nothing", hint: "What if the reinvested money just earns the required return?",
+        any: [/\b(equal\w*|same as|matches?)\b[^.;]{0,40}\b(nothing|no value|doesn'?t (add|matter|help|change)|neither|no (difference|effect|change)|unchanged)\b/i, /\b(adds?|creates?) nothing\b/i, /\bgrowth (is )?worth (nothing|zero)\b/i] },
+      { label: "ROE below: growth lowers the fair P/E", hint: "What if it earns less than investors require?",
+        any: [/\b(below|less than|lower than|under)\b[^.;]{0,50}\b(lowers?|reduces?|destroys?|hurts?|cuts?|worse|lower|less)\b/i, /\b(destroys?|destroying) value\b/i] }
+    ],
+    wrong: [
+      { say: "Faster growth doesn't always deserve a higher price: only growth that earns more than the required return does.",
+        patterns: [/\b(faster|more|higher)\s+growth\b(?:(?!not\b|n't|\bno\b|never|only)[^.;]){0,20}\b(always|=|means?)\b(?:(?!not\b|n't)[^.;]){0,20}\b(higher|bigger|more)\b[^.;]{0,10}\b(p\s*\/?\s*e|prices?|value|multiples?)\b/i] },
+      { say: "Growth isn't free: it's paid for with reinvested profit.",
+        patterns: [/\bgrowth\b(?:(?!not\b|n't|\bno\b|never|isn)[^.;]){0,10}\bis free\b/i] }
+    ]
   }
 };

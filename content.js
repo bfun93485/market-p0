@@ -2944,9 +2944,257 @@ window.P0_CONTENT = {
           { t: "\"Growth below the cost of capital destroys value.\"", why: "That's true." },
           { t: "\"Moats help keep returns high.\"", why: "That's true." } ] }
       ]
+    },
+
+    // ---------- Branch 5: Valuation and what makes a stock attractive (D60). Sources: Damodaran (implied equity risk
+    // premium 4.41% and T-bond rate 4.94% on 1 November 2026; variable definitions); standard Gordon and justified-P/E
+    // algebra, worked in the research report (r 9%, g 4%: ROE 15% → 14.7×, 9% → 11.1×, 8% → 10×). ----------
+    {
+      id: "5.1",
+      title: "Money now vs money later",
+      needs: ["0.5"],
+      hook: {
+        q: "Which would you rather have: $100 today, or $100 in 15 years?",
+        o: ["Either: $100 is $100", "$100 today: it can be invested, and later money is less certain", "$100 in 15 years"],
+        ans: 1,
+        reveal: "Money today can earn a return. Invested at 5% a year, $100 grows to about $208 in 15 years, so $100 arriving in 15 years is worth only about $48 today."
+      },
+      cards: [
+        {
+          title: "Money grows: future value",
+          body: "A dollar today is worth more than a dollar later, because today's dollar can be invested to earn a return, and money promised later might not arrive. Future value = today's amount × (1 + rate) for each year. The growth compounds: each year you earn a return on earlier returns too, so money grows faster and faster.",
+          scenario: "$100 at 5% a year: $105 after one year, $110.25 after two, and about $208 after 15."
+        },
+        {
+          title: "Discounting: present value",
+          body: "Discounting runs the other way: it asks what money arriving later is worth today. Present value = the future amount ÷ (1 + rate) for each year. The further away the money and the higher the rate, the less it's worth today. Every valuation from here on is built on this: a bond, a stock or a whole business is worth its future cash, discounted back to today.",
+          scenario: "$100 arriving in 15 years is worth about $48 today at 5% a year, and only about $24 at 10%."
+        }
+      ],
+      practice: [
+        { q: "You invest $100 at 10% a year. What do you have after one year?", o: [
+          { t: "$110", ok: true, why: "Right. $100 × 1.10." },
+          { t: "$100", why: "It earned 10%." },
+          { t: "$90", why: "It grows; it doesn't shrink." } ] },
+        { q: "Why is $100 today worth more than $100 in a year?", o: [
+          { t: "Today's $100 can be invested to earn a return", ok: true, why: "Right. And later money is less certain." },
+          { t: "Because prices always double each year", why: "That isn't the reason." },
+          { t: "It isn't: they're worth the same", why: "Today's money can grow." } ] },
+        { q: "You'll receive $110 in one year, and the rate is 10%. What's that worth today?", o: [
+          { t: "$100", ok: true, why: "Right. $110 ÷ 1.10." },
+          { t: "$110", why: "Discount it back a year." },
+          { t: "$121", why: "That grows it forward instead." } ] }
+      ],
+      explain: {
+        prompt: "Explain why money today is worth more than the same amount later, and what discounting does.",
+        model: "Money today can be invested to earn a return, so it grows over time, and money promised later might not arrive. Discounting works backwards: it divides money arriving later by (1 + the rate) for each year, to find what it's worth today. The further away the money and the higher the rate, the less it's worth now.",
+        checklist: ["Money today can earn a return", "Later money is less certain", "Discounting finds today's value of later money", "Further away or a higher rate: worth less today"]
+      },
+      mastery: [
+        { q: "$1,000 is invested at 5% a year for 2 years. About how much does it become?", o: [
+          { t: "$1,102.50", ok: true, why: "Right. $1,000 × 1.05 × 1.05: the second year earns on the first year's interest too." },
+          { t: "$1,100", why: "Close, but returns compound: year two earns on $1,050." },
+          { t: "$1,050", why: "That's one year." } ] },
+        { q: "Option A: $450 today. Option B: $500 in 3 years. The rate is 5% a year. Which is worth more today?", o: [
+          { t: "Option A: $500 in 3 years is worth only about $432 today", ok: true, why: "Right. $500 ÷ 1.05³ ≈ $432." },
+          { t: "Option B: $500 is more than $450", why: "Discount it to today first." },
+          { t: "They're worth exactly the same", why: "$500 in 3 years is worth about $432 today." } ] },
+        { q: "What happens to the present value of a future payment when the rate rises?", o: [
+          { t: "It falls", ok: true, why: "Right. You divide by a bigger number." },
+          { t: "It rises", why: "A higher rate shrinks present values." },
+          { t: "Nothing", why: "The rate is in the calculation." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"$100 later is worth $100 now.\"", ok: true, why: "Right. Money now can grow, and later money is less certain." },
+          { t: "\"Compounding earns returns on earlier returns.\"", why: "That's true." },
+          { t: "\"Higher rates shrink present values.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "5.2",
+      title: "The discount rate: what investors require",
+      needs: ["5.1", "0.7"],
+      hook: {
+        q: "A friend's risky start-up and a government savings bond both promise to pay you back in five years. Which has to offer the higher return to get your money?",
+        o: ["The start-up: it might fail, so it has to offer more", "The savings bond: governments must pay more", "Neither: risk doesn't change the return people want"],
+        ans: 0,
+        reveal: "The return investors require rises with risk. That required return is the discount rate used to value anything that pays out in the future."
+      },
+      cards: [
+        {
+          title: "The required return",
+          body: "The discount rate is the return investors require for waiting and for taking risk. It starts from the risk-free rate, roughly what safe government bonds pay, and adds a risk premium: extra return for the chance of losing money. For a stock, a common estimate is the risk-free rate + beta × the equity risk premium, where beta measures how much the stock swings with the whole market.",
+          scenario: "In November 2026 the 10-year U.S. Treasury paid about 4.9%, and a widely followed estimate of the equity risk premium was about 4.4%: investors expected roughly 9% a year from U.S. stocks as a whole.",
+          source: "Aswath Damodaran, implied equity risk premium, 1 November 2026 (4.41%, T-bond rate 4.94%)"
+        },
+        {
+          title: "Higher rates, lower values",
+          body: "Because value is future cash divided by (1 + the discount rate) for each year, a higher discount rate means a lower value today. The discount rate rises when a business gets riskier, and when interest rates rise: safe bonds then pay more, so stocks must offer more to compete. That's why stock prices often fall when interest rates jump, even if nothing about the companies has changed.",
+          scenario: "$100 due in 10 years is worth about $68 today at a 4% discount rate, but only about $39 at 10%."
+        }
+      ],
+      practice: [
+        { q: "Which investment should have the highest discount rate?", o: [
+          { t: "Shares in a brand-new biotech company", ok: true, why: "Right. Its future cash is very uncertain." },
+          { t: "A U.S. government bond", why: "That's close to risk-free." },
+          { t: "A bank savings account", why: "Very low risk." } ] },
+        { q: "Interest rates on safe government bonds rise. What happens to the discount rate investors use for stocks?", o: [
+          { t: "It rises", ok: true, why: "Right. Stocks must offer more than the safer bonds." },
+          { t: "It falls", why: "Higher safe rates push required returns up." },
+          { t: "It's unaffected", why: "The risk-free rate is its starting point." } ] },
+        { q: "A higher discount rate makes the value of future cash today…", o: [
+          { t: "Lower", ok: true, why: "Right. You divide by a bigger number." },
+          { t: "Higher", why: "A higher rate shrinks present values." },
+          { t: "Unchanged", why: "The rate is in the calculation." } ] }
+      ],
+      explain: {
+        prompt: "Explain what a discount rate is and why it rises with risk and with interest rates.",
+        model: "The discount rate is the return investors require for waiting and taking risk: a safe rate, like a government bond's, plus a risk premium. Riskier businesses need a higher rate because investors want more for the chance of losing money, and when interest rates rise, safe bonds pay more, so stocks must offer more too. A higher discount rate means future cash is worth less today.",
+        checklist: ["The return investors require", "A safe rate plus a risk premium", "Rises with risk", "Rises with interest rates; a higher rate means a lower value"]
+      },
+      mastery: [
+        { q: "The risk-free rate is 4%, a stock's beta is 1.5 and the equity risk premium is 4%. What's its required return?", o: [
+          { t: "10%", ok: true, why: "Right. 4% + 1.5 × 4%." },
+          { t: "8%", why: "Multiply the premium by the beta first." },
+          { t: "6%", why: "Add the risk-free rate to 1.5 × 4%." } ] },
+        { q: "Interest rates rise sharply, but a company's expected cash flows don't change. What usually happens to its value?", o: [
+          { t: "It falls, because the discount rate rose", ok: true, why: "Right. The same cash is worth less today." },
+          { t: "It rises", why: "Higher rates lower present values." },
+          { t: "Nothing: only cash flows matter", why: "The discount rate matters too." } ] },
+        { q: "Why does a start-up have a higher discount rate than a water utility?", o: [
+          { t: "Its future cash is far less certain", ok: true, why: "Right. More risk, higher required return." },
+          { t: "Start-ups are bigger", why: "Size isn't the reason." },
+          { t: "Utilities have no investors", why: "They do." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"A stock's value doesn't depend on interest rates.\"", ok: true, why: "Right. Rates feed into the discount rate." },
+          { t: "\"Riskier investments need higher returns.\"", why: "That's true." },
+          { t: "\"The discount rate starts from a safe rate.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "5.3",
+      title: "A stock is worth its future cash",
+      needs: ["5.2"],
+      hook: {
+        q: "A lemonade stand will hand you $10 next year, and that grows 2% a year forever. You want a 7% return. What's the most you should pay for it?",
+        o: ["$10", "$200: $10 ÷ (7% − 2%)", "Whatever people feel like paying"],
+        ans: 1,
+        reveal: "A stock, or a stand, is worth the cash it will hand you, discounted to today. For cash growing steadily forever, that's next year's payment ÷ (required return − growth)."
+      },
+      cards: [
+        {
+          title: "Worth its future cash",
+          body: "A share is worth the cash it will pay its owners in the future, discounted back to today. That's the anchor for its price. Prices still swing with buyers and sellers (lesson 0.1), but over time they're pulled toward what the future cash is worth. If the cash grows at a steady rate forever, the sum has a short form, the Gordon growth model: value = next year's dividend ÷ (required return − growth rate).",
+          scenario: "A stand paying $10 next year, growing 2% a year, with a 7% required return: $10 ÷ (0.07 − 0.02) = $200."
+        },
+        {
+          title: "What moves the value",
+          body: "The formula shows the three drivers: more cash next year raises the value, faster growth raises it, and a higher required return lowers it. It only works when the required return is above the growth rate, and it suits steady dividend payers, like utilities, far better than young companies that pay nothing yet. Turned around, it says a stock's expected return ≈ its dividend yield + its growth.",
+          scenario: "If rates rise and the stand's required return goes from 7% to 8%, its value falls from $200 to $10 ÷ 0.06 ≈ $167: about 17% lower, with the stand itself unchanged."
+        }
+      ],
+      practice: [
+        { q: "Next year's dividend is $2, the required return is 10% and growth is 5%. What's the value?", o: [
+          { t: "$40", ok: true, why: "Right. $2 ÷ (0.10 − 0.05)." },
+          { t: "$20", why: "That divides by 10% only; subtract the growth first." },
+          { t: "$13.33", why: "Subtract the growth, don't add it." } ] },
+        { q: "In the Gordon growth model, which change raises the value?", o: [
+          { t: "Faster growth", ok: true, why: "Right. It shrinks (required return − growth)." },
+          { t: "A higher required return", why: "That lowers the value." },
+          { t: "A smaller dividend", why: "That lowers the value." } ] },
+        { q: "When does the Gordon growth model break down?", o: [
+          { t: "When growth is as high as, or higher than, the required return", ok: true, why: "Right. The formula needs required return > growth." },
+          { t: "Whenever a dividend is paid", why: "That's what it values." },
+          { t: "When the required return is above growth", why: "That's when it works." } ] }
+      ],
+      explain: {
+        prompt: "Explain what anchors a stock's value, and how the Gordon growth model works.",
+        model: "A stock is worth the cash it will pay its owners in the future, discounted back to today, so its price is anchored to that cash rather than to mood alone. If the dividend grows steadily forever, value = next year's dividend ÷ (required return − growth rate): more cash or faster growth raise the value, and a higher required return lowers it.",
+        checklist: ["Worth its future cash, discounted to today", "Value = next dividend ÷ (required return − growth)", "Faster growth raises the value", "A higher required return lowers it"]
+      },
+      mastery: [
+        { q: "A utility will pay $3 next year, growing 2% a year. The required return is 8%. What's it worth?", o: [
+          { t: "$50", ok: true, why: "Right. $3 ÷ (0.08 − 0.02)." },
+          { t: "$37.50", why: "That divides by 8% only; subtract the growth." },
+          { t: "$150", why: "That divides by the growth rate alone; divide by (8% − 2%)." } ] },
+        { q: "A stock trades at $50, will pay a $2 dividend next year, and is expected to grow 4% a year. Roughly what return does that price imply?", o: [
+          { t: "8%: a 4% dividend yield plus 4% growth", ok: true, why: "Right. Expected return ≈ yield + growth." },
+          { t: "4%", why: "Add the growth to the yield." },
+          { t: "2%", why: "That's the dividend in dollars." } ] },
+        { q: "A stock pays $1 next year, growing 3%. Its required return rises from 8% to 9%. What happens to its value?", o: [
+          { t: "It falls from $20 to about $16.67", ok: true, why: "Right. $1 ÷ 0.05, then $1 ÷ 0.06." },
+          { t: "It rises", why: "A higher required return lowers the value." },
+          { t: "It stays at $20", why: "The required return changed." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"A stock's price has no anchor: it's whatever people feel like paying.\"", ok: true, why: "Right. Future cash anchors it." },
+          { t: "\"A higher required return lowers the value.\"", why: "That's true." },
+          { t: "\"The Gordon model needs growth below the required return.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "5.4",
+      title: "When growth deserves a higher price",
+      needs: ["5.3", "4.8"],
+      hook: {
+        q: "Two companies both grow profits 4% a year, and investors require 9%. One earns 15% on the money it reinvests; the other earns 8%. Should they trade at the same P/E?",
+        o: ["Yes: same growth, same P/E", "No: the 15% one deserves a higher P/E, because its growth creates value", "No: the 8% one deserves a higher P/E"],
+        ans: 1,
+        reveal: "Growth is only worth paying for when the reinvested money earns more than investors require. Here the fair P/Es are about 14.7 and 10."
+      },
+      cards: [
+        {
+          title: "Growth costs money",
+          body: "To grow, a company must reinvest part of its profit instead of paying it out. Growth ≈ the share of profit reinvested × the return earned on it (ROE). So growth isn't free: it's bought with profit the owners could have had in cash. Whether that's a good trade depends on whether the reinvested money earns more than the return investors require.",
+          scenario: "To grow 4% a year, a company earning 15% on its equity reinvests about 27% of its profit (4 ÷ 15). One earning 8% must reinvest half (4 ÷ 8)."
+        },
+        {
+          title: "Fair P/E: growth helps only above the line",
+          body: "Putting this together with the Gordon model gives a fair, or justified, P/E: (1 − growth ÷ ROE) ÷ (required return − growth). If ROE is above the required return, faster growth raises the fair P/E. If ROE equals it, growth adds nothing: the fair P/E is 1 ÷ the required return, whatever the growth. If ROE is below it, growth lowers the fair P/E. So faster growth doesn't always deserve a higher price.",
+          scenario: "Required return 9%, growth 4%: ROE 15% → fair P/E about 14.7; ROE 9% → 11.1, the same as with no growth at all; ROE 8% → 10."
+        }
+      ],
+      practice: [
+        { q: "A company reinvests 40% of its profit and earns an ROE of 10%. Roughly how fast can it grow?", o: [
+          { t: "4% a year", ok: true, why: "Right. 40% × 10%." },
+          { t: "10% a year", why: "Only the reinvested 40% grows the business." },
+          { t: "40% a year", why: "Multiply by the ROE." } ] },
+        { q: "When does faster growth raise a company's fair P/E?", o: [
+          { t: "When its ROE is above the return investors require", ok: true, why: "Right. Then reinvesting creates value." },
+          { t: "Always", why: "Not when ROE is at or below the required return." },
+          { t: "When its ROE is below the required return", why: "Then growth lowers the fair P/E." } ] },
+        { q: "If ROE equals the required return, what does faster growth do to the fair P/E?", o: [
+          { t: "Nothing: it stays at 1 ÷ the required return", ok: true, why: "Right. Reinvesting just breaks even." },
+          { t: "Raises it a lot", why: "Growth adds value only above the line." },
+          { t: "Drops it to zero", why: "It stays at 1 ÷ the required return." } ] }
+      ],
+      explain: {
+        prompt: "Explain why faster growth doesn't always deserve a higher P/E.",
+        model: "Growth costs money: a company has to reinvest profit to grow, and that only helps the owners if the reinvested money earns more than the return investors require. If ROE is above the required return, faster growth raises the fair P/E; if it's equal, growth adds nothing; and if it's below, growth actually lowers the fair P/E. So the price should reward profitable growth, not growth itself.",
+        checklist: ["Growth needs reinvested profit", "ROE above the required return: growth adds value", "ROE equal: growth adds nothing", "ROE below: growth lowers the fair P/E"]
+      },
+      mastery: [
+        { q: "Required return 10%, growth 5%, ROE 20%. Using fair P/E = (1 − growth ÷ ROE) ÷ (required return − growth), what's the fair P/E?", o: [
+          { t: "15", ok: true, why: "Right. (1 − 0.25) ÷ 0.05." },
+          { t: "10", why: "That's 1 ÷ the required return, the no-growth P/E." },
+          { t: "20", why: "That leaves out the profit reinvested: (1 − 5 ÷ 20) first." } ] },
+        { q: "Two companies grow equally fast. A's ROE is 25%; B's is 6%. Investors require 9% from both. Which deserves the higher P/E?", o: [
+          { t: "Company A", ok: true, why: "Right. Its growth creates value; B's destroys it." },
+          { t: "Company B", why: "Its reinvestment earns less than investors require." },
+          { t: "They deserve the same P/E: same growth", why: "ROE decides whether the growth is worth paying for." } ] },
+        { q: "A company speeds up its growth by investing in projects that earn 5% when investors require 9%. What happens to its fair value?", o: [
+          { t: "It falls", ok: true, why: "Right. Growth below the line destroys value." },
+          { t: "It rises because it's growing faster", why: "Growth that earns too little lowers value." },
+          { t: "Nothing changes", why: "The projects earn less than they cost." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Faster growth always deserves a higher price.\"", ok: true, why: "Right. Only profitable growth does." },
+          { t: "\"Growth needs reinvested profit.\"", why: "That's true." },
+          { t: "\"With ROE equal to the required return, growth adds nothing.\"", why: "That's true." } ] }
+      ]
     }
   ],
 
   // The order the path shows, and the stall game that unlocks after skill 1.4.
-  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8"]
+  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "5.1", "5.2", "5.3", "5.4"]
 };
