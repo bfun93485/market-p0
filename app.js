@@ -31,7 +31,8 @@
     "2.9": "chartup", "2.10": "medal", "2.11": "sparkles", "2.12": "news", "2.13": "informed",
     "3.1": "brain", "3.2": "pizza", "3.3": "building", "3.4": "barchart", "3.5": "trophy",
     "3.6": "umbrella", "3.7": "gift", "3.8": "people", "3.9": "puzzle", "3.10": "scale",
-    "4.1": "umbrella", "4.2": "label", "4.3": "people", "4.4": "shield" };
+    "4.1": "umbrella", "4.2": "label", "4.3": "people", "4.4": "shield",
+    "4.5": "crown", "4.6": "bolt", "4.7": "shopper", "4.8": "trophy" };
   var CARD_ART = {
     "0.1": ["puzzle", "ticket"], "0.2": ["numbers", "pizza"], "0.3": ["rocket", "tshirt"], "0.4": ["building", "people"], "0.5": ["scroll", "lemon"],
     "0.6": ["banknote", "juicebox"], "0.7": ["scale", "umbrella"], "1.1": ["ticket", "ticket"], "1.2": ["ticket", "shield"], "1.3": ["bolt", "lock"], "1.4": ["apple", "snowflake"],
@@ -43,7 +44,8 @@
     "3.1": ["target", "scale"], "3.2": ["pizza", "fire"], "3.3": ["building", "scale"], "3.4": ["numbers", "basket"],
     "3.5": ["moneybag", "bank"], "3.6": ["scale", "shield"], "3.7": ["banknote", "fire"], "3.8": ["pizza", "people"],
     "3.9": ["bank", "store"], "3.10": ["people", "numbers"],
-    "4.1": ["umbrella", "tshirt"], "4.2": ["juicebox", "crown"], "4.3": ["harvest", "fire"], "4.4": ["pizza", "rocket"]
+    "4.1": ["umbrella", "tshirt"], "4.2": ["juicebox", "crown"], "4.3": ["harvest", "fire"], "4.4": ["pizza", "rocket"],
+    "4.5": ["shield", "noentry"], "4.6": ["building", "chartup"], "4.7": ["shopper", "moneybag"], "4.8": ["scale", "rocket"]
   };
   var UNITS = [
     { n: 1, title: "Market basics", sub: "How stocks, prices and markets work", cls: "u1", art: "building", ids: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"] },
@@ -57,8 +59,10 @@
       ids: ["3.1", "3.2", "3.3", "3.4", "3.5"] },
     { n: 7, title: "Debt, payouts and peers", sub: "Debt risk, dividends, dilution, industry yardsticks and fair comparisons", cls: "u7", art: "scale",
       ids: ["3.6", "3.7", "3.8", "3.9", "3.10"] },
-    { n: 8, title: "What makes a business good", sub: "Supply and demand, pricing power, competition and the five forces", cls: "u8", art: "store",
-      ids: ["4.1", "4.2", "4.3", "4.4"] }
+    { n: 8, title: "What makes a business good", sub: "Supply and demand, pricing power, competition, the five forces and moats", cls: "u8", art: "store",
+      ids: ["4.1", "4.2", "4.3", "4.4", "4.5"] },
+    { n: 9, title: "Costs, customers and value", sub: "Operating leverage, unit economics and when a business creates value", cls: "u9", art: "trophy",
+      ids: ["4.6", "4.7", "4.8"] }
   ];
   var ZIG = [0, 58, 86, 58, 0, -58, -86, -58];
   var PRAISE = ["Nailed it!", "Sharp!", "Spot on!", "Exactly right!", "You've got it!", "Nice read!"];
@@ -288,6 +292,37 @@
         "<div><b>Buyer power</b> · students compare prices on apps</div>" +
         "<div><b>Supplier power</b> · only one cheese supplier nearby</div>" +
         '</div><p class="small" style="margin-top:8px">Every force is strong, so expect thin margins.</p></div>';
+    },
+    "4.5:0": function () {
+      return '<div class="diagram"><p class="label">Five sources of a moat</p><div class="dg-stack">' +
+        "<div><b>Intangible assets</b> · brands, patents, licences</div>" +
+        "<div><b>Switching costs</b> · leaving is costly or a hassle</div>" +
+        "<div><b>Network effect</b> · more users, more value for each</div>" +
+        "<div><b>Cost advantage</b> · cheapest to make or buy</div>" +
+        "<div><b>Efficient scale</b> · room for only one or two firms</div>" +
+        '</div><p class="small" style="margin-top:8px">Wide moat: expected to last 20+ years. Narrow: at least 10.</p></div>';
+    },
+    "4.6:1": function () {
+      return '<div class="diagram"><p class="label">The gym: $80,000 of fixed costs a month</p><div class="dg-book wide-mid num">' +
+        '<span class="h">Case</span><span class="h">Revenue</span><span class="h">Profit</span>' +
+        "<span>Sales −10%</span><span>$90,000</span><span>$10,000</span>" +
+        '<span class="best">Today</span><span class="best">$100,000</span><span class="best">$20,000</span>' +
+        "<span>Sales +10%</span><span>$110,000</span><span>$30,000</span>" +
+        '</div><p class="small" style="margin-top:8px">Sales move 10%; profit moves 50%. Operating leverage of 5.</p></div>';
+    },
+    "4.7:1": function () {
+      return '<div class="diagram"><p class="label">Is each streaming customer worth it?</p><div class="dg-sum num">' +
+        "<span>$15 × 40% margin = $6 a month</span>" + icon("arrow", 18) + "<span>÷ 3% churn = LTV ≈ $200</span>" + icon("arrow", 18) +
+        "<span>÷ $60 to win them</span>" + icon("arrow", 18) + "<span>≈ 3.3×, payback 10 months</span>" +
+        '</div><p class="small" style="margin-top:8px">If winning a customer cost more than $200, every new one would lose money.</p></div>';
+    },
+    "4.8:0": function () {
+      return '<div class="diagram"><p class="label">Return on capital vs its cost (U.S., January 2026)</p><div class="dg-book num">' +
+        '<span class="h">Industry</span><span class="h">ROIC</span><span class="h">Cost of capital</span>' +
+        '<span class="best">Software</span><span class="best">29%</span><span class="best">9%</span>' +
+        "<span>Utilities</span><span>6%</span><span>4.4%</span>" +
+        "<span>Carmakers</span><span>2%</span><span>9%</span>" +
+        '</div><p class="small" style="margin-top:8px">Only returns above the cost of capital create value: software by a wide margin, utilities just, carmakers not at all.</p></div>';
     },
     "3.5:0": function () {
       return '<div class="diagram"><p class="label">Same profit, different money put in</p><div class="dg-book wide-mid num">' +

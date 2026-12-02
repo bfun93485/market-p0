@@ -2699,9 +2699,254 @@ window.P0_CONTENT = {
           { t: "\"Easy entry tends to compete profits away.\"", why: "That's true." },
           { t: "\"Powerful suppliers can squeeze an industry's margins.\"", why: "That's true." } ] }
       ]
+    },
+
+    {
+      id: "4.5",
+      title: "Moats: lasting advantages",
+      needs: ["4.4"],
+      hook: {
+        q: "A new phone has a better camera than the market leader's. Why don't most of the leader's users switch?",
+        o: ["They haven't heard of it", "Their photos, apps, messages and accessories are tied to the phone they have: switching is a hassle", "Better products always win straight away"],
+        ans: 1,
+        reveal: "A great product can be copied or beaten. What protects a company's profits is a moat: something that keeps customers from leaving or rivals from catching up."
+      },
+      cards: [
+        {
+          title: "Five sources of a moat",
+          body: "A moat is a lasting advantage that protects a company's profits from competitors, like the water around a castle. Morningstar, an investment research firm, names five sources: intangible assets (brands, patents, licences), switching costs (leaving is costly, risky or a hassle), network effects (the product gets more valuable as more people use it), cost advantage (making things more cheaply than rivals), and efficient scale (a market only big enough for one or two firms, so a newcomer couldn't earn enough).",
+          scenario: "A drug patent (intangible asset), years of photos and apps on your phone (switching costs), a marketplace buyers use because the sellers are there (network effect), a giant retailer buying more cheaply than anyone (cost advantage), a single pipeline serving a region (efficient scale).",
+          source: "Morningstar, economic moat methodology (five moat sources; wide moat 20+ years, narrow 10+ years)"
+        },
+        {
+          title: "A great product isn't a moat",
+          body: "Products can be copied or beaten; a moat is what stops the copying or keeps customers from leaving. Moats also wear out: patents expire, technology changes and brands fade. Morningstar calls an advantage expected to last 20 years or more a wide moat, and one expected to last at least 10 years a narrow moat. Investors pay more for companies with wide moats, because their profits are likelier to last.",
+          scenario: "When a big drug's patent expires, cheap copies (generics) arrive and the original's sales often fall sharply soon after: the moat is gone."
+        }
+      ],
+      practice: [
+        { q: "All your friends use one messaging app, so you stay on it too. Which moat source is that?", o: [
+          { t: "A network effect", ok: true, why: "Right. It's worth more because everyone's on it." },
+          { t: "A cost advantage", why: "That's about making things more cheaply." },
+          { t: "Efficient scale", why: "That's about a market too small for newcomers." } ] },
+        { q: "Which of these is a moat source?", o: [
+          { t: "Switching costs", ok: true, why: "Right. Leaving is costly or a hassle." },
+          { t: "A new advertising campaign", why: "Rivals can advertise too." },
+          { t: "One popular product launch", why: "A product can be copied." } ] },
+        { q: "Why isn't a great product, on its own, a moat?", o: [
+          { t: "Rivals can copy or beat it", ok: true, why: "Right. A moat stops that." },
+          { t: "Great products never sell", why: "They sell; they just don't stay protected." },
+          { t: "Moats only come from size", why: "There are five sources." } ] }
+      ],
+      explain: {
+        prompt: "Explain what a moat is, name its sources, and why a great product alone isn't one.",
+        model: "A moat is a lasting advantage that protects a company's profits from competitors. Its sources are intangible assets like brands and patents, switching costs, network effects, cost advantages and efficient scale. A great product alone isn't a moat, because rivals can copy or beat it; a moat is what stops the copying or keeps customers from leaving.",
+        checklist: ["A lasting advantage that protects profits", "Brands, patents, licences", "Switching costs or network effects", "Cost advantage or efficient scale", "A product alone can be copied"]
+      },
+      mastery: [
+        { q: "A company's accounting software is costly and risky for its clients to replace. Which moat source is that?", o: [
+          { t: "Switching costs", ok: true, why: "Right. Leaving is a costly hassle." },
+          { t: "A network effect", why: "Its value doesn't rise as others join." },
+          { t: "Efficient scale", why: "That's about market size." } ] },
+        { q: "A huge retailer buys so much that suppliers give it the lowest prices, so it can undercut rivals. Which moat source is that?", o: [
+          { t: "A cost advantage", ok: true, why: "Right. It's cheaper to supply." },
+          { t: "A network effect", why: "Shoppers don't gain from each other." },
+          { t: "An intangible asset", why: "That's brands, patents and licences." } ] },
+        { q: "What usually happens when a big drug's patent expires?", o: [
+          { t: "Cheap copies arrive and the original's sales and prices fall", ok: true, why: "Right. The moat has gone." },
+          { t: "Its sales rise", why: "Substitutes take sales away." },
+          { t: "Nothing changes", why: "Copies arrive quickly." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"A great product is a moat.\"", ok: true, why: "Right. Products can be copied." },
+          { t: "\"A patent can be a moat until it expires.\"", why: "That's true." },
+          { t: "\"A network effect grows stronger with more users.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "4.6",
+      title: "Fixed costs and operating leverage",
+      needs: ["4.5", "2.3"],
+      hook: {
+        q: "A gym's costs are almost all fixed: $80,000 a month for rent, staff and equipment. Revenue is $100,000 a month. If revenue falls 10%, by how much does profit fall?",
+        o: ["10%", "50%: from $20,000 to $10,000", "It doesn't change"],
+        ans: 1,
+        reveal: "Fixed costs don't shrink when sales do, so a small drop in sales takes a big bite out of profit. That's operating leverage."
+      },
+      cards: [
+        {
+          title: "Fixed and variable costs",
+          body: "Fixed costs stay the same whatever you sell, at least for a while: rent, salaries, equipment. Variable costs rise and fall with each sale: ingredients, packaging, delivery. Each sale's contribution is its price minus its variable cost, and contributions go first to covering the fixed costs; whatever's left is profit. The sales level where contributions exactly cover the fixed costs is the break-even point.",
+          scenario: "Sunny Cup: each coffee sells for $4, and the beans, milk and cup cost $1.20, so each cup contributes $2.80 toward rent and wages."
+        },
+        {
+          title: "Operating leverage",
+          body: "When most costs are fixed, profit swings much more than sales, in both directions: that's operating leverage. The degree of operating leverage is the % change in operating profit ÷ the % change in sales; it's roughly the total contribution ÷ operating profit. Airlines, chipmakers and gyms have high operating leverage, booming in good years and losing money in bad ones. Businesses whose costs are mostly variable have steadier profits.",
+          scenario: "The gym: contribution of about $100,000 (almost no variable costs) ÷ profit of $20,000 = operating leverage of 5. Sales +10% → profit +50%; sales −10% → profit −50%."
+        }
+      ],
+      practice: [
+        { q: "Which is a fixed cost for a coffee shop?", o: [
+          { t: "Rent", ok: true, why: "Right. It's the same whatever it sells." },
+          { t: "Coffee beans", why: "That rises with each cup." },
+          { t: "Paper cups", why: "That rises with each cup." } ] },
+        { q: "An item sells for $10 and its variable cost is $4. What's its contribution?", o: [
+          { t: "$6", ok: true, why: "Right. $10 − $4 goes toward fixed costs and profit." },
+          { t: "$14", why: "Subtract the variable cost." },
+          { t: "$4", why: "That's the variable cost." } ] },
+        { q: "Fixed costs are $60,000 and each item contributes $6. How many items to break even?", o: [
+          { t: "10,000", ok: true, why: "Right. $60,000 ÷ $6." },
+          { t: "6,000", why: "Divide the fixed costs by the contribution: $60,000 ÷ $6." },
+          { t: "360,000", why: "Divide, don't multiply." } ] }
+      ],
+      explain: {
+        prompt: "Explain fixed and variable costs, and why a 10% drop in sales can cut profit by much more than 10%.",
+        model: "Fixed costs, like rent and salaries, stay the same whatever you sell; variable costs, like ingredients, rise and fall with each sale. When most costs are fixed, a drop in sales doesn't reduce costs much, so profit falls by far more than sales: that's operating leverage. A gym with $80,000 of fixed costs and $100,000 of revenue sees its profit halve when sales fall 10%.",
+        checklist: ["Fixed costs stay the same", "Variable costs move with sales", "Fixed costs don't shrink when sales fall", "Profit swings more than sales: operating leverage"]
+      },
+      mastery: [
+        { q: "A business has fixed costs of $50,000, revenue of $100,000 and no variable costs. Revenue rises 10%. What happens to profit?", o: [
+          { t: "It rises from $50,000 to $60,000: +20%", ok: true, why: "Right. The extra $10,000 of revenue is all profit." },
+          { t: "It rises 10%", why: "Costs didn't rise, so profit rises faster." },
+          { t: "It rises 50%", why: "Recompute: $60,000 vs $50,000." } ] },
+        { q: "Which business probably has the highest operating leverage?", o: [
+          { t: "A software company: big costs to build, almost nothing per extra copy", ok: true, why: "Right. Costs are mostly fixed." },
+          { t: "A consultancy paying staff by the hour for each project", why: "Its costs move with its work." },
+          { t: "A reseller that buys each item just before selling it", why: "Its costs are mostly variable." } ] },
+        { q: "Why do airline profits swing so much?", o: [
+          { t: "Most costs (planes, crews, airports) are fixed, so small changes in passengers move profit a lot", ok: true, why: "Right. High operating leverage." },
+          { t: "Fuel is free", why: "Fuel is a big cost." },
+          { t: "Airlines have no fixed costs", why: "They have huge fixed costs." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"A 10% sales drop means a 10% profit drop.\"", ok: true, why: "Right. Fixed costs make profit fall further." },
+          { t: "\"Fixed costs don't shrink when sales fall.\"", why: "That's true." },
+          { t: "\"Operating leverage works in both directions.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "4.7",
+      title: "Unit economics: is each customer worth it?",
+      needs: ["4.6"],
+      hook: {
+        q: "A streaming app wins a million new subscribers. Each costs $80 in advertising to win and brings in $50 of profit before cancelling. Is that growth good?",
+        o: ["Yes: more customers always means more profit", "No: each new customer loses $30", "It makes no difference"],
+        ans: 1,
+        reveal: "Unit economics asks whether each customer brings in more than they cost to win and serve. If not, faster growth just makes the losses bigger."
+      },
+      cards: [
+        {
+          title: "Contribution, churn and lifetime value",
+          body: "Unit economics looks at one customer. Monthly contribution = what a customer pays each month × the gross margin. Churn is the share of customers who leave each month; on average a customer stays about 1 ÷ churn months. Customer lifetime value (LTV) ≈ monthly contribution ÷ monthly churn: the total profit a typical customer brings before leaving.",
+          scenario: "A streaming service charges $15 a month at a 40% gross margin: $6 a month of contribution. With 3% monthly churn, customers stay about 33 months, so LTV ≈ $6 ÷ 0.03 = $200."
+        },
+        {
+          title: "Compare with the cost to win them",
+          body: "Customer acquisition cost (CAC) is what it costs, mostly in sales and marketing, to win one new customer. If LTV is well above CAC, each new customer adds value and growth pays off; if CAC is above LTV, every new customer loses money, and faster growth means bigger losses. Many investors use a rough rule of thumb that LTV should be about three times CAC or more, and they watch the payback period: how many months of contribution it takes to earn back the CAC.",
+          scenario: "The streaming service spends $60 to win each customer: LTV ÷ CAC = $200 ÷ $60 ≈ 3.3, and payback takes $60 ÷ $6 = 10 months."
+        }
+      ],
+      practice: [
+        { q: "A customer pays $20 a month at a 50% gross margin. What's the monthly contribution?", o: [
+          { t: "$10", ok: true, why: "Right. $20 × 50%." },
+          { t: "$20", why: "That's the price; apply the margin." },
+          { t: "$40", why: "Multiply by the margin, don't divide." } ] },
+        { q: "Monthly churn is 5%. About how long does a typical customer stay?", o: [
+          { t: "20 months", ok: true, why: "Right. 1 ÷ 0.05." },
+          { t: "5 months", why: "That's the churn rate as a number." },
+          { t: "95 months", why: "That's 100 − 5." } ] },
+        { q: "LTV is $150 and CAC is $200. What happens as the company grows?", o: [
+          { t: "Each new customer loses about $50, so losses grow", ok: true, why: "Right. Growth deepens losses." },
+          { t: "Profits grow", why: "Each customer costs more than it brings in." },
+          { t: "Nothing changes", why: "Every new customer adds a loss." } ] }
+      ],
+      explain: {
+        prompt: "Explain lifetime value and acquisition cost, and why more customers doesn't always mean more profit.",
+        model: "Lifetime value is the profit a typical customer brings before leaving: roughly monthly contribution divided by monthly churn. Acquisition cost is what it costs to win that customer. If the acquisition cost is higher than the lifetime value, each new customer loses money, so growing faster makes the losses bigger. More customers only means more profit when each one is worth more than it costs to win.",
+        checklist: ["LTV ≈ monthly contribution ÷ churn", "CAC = cost to win a customer", "Compare LTV with CAC", "If CAC is above LTV, growth deepens losses"]
+      },
+      mastery: [
+        { q: "Monthly contribution is $6 and monthly churn is 3%. About what's lifetime value?", o: [
+          { t: "$200", ok: true, why: "Right. $6 ÷ 0.03." },
+          { t: "$18", why: "Divide by the churn, don't multiply by 3." },
+          { t: "$6", why: "That's one month." } ] },
+        { q: "Monthly churn rises from 2% to 4%. What happens to lifetime value?", o: [
+          { t: "It roughly halves", ok: true, why: "Right. Customers stay half as long." },
+          { t: "It doubles", why: "Faster churn shortens their stay." },
+          { t: "It doesn't change", why: "Churn sets how long they stay." } ] },
+        { q: "CAC is $60 and monthly contribution is $6. What's the payback period?", o: [
+          { t: "10 months", ok: true, why: "Right. $60 ÷ $6." },
+          { t: "6 months", why: "Divide CAC by the monthly contribution." },
+          { t: "360 months", why: "Divide, don't multiply." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"More customers always means more profit.\"", ok: true, why: "Right. Not if each costs more than it brings in." },
+          { t: "\"Higher churn lowers lifetime value.\"", why: "That's true." },
+          { t: "\"Lifetime value should be well above acquisition cost.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "4.8",
+      title: "When a business creates value",
+      needs: ["4.7", "3.5"],
+      hook: {
+        q: "A lemonade stand earns 2% a year on the money put into it. That money could earn 9% elsewhere, at similar risk. The stand reports a profit. Is it creating value?",
+        o: ["Yes: it's profitable", "No: it earns less than its money could earn elsewhere", "That can't be judged"],
+        ans: 1,
+        reveal: "Profit isn't enough. A business creates value only when its return on capital beats the cost of that capital."
+      },
+      cards: [
+        {
+          title: "Return vs the cost of capital",
+          body: "Lenders and owners expect a return on the money they put in: the cost of capital (often a weighted average of the cost of debt and of equity, called the WACC). A business creates value when its return on invested capital (ROIC, lesson 3.5) is higher than that cost. Economic profit = (ROIC − cost of capital) × invested capital. A company can report an accounting profit and still destroy value if its ROIC is below its cost of capital.",
+          scenario: "In January 2026 data, U.S. software companies earned an ROIC of about 29% against a cost of capital of about 9%. Carmakers earned about 2% against about 9%."
+        },
+        {
+          title: "Growth only helps above the line",
+          body: "Growth adds value only when the new money invested earns more than the cost of capital. If ROIC is above it, growing faster creates more value; if ROIC is below it, growing faster destroys value faster. Moats (lesson 4.5) matter because they let a company keep its ROIC above its cost of capital for longer, which is why investors pay more for them.",
+          scenario: "Invest $100 that earns $15 a year after tax (ROIC 15%) when investors require 8%, and you create about $7 a year of economic profit. Earning 6% instead would lose about $2 a year of value."
+        }
+      ],
+      practice: [
+        { q: "ROIC is 12%, the cost of capital is 8%, and invested capital is $1 million. What's the economic profit?", o: [
+          { t: "$40,000", ok: true, why: "Right. (12% − 8%) × $1 million." },
+          { t: "$120,000", why: "That's the operating profit, before charging for capital." },
+          { t: "$80,000", why: "That's the charge for capital." } ] },
+        { q: "When does growth add value?", o: [
+          { t: "When the new investment earns more than its cost of capital", ok: true, why: "Right. Above the line." },
+          { t: "Always", why: "Not when returns are below the cost of capital." },
+          { t: "Never", why: "It does when returns beat the cost of capital." } ] },
+        { q: "A company reports a profit, but its ROIC is 4% and its cost of capital is 9%. It's…", o: [
+          { t: "Destroying value", ok: true, why: "Right. It earns less than its money costs." },
+          { t: "Creating value", why: "Profit isn't enough." },
+          { t: "Impossible to judge", why: "Compare ROIC with the cost of capital." } ] }
+      ],
+      explain: {
+        prompt: "Explain when a business creates value, and why being profitable isn't enough.",
+        model: "A business creates value only when its return on invested capital is higher than its cost of capital, the return its lenders and owners require. A company can report a profit while earning less than its money costs, which destroys value. Growth only helps when the new investment earns more than the cost of capital, and moats help keep returns above it for longer.",
+        checklist: ["ROIC vs cost of capital", "Economic profit = (ROIC − cost) × capital", "Profitable can still destroy value", "Growth adds value only above the line"]
+      },
+      mastery: [
+        { q: "Company X: ROIC 20%, cost of capital 9%. Company Y: ROIC 7%, cost of capital 9%. Both plan to double their investment. Which creates value by growing?", o: [
+          { t: "Company X", ok: true, why: "Right. Its returns beat its cost of capital." },
+          { t: "Company Y", why: "It earns less than its money costs." },
+          { t: "Both", why: "Only X earns above its cost of capital." } ] },
+        { q: "Invested capital is $500 million, ROIC is 6% and the cost of capital is 10%. What's the economic profit?", o: [
+          { t: "−$20 million", ok: true, why: "Right. (6% − 10%) × $500 million." },
+          { t: "+$30 million", why: "That's the operating profit, before charging for capital." },
+          { t: "+$50 million", why: "That's the charge for capital." } ] },
+        { q: "Why do investors pay more for companies with wide moats?", o: [
+          { t: "Moats keep ROIC above the cost of capital for longer", ok: true, why: "Right. Value creation lasts." },
+          { t: "Moats guarantee fast growth", why: "They protect returns, not growth." },
+          { t: "Moats remove all risk", why: "Moats can erode." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Profitable means value-creating.\"", ok: true, why: "Right. Returns must beat the cost of capital." },
+          { t: "\"Growth below the cost of capital destroys value.\"", why: "That's true." },
+          { t: "\"Moats help keep returns high.\"", why: "That's true." } ] }
+      ]
     }
   ],
 
   // The order the path shows, and the stall game that unlocks after skill 1.4.
-  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "4.1", "4.2", "4.3", "4.4"]
+  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8"]
 };

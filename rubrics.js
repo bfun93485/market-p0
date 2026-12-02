@@ -343,7 +343,7 @@ window.P0_RUBRICS = {
           /\b(ban|bans|banned|banning|stop|stops|stopped|prohibit\w*|forbid\w*|bar|bars|barred|limit|limits|restrict\w*|no longer|can'?t|cannot|aren'?t allowed|isn'?t allowed|not allowed)\b[\s\S]{0,60}\b(bet|bets|betting|gambl\w*|speculat\w*|own (money|capital|account|profits?|cash)|for (their|its|the bank'?s) own (profits?|benefit|gain|account|money))\b/i,
           /\b(bet|bets|betting|gambl\w*|speculat\w*)\b[\s\S]{0,30}\b(own|their|its|the bank'?s) (money|capital|cash)\b/i,
           /\btrad\w*[\s\S]{0,30}\b(for|to) (their|its|the bank'?s) own (profits?|benefit|gain|account)\b/i,
-          /\b(just|only|purely|solely) (to|for) (profit|make money|making money)\b/i] },
+          /\b(just|only|purely|solely) (to|for) (profits?|make money|making money)\b/i] },
       { label: "Still allows market making for clients", hint: "Which trading that serves clients can banks still do?",
         any: [/\bmarket[- ]?mak\w*/i, /\bmak(e|es|ing) markets?\b/i,
           /\b(serve|serves|serving|help|helps|helping|for|facilitat\w*)\b[\s\S]{0,20}\b(clients?|customers?)\b/i,
@@ -724,8 +724,8 @@ window.P0_RUBRICS = {
         any: [/\b(buy ?backs?|buying back|bought back|repurchas\w*|fewer shares|share count (drops|falls|shrinks))\b[^.;]{0,60}\b(raises?|raised|boosts?|increases?|goes up|rises?|higher|lifts?|up)\b/i,
           /\b(issu\w*|new|more) shares\b[^.;]{0,40}\b(dilut\w*|lowers?|falls?|reduces?|decreases?|lower)\b/i, /\bdilut\w*\b/i] },
       { label: "EPS can rise without the business growing", hint: "Does rising EPS always mean the business grew?",
-        any: [/\b(without|even (if|though|when))\b[^.;]{0,40}\b(grow\w*|more sales|extra|profit (didn'?t|did not)|business|sales)\b/i,
-          /\b(isn'?t|not) always (real )?growth\b/i, /\bprofit is flat\b|\bflat profit\b|\bprofit didn'?t change\b/i, /\bno extra (coffee|sales)\b/i] }
+        any: [/\b(without|even (if|though|when))\b[^.;]{0,40}\b(grow\w*|more sales|extra|profits? (didn'?t|did not)|business|sales)\b/i,
+          /\b(isn'?t|not) always (real )?growth\b/i, /\bprofits? (is|are) flat\b|\bflat profits?\b|\bprofits? didn'?t change\b/i, /\bno extra (coffee|sales)\b/i] }
     ],
     wrong: [
       { say: "EPS is net income per share, not the share price or revenue.",
@@ -934,7 +934,7 @@ window.P0_RUBRICS = {
       { label: "ROIC counts all the money invested", hint: "What does return on invested capital compare profit with?",
         any: [/\b(roic|return on (invested )?capital)\b[^.;]{0,80}\b(debt|lenders|all the money|invested capital|capital|both)\b/i,
           /\b(debt (plus|and|\+) equity|lenders and owners|owners and lenders|lenders and shareholders|shareholders and lenders)\b/i,
-          /\b(after[- ]tax )?operating profit\b[^.;]{0,30}(divided by|÷|\/|over)/i] },
+          /\b(after[- ]tax )?operating profits?\b[^.;]{0,30}(divided by|÷|\/|over)/i] },
       { label: "Compare profit with the money it took", hint: "Why doesn't profit in dollars show how good a business is?",
         any: [/\b(compare\w*|relative to|divided by|÷|per|against|for each)\b[^.;]{0,40}\b(money|capital|investment|invested|equity|put in|it took|needed)\b/i,
           /\b(same|equal)\s+profits?\b[^.;]{0,60}\b(more|less|different|bigger|smaller)\b[^.;]{0,20}\b(money|capital|investment)\b/i,
@@ -962,7 +962,7 @@ window.P0_RUBRICS = {
         any: [/\bdebt[- ]to[- ]equity\b/i, /\bdebt\b\s*(÷|\/|divided by|over|compared (with|to)|relative to)\s*(the )?(owners'? |shareholders'? )?equity\b/i,
           /\bborrow\w*\b[^.;]{0,30}\b(for each|per|every)\b[^.;]{0,15}\b(dollar|\$\s?1)\b[^.;]{0,25}\b(equity|owners)\b/i, /\bd\s*\/\s*e\b/i] },
       { label: "Interest coverage = operating profit ÷ interest", hint: "How do you check whether profit easily pays the interest?",
-        any: [/\binterest coverage\b/i, /\b(operating profit|ebit|operating income|profits?)\b\s*(÷|\/|divided by|over)\s*(the )?interest\b/i,
+        any: [/\binterest coverage\b/i, /\b(operating profits?|ebit|operating income|profits?)\b\s*(÷|\/|divided by|over)\s*(the )?interest\b/i,
           /\b(times|x)\b[^.;]{0,20}\b(cover|pay)\w*\b[^.;]{0,20}\binterest\b/i, /\b(how easily|how many times|able to|can)\b[^.;]{0,30}\b(pay|cover)\w*\b[^.;]{0,20}\binterest\b/i] },
       { label: "Debt can help", hint: "Why isn't debt always bad?",
         any: [/\b(cheaper|cheap|tax[- ]deductible|deduct\w*|lift\w*|boost\w*|raise\w*|increase\w*|amplif\w*|magnif\w*|leverage)\b[^.;]{0,40}\b(returns?|roe|gains?|profits?|owners|growth)\b/i,
@@ -1170,11 +1170,109 @@ window.P0_RUBRICS = {
       { label: "Structure, not growth, sets profitability", hint: "Why doesn't fast growth guarantee profit?",
         any: [/\b(structure|forces)\b[^.;]{0,60}\b(not|rather than|instead of|more than)\b[^.;]{0,20}\bgrowth\b/i,
           /\b(grow\w*|fast[- ]growing)\b[^.;]{0,60}\b(doesn'?t|does not|isn'?t|not|can still|still)\b[^.;]{0,40}\b(profit\w*|money|guarantee\w*|struggl\w*|lose|losing|help|helps)\b/i,
-          /\bride[- ]hailing\b/i, /\b(grow\w*)\b[^.;]{0,40}\b(but|yet)\b[^.;]{0,40}\b(lose|losing|lost|thin|struggl\w*|no profit)\b/i] }
+          /\bride[- ]hailing\b/i, /\b(grow\w*)\b[^.;]{0,40}\b(but|yet)\b[^.;]{0,40}\b(lose|losing|lost|thin|struggl\w*|no profits?)\b/i] }
     ],
     wrong: [
       { say: "Growth doesn't make an industry profitable: its structure (the five forces) does.",
         patterns: [/\b(growth|growing|fast[- ]growing)\b(?:(?!not\b|n't|\bno\b|never|isn|doesn|but|yet|still)[^.;]){0,25}\b(makes?|means?|guarantees?|=|always)\b(?:(?!not\b|n't)[^.;]){0,20}\b(profit\w*|money)\b/i] }
+    ]
+  },
+  "4.5": {
+    min: 4, need: [[4]],
+    concepts: [
+      { label: "A lasting advantage that protects profits", hint: "What does a moat do for a company?",
+        any: [/\bmoats?\b[^.;]{0,60}\b(advantage|protect\w*|keeps?|stops?|defend\w*|competitors|rivals|shield\w*)\b/i, /\b(lasting|durable|long[- ]lasting|sustain\w*)\b[^.;]{0,20}\b(advantages?|edges?)\b/i,
+          /\bprotect\w*\b[^.;]{0,30}\bprofits?\b/i, /\bcompetitive advantage\b/i] },
+      { label: "Brands, patents, licences", hint: "Which intangible assets can protect a company?",
+        any: [/\b(brands?|patents?|licen[cs]es?|intangible\w*|trademarks?)\b/i] },
+      { label: "Switching costs or network effects", hint: "What keeps customers from leaving?",
+        any: [/\bswitching costs?\b|\bnetwork effects?\b/i, /\b(hassle|costly|hard|risky|painful|expensive) to (leave|switch|change)\b/i, /\bmore (valuable|useful) as more (people|users)\b/i, /\bhassle (of|in)\b/i] },
+      { label: "Cost advantage or efficient scale", hint: "What about costs or the size of the market?",
+        any: [/\bcost advantages?\b|\befficient scale\b/i, /\b(lowest|lower) costs?\b/i, /\bcheap(er|est)? to (make|produce|run)\b/i, /\beconom(y|ies) of scale\b/i] },
+      { label: "A product alone can be copied", hint: "Why isn't a great product enough on its own?",
+        any: [/\bcop(y|ied|ying|ies)\b/i, /\b(great|good|better|best) products?\b[^.;]{0,50}\b(isn'?t|is not|not|can be|won'?t|doesn'?t)\b/i, /\b(beat|beaten|catch up|outdone|overtaken)\b/i, /\b(rivals?|competitors?)\b[^.;]{0,15}\b(can|could|will)\s+(match|beat|copy|replicate|outdo)\b/i,
+          /\b(product|quality)\b[^.;]{0,25}\balone\b/i] }
+    ],
+    wrong: [
+      { say: "A great product isn't a moat by itself: rivals can copy or beat it.",
+        patterns: [/\b(great|good|better|best) products?\b(?:(?!not\b|n't|\bno\b|never|alone|only|can\b)[^.;]){0,20}\b(is|=)\s+(a |the |your )?moat\b/i] },
+      { say: "A moat isn't permanent: patents expire and technology changes.",
+        patterns: [/\bmoats?\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,15}\b(last|lasts) forever\b/i] }
+    ]
+  },
+  "4.6": {
+    min: 2, need: [[0, 1, 2], [3]],
+    concepts: [
+      { label: "Fixed costs stay the same", hint: "What are fixed costs?",
+        any: [/\bfixed costs?\b[^.;]{0,60}\b(same|don'?t change|do not change|stay|whatever|regardless|don'?t (shrink|fall|go down)|constant|no matter)\b/i,
+          /\b(rent|salar\w*|wages|equipment)\b[^.;]{0,40}\bfixed\b/i, /\bfixed\b[^.;]{0,30}\b(rent|salar\w*|wages)\b/i,
+          /\bcosts?\b[^.;]{0,15}\b(don'?t|do not|never)\s+change\b[^.;]{0,30}\bfixed\b/i, /\b(mostly|largely|mainly)\s+fixed costs?\b/i,
+          /\bfixed\b\s*(=|:|-|is|are)\s*(the )?same\b/i, /\bcosts? (are|is) (mostly|largely|mainly) fixed\b/i] },
+      { label: "Variable costs move with sales", hint: "And variable costs?",
+        any: [/\bvariable costs?\b[^.;]{0,60}\b(rise|rises|fall|falls|move|moves|change|changes|grow|shrink|go up|go down|each|per|with)\b/i, /\b(ingredients|materials|packaging|per (cup|item|unit|sale))\b/i, /\bvariable\b\s*(=|:|-|is|are)\s*[^.;]{0,20}\b(each|per|with|goes|moves|rises|changes)\b/i] },
+      { label: "Fixed costs don't shrink when sales fall", hint: "What happens to costs when sales drop?",
+        any: [/\b(sales|revenue)\b[^.;]{0,30}\b(fall|falls|drop|drops|declines?|go down|goes down)\b[^.;]{0,60}\bcosts?\b[^.;]{0,30}\b(stay|same|don'?t|do not|still)\b/i,
+          /\bcosts?\b[^.;]{0,20}\b(don'?t|do not|doesn'?t|does not)\b[^.;]{0,15}\b(shrink|fall|drop|go down|change)\b/i, /\b(still|must still|have to)\b[^.;]{0,15}\b(be )?pa(y|id)\b[^.;]{0,30}\b(rent|fixed|salar\w*|staff)\b/i] },
+      { label: "Profit swings more than sales: operating leverage", hint: "How does profit move compared with sales?",
+        any: [/\boperating leverage\b/i, /\bprofits?\b[^.;]{0,40}\b(falls?|drops?|swings?|moves?|changes?|shrinks?)\b[^.;]{0,30}\b(more|much more|far more|faster|by more|bigger|twice|halves?|half)\b/i,
+          /\b(more|much more|far more)\b[^.;]{0,20}\bthan (sales|revenue)\b/i, /\bhalv\w*\b/i, /\b50 ?%|\bfifty percent\b/i, /\b(hits?|hurts?|slams?)\s+profits?\s+(hard|badly|a lot)\b/i,
+          /\b(bigger|larger|much bigger|far bigger)\s+(drop|fall|swing|change)\s+in\s+profits?\b/i] }
+    ],
+    wrong: [
+      { say: "A 10% drop in sales can cut profit by much more than 10% when costs are fixed.",
+        patterns: [/\bprofits?\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,25}\b(same (percent\w*|%|amount) as (sales|revenue)|falls? (by )?(the same|10 ?%))\b/i] },
+      { say: "Fixed costs stay the same when sales change; it's variable costs that move with sales.",
+        patterns: [/\bfixed costs?\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,20}\b(rise|rises|fall|falls|change|changes|move|moves) with (each sale|sales)\b/i] }
+    ]
+  },
+  "4.7": {
+    min: 3, need: [[0, 1], [2, 3]],
+    concepts: [
+      { label: "LTV ≈ monthly contribution ÷ churn", hint: "What's a customer's lifetime value?",
+        any: [/\b(ltv|lifetime value)\b[^.;]{0,60}\b(churn|contribution|profits?|margin|before (leaving|they leave)|brings?|earns?)\b/i,
+          /\bcontribution\b[^.;]{0,20}(÷|\/|divided by|over)[^.;]{0,15}\bchurn\b/i,
+          /\b(total )?profits?\b[^.;]{0,30}\b(a |each |one |the )?(typical )?customers?\b[^.;]{0,30}\b(before|over|during|whole|lifetime)\b/i,
+          /\b(ltv|lifetime value)\b[^.;]{0,40}\b(worth|value)\b[^.;]{0,40}\b(whole|entire|lifetime|time as|before)\b/i, /\bbrings? in\b[^.;]{0,20}\bbefore (cancel\w*|leaving|they leave|churn\w*)\b/i] },
+      { label: "CAC = cost to win a customer", hint: "What's the acquisition cost?",
+        any: [/\b(cac|acquisition costs?|cost to (win|acquire|get|attract))\b/i, /\bcosts?\b[^.;]{0,20}\b(to )?(win|acquire|get|attract)\b[^.;]{0,15}\b(a |each |one |new )?customers?\b/i,
+          /\b(spend|spends|spent|pay|pays)\b[^.;]{0,25}\b(to )?(win|acquire|get|attract|sign up)\b/i, /\bcost of (acquiring|winning|getting|attracting)\b/i] },
+      { label: "Compare LTV with CAC", hint: "What should lifetime value be compared with?",
+        any: [/\b(ltv|lifetime value)\b[^.;]{0,40}\b(more|higher|above|bigger|less|lower|below|exceeds?|than|vs\.?|versus|compared?|ratio)\b[^.;]{0,30}\b(cac|acquisition|cost)\b/i,
+          /\b(cac|acquisition costs?|costs?)\b[^.;]{0,40}\b(more|higher|above|bigger|exceeds?|than)\b[^.;]{0,30}\b(ltv|lifetime value|worth|brings?)\b/i, /\bworth more than\b[^.;]{0,30}\bcosts?\b/i, /\bcompar\w*\b[^.;]{0,15}\b(ltv|lifetime value)\b[^.;]{0,25}\b(cac|acquisition|cost)\b/i] },
+      { label: "If CAC is above LTV, growth deepens losses", hint: "What happens if each customer costs more than they bring in?",
+        any: [/\b(each|every) (new )?customer\b[^.;]{0,30}\b(loses?|losing|costs? more)\b/i, /\b(growth|growing|grow\w*)\b[^.;]{0,50}\b(bigger|more|larger|deeper|worse|faster)\b[^.;]{0,15}\blosses\b/i,
+          /\blosses\b[^.;]{0,30}\b(grow|bigger|larger|deeper|worse)\b/i, /\blose(s)? money\b/i, /\b(lose|loses|losing)\s+more\s+money\b/i,
+          /\b(each|every) (one|subscriber|user|new one)\b[^.;]{0,20}\b(loses?|losing)\b/i] }
+    ],
+    wrong: [
+      { say: "More customers doesn't always mean more profit: not if each costs more to win than it brings in.",
+        patterns: [/\bmore customers\b(?:(?!not\b|n't|\bno\b|never|only)[^.;]){0,20}\b(always|=|means?)\b(?:(?!not\b|n't)[^.;]){0,20}\b(more )?(profits?|money)\b/i] },
+      { say: "Higher churn lowers lifetime value: customers leave sooner.",
+        patterns: [/\b(higher|more) churn\b(?:(?!not\b|n't)[^.;]){0,25}\b(raises?|increases?|boosts?|higher)\b[^.;]{0,15}\b(ltv|lifetime value)\b/i] }
+    ]
+  },
+  "4.8": {
+    min: 2, need: [[0], [2, 3]],
+    concepts: [
+      { label: "ROIC vs cost of capital", hint: "What must a business's return beat?",
+        any: [/\b(roic|return on (invested )?capital|returns?)\b[^.;]{0,60}\b(cost of capital|wacc|required return|what (investors|lenders|owners) (require|expect)|cost of (its|the) money|money costs?|could earn elsewhere)\b/i,
+          /\b(cost of capital|wacc)\b[^.;]{0,60}\b(roic|returns?)\b/i,
+          /\b(earn\w*|returns?)\b[^.;]{0,30}\b(more|less|above|below|higher|lower)\b[^.;]{0,30}\b(than )?(its |the )?(money|capital) (costs?|could earn)\b/i] },
+      { label: "Economic profit = (ROIC − cost) × capital", hint: "How do you measure the value created?",
+        any: [/\beconomic profits?\b/i, /\b(spread|difference|gap)\b[^.;]{0,40}\b(times|×|x|multiplied)\b[^.;]{0,20}\b(capital|invested)\b/i] },
+      { label: "Profitable can still destroy value", hint: "Is reporting a profit enough?",
+        any: [/\bprofit\w*\b[^.;]{0,60}\b(still|yet|but|while)\b[^.;]{0,40}\b(destroy\w*|lose|losing|shrink\w*|not creat\w*)\b[^.;]{0,15}\bvalue\b/i, /\bdestroy\w*\s+(more\s+|any\s+)?value\b/i,
+          /\b(isn'?t|is not|not) enough\b[^.;]{0,20}\bprofit\w*\b/i,
+          /\b(profit|profitable|profits)\b[^.;]{0,30}\b(isn'?t|is not|not) enough\b/i, /\baccounting profits?\b/i] },
+      { label: "Growth adds value only above the line", hint: "When does growth help?",
+        any: [/\bgrowth\b[^.;]{0,60}\b(only|when|if)\b[^.;]{0,40}\b(above|more than|higher than|beats?|exceeds?)\b/i, /\bgrow\w*\b[^.;]{0,40}\b(below|less than|under)\b[^.;]{0,40}\b(destroy\w*|lose\w*|worse)\b/i,
+          /\bmoats?\b[^.;]{0,40}\b(keep|help|longer|protect)\b/i, /\b(below|under)\b[^.;]{0,25}\bgrow\w*\b[^.;]{0,25}\bdestroy\w*\b/i] }
+    ],
+    wrong: [
+      { say: "Being profitable isn't enough: returns must beat the cost of capital to create value.",
+        patterns: [/\b(profitable|profits?)\b(?:(?!not\b|n't|\bno\b|never|still|but|yet|enough)[^.;]){0,20}\b(always|means?|=)\b(?:(?!not\b|n't)[^.;]){0,20}\b(creat\w*|adds?) value\b/i] },
+      { say: "Growth doesn't always add value: below the cost of capital it destroys value.",
+        patterns: [/\bgrowth\b(?:(?!not\b|n't|\bno\b|never|only)[^.;]){0,15}\balways\b[^.;]{0,20}\b(adds?|creates?) value\b/i] }
     ]
   }
 };
