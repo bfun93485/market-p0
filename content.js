@@ -3192,9 +3192,260 @@ window.P0_CONTENT = {
           { t: "\"Growth needs reinvested profit.\"", why: "That's true." },
           { t: "\"With ROE equal to the required return, growth adds nothing.\"", why: "That's true." } ] }
       ]
+    },
+
+    // ---------- Branch 5 continued (D61): 5.5 rates and long-duration stocks, 5.6 DCF in words, 5.7 comps, 5.8 the core idea.
+    // Sources: research_notes/.../micro_valuation_stock_attractiveness.md, section 4 (worked Cash Cow / Rocket and DCF examples,
+    // standard formulas), Damodaran U.S. industry data January 2026 (software and utility forward P/E, growth, ROIC, cost of
+    // equity), FINRA Rule 2241(c)(1)(B), Morningstar moat definitions. 5.8's "years priced in" uses standard economic-profit
+    // valuation: value = capital + present value of profit above the cost of capital (10% rate: 10 years ≈ $161, 20 ≈ $185). ----------
+    {
+      id: "5.5",
+      title: "Why rising rates hit fast growers hardest",
+      needs: ["5.3"],
+      hook: {
+        q: "Interest rates rise by one point. Whose stock should fall further: a mature company paying out its cash now, or a young one whose big profits are years away?",
+        o: ["The mature payer: it has more cash to lose", "The young grower: its cash is further away, so it's discounted over more years", "Both fall by the same amount"],
+        ans: 1,
+        reveal: "Cash that arrives far in the future is discounted over many years, so a rate rise shrinks its value today much more. Investors call these long-duration stocks."
+      },
+      cards: [
+        {
+          title: "Long-duration stocks",
+          body: "Duration asks when, on average, an investment's cash arrives. A mature company paying out most of its cash now is short-duration. A fast grower whose big profits are years away is long-duration: most of its value sits far in the future. Because distant cash is discounted over many years (lesson 5.1), a rise in the discount rate cuts its value today far more.",
+          scenario: "Cash Cow Co. pays $5 a year with no growth: worth $5 ÷ 8% = $62.50, or $55.56 at 9% (11% less). Rocket Co. pays $1 next year, growing 6% a year: worth $1 ÷ (8% − 6%) = $50, or $33.33 at 9% (33% less)."
+        },
+        {
+          title: "Rates and the market",
+          body: "That's why, when bond yields jump, fast-growing tech stocks often fall hardest and their P/Es shrink, as happened in 2022 when interest rates rose quickly. Stocks bought mainly for steady payouts, like utilities, are rate-sensitive for another reason: they compete with bonds for income-seeking buyers. But rates up doesn't always mean stocks down: if growth forecasts rise, or investors accept a smaller risk premium, prices can hold up.",
+          scenario: "A desk note before a Fed meeting: \"Long-duration names are most exposed if yields jump; utilities trade as bond proxies.\" In plain words: the stocks with most of their value far away, and the ones bought for steady income, react most to rates."
+        }
+      ],
+      practice: [
+        { q: "Which stock is long-duration?", o: [
+          { t: "A young software company expected to earn most of its profit 10 or more years from now", ok: true, why: "Right. Most of its value sits far in the future." },
+          { t: "A utility paying out most of its profit as dividends today", why: "Its cash comes sooner: shorter duration." },
+          { t: "A grocery chain with steady profits this year", why: "Its cash comes soon." } ] },
+        { q: "The discount rate rises one point. Whose value falls more?", o: [
+          { t: "The fast grower's", ok: true, why: "Right. Its cash is further away." },
+          { t: "The no-growth payer's", why: "Its cash comes sooner, so it falls less." },
+          { t: "Neither changes", why: "A higher rate lowers both." } ] },
+        { q: "Why does a rate rise hit distant cash harder?", o: [
+          { t: "It's discounted over more years, so the effect compounds", ok: true, why: "Right. Lesson 5.1." },
+          { t: "Distant cash is taxed more", why: "Tax isn't the reason." },
+          { t: "It doesn't: all cash is hit equally", why: "Distant cash is hit harder." } ] }
+      ],
+      explain: {
+        prompt: "Explain why rising interest rates hurt fast-growing, long-duration stocks more than mature ones.",
+        model: "A fast grower's value comes mostly from cash it expects far in the future, so it's a long-duration stock. Rising rates raise the discount rate, and distant cash is discounted over more years, so its value today falls much more than that of a mature company that pays out its cash soon. That's why growth stocks' P/Es often shrink when yields jump.",
+        checklist: ["Its value comes mostly from distant cash", "Rising rates raise the discount rate", "Distant cash is discounted over more years, so it falls more", "Mature payers' cash comes sooner, so they fall less"]
+      },
+      mastery: [
+        { q: "A no-growth stock pays $6 a year. Its required return rises from 10% to 11%. Roughly how much does its value fall?", o: [
+          { t: "About 9%", ok: true, why: "Right. From $60 to about $54.55." },
+          { t: "About 1%", why: "The value falls far more than the rate's 1 point." },
+          { t: "About 50%", why: "Recompute: $6 ÷ 10%, then $6 ÷ 11%." } ] },
+        { q: "A growth stock will pay $2 next year, growing 7% a year. Its required return rises from 10% to 11%. Roughly how much does its value fall?", o: [
+          { t: "About 25%", ok: true, why: "Right. From $2 ÷ 3% ≈ $66.67 to $2 ÷ 4% = $50." },
+          { t: "About 9%", why: "That's what a no-growth stock loses; the grower falls far more." },
+          { t: "About 1%", why: "The gap (r − g) changes by a third." } ] },
+        { q: "Which stock is most sensitive to a rise in interest rates?", o: [
+          { t: "A fast-growing company expected to earn most of its profit a decade from now", ok: true, why: "Right. Long duration." },
+          { t: "A mature company paying out most of its profit now", why: "Its cash comes sooner." },
+          { t: "A grocery chain with steady near-term profits", why: "Its cash comes sooner." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Interest rates don't affect my growth stock.\"", ok: true, why: "Right. Growth stocks are often the most rate-sensitive." },
+          { t: "\"Distant cash is discounted over more years.\"", why: "That's true." },
+          { t: "\"Rate rises hit long-duration stocks hardest.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "5.6",
+      title: "A DCF model in plain words",
+      needs: ["5.3"],
+      hook: {
+        q: "Two analysts value the same company with the same kind of model. One gets $167 a share, the other $200. What's the most likely reason?",
+        o: ["One of them made an arithmetic mistake", "They assumed slightly different long-run growth: small input changes swing the answer a lot", "The company has two share prices"],
+        ans: 1,
+        reveal: "With $10 of free cash flow next year and an 8% cost of capital, long-run growth of 2% gives about $167 and 3% gives $200. A valuation model is only as good as its assumptions."
+      },
+      cards: [
+        {
+          title: "How a DCF works",
+          body: "A discounted cash flow model, or DCF, values a business the way lesson 5.3 valued a stock, in more detail. First, forecast the free cash flow the business will produce for the next 5 to 10 years. Second, add a terminal value for all the years after that, usually with the growth formula. Third, discount everything back to today at the cost of capital. Subtract net debt and divide by the number of shares to get a value per share.",
+          scenario: "A vending machine that pays out $1,000 a year for 10 years is worth about $6,710 today at 8% a year: each year's $1,000, discounted back and added up."
+        },
+        {
+          title: "Small inputs, big swings",
+          body: "A DCF looks precise, but it rests on guesses. The terminal value is often most of the total, so the long-run growth rate and the cost of capital matter enormously: a one-point change can move the answer by a fifth. That's why analysts show bull, base and bear cases, and why U.S. rules require a price target in research to explain its valuation method and its risks. Use a DCF to see what you'd have to believe, not as the true value.",
+          scenario: "Free cash flow of $10 next year, cost of capital 8%: long-run growth of 2% gives $10 ÷ 6% ≈ $167, and 3% gives $10 ÷ 5% = $200, 20% more. At a 9% cost of capital and 2% growth, it's about $143.",
+          source: "FINRA Rule 2241(c)(1)(B): a research price target needs a reasonable basis, an explanation of the valuation method used and a fair presentation of the risks"
+        }
+      ],
+      practice: [
+        { q: "In a DCF, what is the terminal value?", o: [
+          { t: "The value of all the cash flows after the forecast years", ok: true, why: "Right. Often most of the total." },
+          { t: "The company's value on its last day of trading", why: "It's about the years beyond the forecast." },
+          { t: "The cash in the bank today", why: "That's part of net debt." } ] },
+        { q: "Free cash flow next year is $10, the cost of capital 8% and growth forever 2%. What's the value?", o: [
+          { t: "About $167", ok: true, why: "Right. $10 ÷ 6%." },
+          { t: "$125", why: "That's $10 ÷ 8%: subtract the growth first." },
+          { t: "$500", why: "That divides by the growth rate alone." } ] },
+        { q: "Why do analysts show bull, base and bear cases?", o: [
+          { t: "Small changes in the inputs swing the value a lot", ok: true, why: "Right. A range is more honest than one number." },
+          { t: "Rules require exactly three prices", why: "Rules require the method and risks to be explained." },
+          { t: "Each case uses a different company", why: "Same company, different assumptions." } ] }
+      ],
+      explain: {
+        prompt: "Explain how a DCF model works and why small changes in its inputs swing the answer.",
+        model: "A DCF forecasts the free cash flow a business will produce, adds a terminal value for the years after the forecast, and discounts it all back to today at the cost of capital, then divides by the shares. Because the terminal value is often most of the total, small changes in the long-run growth rate or the discount rate can move the value a lot, so a DCF shows what you'd have to believe rather than a true value.",
+        checklist: ["Forecast future free cash flow", "Add a terminal value for later years", "Discount it all back at the cost of capital", "Small changes in growth or the rate swing the value"]
+      },
+      mastery: [
+        { q: "A DCF has forecast the cash, added a terminal value and discounted it all to today. What's left to get a value per share?", o: [
+          { t: "Subtract net debt, then divide by the number of shares", ok: true, why: "Right. The owners get what's left after lenders." },
+          { t: "Add today's share price", why: "The DCF is meant to be compared with the price, not added to it." },
+          { t: "Multiply by the P/E", why: "That's a different method." } ] },
+        { q: "Free cash flow next year is $5, the cost of capital 9% and long-run growth 4%. What's the value?", o: [
+          { t: "$100", ok: true, why: "Right. $5 ÷ (9% − 4%)." },
+          { t: "About $55.56", why: "That's $5 ÷ 9%: subtract the growth." },
+          { t: "$125", why: "That divides by the growth rate alone." } ] },
+        { q: "Long-run growth moves from 2% to 3% at an 8% cost of capital. Roughly how does the value change?", o: [
+          { t: "Up about 20%", ok: true, why: "Right. Dividing by 5% instead of 6%." },
+          { t: "Up about 1%", why: "The gap (r − g) shrinks by a sixth, so value jumps far more." },
+          { t: "Down about 20%", why: "Higher growth raises the value." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"A DCF gives a company's true value.\"", ok: true, why: "Right. It's only as good as its assumptions." },
+          { t: "\"The terminal value is often most of a DCF.\"", why: "That's true." },
+          { t: "\"Small input changes can swing a DCF a lot.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "5.7",
+      title: "Valuing a company off its peers",
+      needs: ["3.10", "5.4"],
+      hook: {
+        q: "Every house on a street sold for about $500,000, so a similar house there is listed at $500,000. What could still make that a bad price?",
+        o: ["Nothing: the street sets the price", "The whole street could be overpriced, or this house could be worse than the others", "Houses can't be compared"],
+        ans: 1,
+        reveal: "Pricing off the neighbours is quick and useful, but it only says how something compares with its peers, not whether the peers themselves are priced sensibly."
+      },
+      cards: [
+        {
+          title: "Comps: pricing off the neighbours",
+          body: "Valuing with comparable companies, or comps, is the most common shortcut on a desk. Pick peers that look like the company: a similar business, growth, risk and return on capital. Find their multiples, such as P/E or EV/EBITDA (lessons 3.2 and 3.3), take the middle one, the median (lesson 3.10), and apply it to the company's own numbers. It's quick, and it shows what the market is paying right now.",
+          scenario: "Five peers trade at 15, 18, 20, 22 and 25 times earnings. The median is 20. A company earning $3 a share would be worth about 20 × $3 = $60 a share on comps."
+        },
+        {
+          title: "When comps mislead",
+          body: "Comps tell you whether a stock is cheap compared with its peers, not whether it's cheap. A stock below its peers may deserve the discount because of slower growth, more risk or lower returns on capital (lesson 5.4); buying it anyway can be a value trap. And the whole group can be mispriced, like a street where every house is overpriced. Peers should match on growth, risk and returns, which is why software and utilities aren't compared directly.",
+          scenario: "January 2026, U.S.: software traded at about 34 times forward earnings, with expected growth near 23% and returns on capital near 29%. Utilities traded at about 18 times, with growth near 7% and returns near 6%, but a much lower cost of equity, about 5%.",
+          source: "Aswath Damodaran, U.S. industry data, January 2026 (forward P/E, expected growth, return on capital, cost of equity)"
+        }
+      ],
+      practice: [
+        { q: "Peers trade at a median P/E of 18. A company earns $2 a share. What's its value on comps?", o: [
+          { t: "$36", ok: true, why: "Right. 18 × $2." },
+          { t: "$20", why: "Multiply 18 by $2." },
+          { t: "$9", why: "Multiply, don't divide." } ] },
+        { q: "A stock trades at a lower P/E than its peers. What's the honest conclusion?", o: [
+          { t: "It may be cheap, or it may deserve the discount: check growth, risk and returns", ok: true, why: "Right. Cheaper than peers isn't the same as cheap." },
+          { t: "It's definitely undervalued", why: "The discount may be deserved." },
+          { t: "It's definitely a bad company", why: "It might be a bargain; check why." } ] },
+        { q: "Why use the peers' median multiple rather than their average?", o: [
+          { t: "One extreme peer can't drag it far", ok: true, why: "Right. Lesson 3.10." },
+          { t: "The median is always higher", why: "Not always; it's just less swayed by outliers." },
+          { t: "Rules require the median", why: "It's a choice, not a rule." } ] }
+      ],
+      explain: {
+        prompt: "Explain how to value a company using its peers, and when that can mislead.",
+        model: "You pick comparable companies with similar growth, risk and returns, take their typical multiple, like the median P/E, and apply it to the company's own earnings. It can mislead because it only shows whether a stock is cheap compared with its peers: a lower multiple may be deserved because of slower growth or more risk, and the whole peer group can be overpriced.",
+        checklist: ["Pick similar peers", "Apply their typical multiple to the company's numbers", "Cheaper than peers may be deserved", "The whole group can be mispriced"]
+      },
+      mastery: [
+        { q: "Peers' P/Es are 12, 14, 16, 18 and 40. Which multiple should you apply?", o: [
+          { t: "16, the median", ok: true, why: "Right. The 40 is an outlier." },
+          { t: "20, the average", why: "The outlier drags the average up." },
+          { t: "40, the highest", why: "One extreme peer isn't typical." } ] },
+        { q: "Peers trade at 10 times EBITDA. A company's EBITDA is $50 million. What's its enterprise value on comps?", o: [
+          { t: "$500 million", ok: true, why: "Right. 10 × $50 million." },
+          { t: "$5 million", why: "Multiply, don't divide." },
+          { t: "$60 million", why: "Multiply, don't add." } ] },
+        { q: "A bank trades at half its peers' P/E, but its loans are much riskier. What's the best reading?", o: [
+          { t: "The discount may be deserved: more risk calls for a lower multiple", ok: true, why: "Right. A possible value trap." },
+          { t: "It's a bargain: buy it", why: "Cheaper than peers isn't the same as cheap." },
+          { t: "Its peers must be overpriced", why: "Possible, but the risk explains the gap first." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"If it's cheaper than its peers, it's cheap.\"", ok: true, why: "Right. The discount may be deserved, or the whole group may be overpriced." },
+          { t: "\"Peers should match on growth, risk and returns.\"", why: "That's true." },
+          { t: "\"A whole peer group can be overpriced.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "5.8",
+      title: "When a great company is a good stock",
+      needs: ["5.4", "4.5"],
+      hook: {
+        q: "A famous restaurant is packed every night and will be for years. Is its stock automatically a good buy?",
+        o: ["Yes: a great business is a great investment", "Only if the price doesn't already assume all those years of packed tables, and more", "No: great businesses are always bad investments"],
+        ans: 1,
+        reveal: "Everyone can see the restaurant is great, so the price already reflects it. The stock only does better than expected if the business stays great for longer than the price assumes."
+      },
+      cards: [
+        {
+          title: "Good company, good stock?",
+          body: "A great company and a great stock aren't the same thing, because the price already reflects what investors expect. A stock is attractive when the business earns more than its cost of capital (lessons 4.8 and 5.4) for longer, or by more, than today's price assumes. A brilliant business at a price that assumes even more brilliance can be a poor investment; an ordinary one at a low enough price can be a good one.",
+          scenario: "A celebrated software firm is priced for 25 more years of high returns; a dull packaging maker is priced as if its returns will soon fade. If the software firm's edge lasts only 15 years and the packaging maker simply keeps going, the dull stock can be the better buy."
+        },
+        {
+          title: "How many good years is the price assuming?",
+          body: "You can turn a price into an assumption. Take a business with $100 of capital that earns 20% when investors require 10%: $10 a year of extra profit. It's worth its capital plus today's value of that extra profit, which is worth more the longer it lasts, so each price implies a number of good years. Moats (lesson 4.5) decide how long good years last: Morningstar's wide moat means an advantage expected to last 20 years or more. Ask: will the advantage outlast what the price assumes?",
+          scenario: "$100 of capital plus the extra $10 a year, discounted at 10%: about $161 if it lasts 10 years, $185 if 20, $200 if forever. At a price of $185, the market is assuming about 20 good years."
+        }
+      ],
+      practice: [
+        { q: "Which statement is the core idea?", o: [
+          { t: "A stock is attractive when the business beats its cost of capital for longer than the price assumes", ok: true, why: "Right. Price versus what the business will really do." },
+          { t: "Buy the best company you can find, at any price", why: "The price may already assume too much." },
+          { t: "Buy the cheapest stock you can find", why: "It may be cheap for a reason." } ] },
+        { q: "A business has $100 of capital and makes $10 a year of extra profit above a 10% cost of capital, forever. What's it worth?", o: [
+          { t: "$200", ok: true, why: "Right. $100 + $10 ÷ 10%." },
+          { t: "$110", why: "The extra profit lasts every year, not just one." },
+          { t: "$100", why: "That's the capital alone, with no extra profit." } ] },
+        { q: "A wonderful company's price already assumes 30 years of high returns. What would make the stock disappoint?", o: [
+          { t: "Its advantage fading after 15 years", ok: true, why: "Right. Fewer good years than the price assumed." },
+          { t: "Its advantage lasting 40 years", why: "That would beat the price's assumption." },
+          { t: "Nothing: wonderful companies never disappoint", why: "Their stocks can, if expectations were too high." } ] }
+      ],
+      explain: {
+        prompt: "Explain why a great company isn't automatically a great stock.",
+        model: "The price already reflects what investors expect from the business. A stock is attractive only when the company earns more than its cost of capital for longer, or by more, than today's price assumes. If the price already assumes decades of high returns, even a great company can be a poor investment, while an ordinary company at a low enough price can be a good one.",
+        checklist: ["The price already reflects expectations", "It must beat its cost of capital for longer than the price assumes", "A great company can be priced too high", "An ordinary company at a low price can be a good buy"]
+      },
+      mastery: [
+        { q: "At its core, what makes a stock attractive?", o: [
+          { t: "The business beating its cost of capital for longer, or by more, than its price assumes", ok: true, why: "Right. The core idea of this unit." },
+          { t: "The company having famous products", why: "Fame is usually already in the price." },
+          { t: "The share price having risen recently", why: "Past moves don't make it attractive." } ] },
+        { q: "$100 of capital, $10 a year of extra profit above a 10% cost of capital. It's worth about $161 if the extra profit lasts 10 years and $200 if it lasts forever. The stock trades at $160. What is the market assuming?", o: [
+          { t: "The advantage fades after about 10 years", ok: true, why: "Right. $160 matches about 10 good years." },
+          { t: "The advantage lasts forever", why: "That would be worth $200." },
+          { t: "The business never beats its cost of capital", why: "That would be worth $100." } ] },
+        { q: "Company A is excellent, but its price assumes 40 years of high returns. Company B is average and priced as if it will destroy value. Which may be the better stock?", o: [
+          { t: "B, if it simply stays average", ok: true, why: "Right. It beats a gloomy price; A must beat a glowing one." },
+          { t: "A, because it's excellent", why: "Its price already assumes a lot." },
+          { t: "Neither can be judged", why: "Compare each with what its price assumes." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"A good company is always a good stock.\"", ok: true, why: "Right. It depends on what the price already assumes." },
+          { t: "\"The price already reflects expectations.\"", why: "That's true." },
+          { t: "\"Moats decide how long the good years last.\"", why: "That's true." } ] }
+      ]
     }
   ],
 
   // The order the path shows, and the stall game that unlocks after skill 1.4.
-  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "5.1", "5.2", "5.3", "5.4"]
+  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8"]
 };

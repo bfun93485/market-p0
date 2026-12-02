@@ -33,7 +33,8 @@
     "3.6": "umbrella", "3.7": "gift", "3.8": "people", "3.9": "puzzle", "3.10": "scale",
     "4.1": "umbrella", "4.2": "label", "4.3": "people", "4.4": "shield",
     "4.5": "crown", "4.6": "bolt", "4.7": "shopper", "4.8": "trophy",
-    "5.1": "sunrise", "5.2": "target", "5.3": "moneybag", "5.4": "rocket" };
+    "5.1": "sunrise", "5.2": "target", "5.3": "moneybag", "5.4": "rocket",
+    "5.5": "bolt", "5.6": "numbers", "5.7": "people", "5.8": "medal" };
   var CARD_ART = {
     "0.1": ["puzzle", "ticket"], "0.2": ["numbers", "pizza"], "0.3": ["rocket", "tshirt"], "0.4": ["building", "people"], "0.5": ["scroll", "lemon"],
     "0.6": ["banknote", "juicebox"], "0.7": ["scale", "umbrella"], "1.1": ["ticket", "ticket"], "1.2": ["ticket", "shield"], "1.3": ["bolt", "lock"], "1.4": ["apple", "snowflake"],
@@ -47,7 +48,8 @@
     "3.9": ["bank", "store"], "3.10": ["people", "numbers"],
     "4.1": ["umbrella", "tshirt"], "4.2": ["juicebox", "crown"], "4.3": ["harvest", "fire"], "4.4": ["pizza", "rocket"],
     "4.5": ["shield", "noentry"], "4.6": ["building", "chartup"], "4.7": ["shopper", "moneybag"], "4.8": ["scale", "rocket"],
-    "5.1": ["harvest", "sunrise"], "5.2": ["shield", "fire"], "5.3": ["lemon", "scale"], "5.4": ["harvest", "chartup"]
+    "5.1": ["harvest", "sunrise"], "5.2": ["shield", "fire"], "5.3": ["lemon", "scale"], "5.4": ["harvest", "chartup"],
+    "5.5": ["rocket", "bank"], "5.6": ["puzzle", "scale"], "5.7": ["building", "noentry"], "5.8": ["crown", "target"]
   };
   var UNITS = [
     { n: 1, title: "Market basics", sub: "How stocks, prices and markets work", cls: "u1", art: "building", ids: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"] },
@@ -65,8 +67,10 @@
       ids: ["4.1", "4.2", "4.3", "4.4", "4.5"] },
     { n: 9, title: "Costs, customers and value", sub: "Operating leverage, unit economics and when a business creates value", cls: "u9", art: "trophy",
       ids: ["4.6", "4.7", "4.8"] },
-    { n: 10, title: "What a stock is worth", sub: "Money over time, the discount rate, future cash and when growth earns a higher price", cls: "u10", art: "moneybag",
-      ids: ["5.1", "5.2", "5.3", "5.4"] }
+    { n: 10, title: "What a stock is worth", sub: "Money over time, the discount rate, future cash, when growth earns a higher price and why rates hit growers", cls: "u10", art: "moneybag",
+      ids: ["5.1", "5.2", "5.3", "5.4", "5.5"] },
+    { n: 11, title: "Valuing a company", sub: "DCF models, peer multiples and what today's price already assumes", cls: "u11", art: "medal",
+      ids: ["5.6", "5.7", "5.8"] }
   ];
   var ZIG = [0, 58, 86, 58, 0, -58, -86, -58];
   var PRAISE = ["Nailed it!", "Sharp!", "Spot on!", "Exactly right!", "You've got it!", "Nice read!"];
@@ -358,6 +362,36 @@
         "<span>9%</span><span>≈ 11.1</span><span>adds nothing</span>" +
         "<span>8%</span><span>10</span><span>destroys value</span>" +
         '</div><p class="small" style="margin-top:8px">With no growth at all, the fair P/E would be 1 ÷ 9% ≈ 11.1.</p></div>';
+    },
+    "5.5:0": function () {
+      return '<div class="diagram"><p class="label">The same rate rise, 8% to 9%</p><div class="dg-book wide-mid num">' +
+        '<span class="h">Company</span><span class="h">Value at 8% → 9%</span><span class="h">Change</span>' +
+        "<span>Cash Cow Co.</span><span>$62.50 → $55.56</span><span>−11%</span>" +
+        '<span class="best">Rocket Co.</span><span class="best">$50 → $33.33</span><span class="best">−33%</span>' +
+        '</div><p class="small" style="margin-top:8px">Rocket Co.\'s cash is mostly years away, so the same one-point rise costs it three times as much.</p></div>';
+    },
+    "5.6:0": function () {
+      return '<div class="diagram"><p class="label">A DCF in four steps</p><div class="dg-sum">' +
+        "<span>Forecast free cash flow for 5–10 years</span>" + icon("arrow", 18) + "<span>Add a terminal value for the years after</span>" + icon("arrow", 18) +
+        "<span>Discount it all back at the cost of capital</span>" + icon("arrow", 18) + "<span>Subtract net debt, divide by shares</span>" +
+        '</div><p class="small" style="margin-top:8px">The terminal value is often most of the total, so its growth rate matters most.</p></div>';
+    },
+    "5.7:0": function () {
+      return '<div class="diagram"><p class="label">Five peers\' P/E ratios</p>' +
+        '<div class="dg-row"><span><b>Peer A</b></span><div><div class="dg-bar" style="width:60%"></div><span class="small num">15×</span></div></div>' +
+        '<div class="dg-row"><span><b>Peer B</b></span><div><div class="dg-bar" style="width:72%"></div><span class="small num">18×</span></div></div>' +
+        '<div class="dg-row"><span><b>Peer C (median)</b></span><div><div class="dg-bar alt" style="width:80%"></div><span class="small num">20×</span></div></div>' +
+        '<div class="dg-row"><span><b>Peer D</b></span><div><div class="dg-bar" style="width:88%"></div><span class="small num">22×</span></div></div>' +
+        '<div class="dg-row"><span><b>Peer E</b></span><div><div class="dg-bar" style="width:100%"></div><span class="small num">25×</span></div></div>' +
+        '<p class="small">Median 20 × $3 of earnings a share = about $60 a share on comps.</p></div>';
+    },
+    "5.8:1": function () {
+      return '<div class="diagram"><p class="label">$100 of capital earning 20% vs a 10% cost: worth…</p>' +
+        '<div class="dg-row"><span><b>No edge</b></span><div><div class="dg-bar alt" style="width:50%"></div><span class="small num">$100</span></div></div>' +
+        '<div class="dg-row"><span><b>10 good years</b></span><div><div class="dg-bar" style="width:81%"></div><span class="small num">about $161</span></div></div>' +
+        '<div class="dg-row"><span><b>20 good years</b></span><div><div class="dg-bar" style="width:93%"></div><span class="small num">about $185</span></div></div>' +
+        '<div class="dg-row"><span><b>Forever</b></span><div><div class="dg-bar" style="width:100%"></div><span class="small num">$200</span></div></div>' +
+        '<p class="small">Read it backwards: a price of $185 assumes about 20 good years.</p></div>';
     },
     "3.5:0": function () {
       return '<div class="diagram"><p class="label">Same profit, different money put in</p><div class="dg-book wide-mid num">' +

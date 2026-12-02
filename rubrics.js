@@ -1369,5 +1369,102 @@ window.P0_RUBRICS = {
       { say: "Growth isn't free: it's paid for with reinvested profit.",
         patterns: [/\bgrowth\b(?:(?!not\b|n't|\bno\b|never|isn)[^.;]){0,10}\bis free\b/i] }
     ]
+  },
+  // Branch 5 continued (D61). Spelling repair turns "profit" into "profits" and "margin" into "margins": write profits?, margins?.
+  "5.5": {
+    min: 2, need: [[0], [1, 2]],
+    concepts: [
+      { label: "Its value comes mostly from distant cash", hint: "When does a fast grower's cash arrive?",
+        any: [/\blong[- ]?duration\b/i,
+          /\b(far|further|distant|years away|later|long[- ]term|in the future|future|down the road)\b[^.;]{0,30}\b(cash|profits?|earnings|payouts?|payoffs?|dividends?|value)\b/i,
+          /\b(cash|profits?|earnings|value|payouts?|payoffs?)\b[^.;]{0,40}\b(far (off|away|in the future|into the future)|further (out|away|off)|years away|in the (distant )?future|down the road|later( on)?|years from now)\b/i,
+          /\b(dollars?|cash|money)\b[^.;]{0,15}\b(in|by) (20[3-9]\d|21\d\d)\b/i, /\b(20[3-9]\d|21\d\d) (dollars|cash|money)\b/i] },
+      { label: "Rising rates raise the discount rate", hint: "What do rising rates do to the discount rate?",
+        any: [/\b(interest |bond )?(rates?|yields?)\b[^.;]{0,15}\b(rise|rises|rising|go up|goes up|jump\w*|climb\w*|increase\w*|up)\b/i,
+          /\b(higher|rising)\s+(interest )?(rates?|yields?)\b/i, /\b(rise|rises|increase|increases|jump|jumps|hike|hikes) in (interest )?(rates?|yields?)\b/i, /\brate (hikes?|rises?|increases?)\b/i, /\b(bump\w*|push\w*|jack\w*|ratchet\w*|hike\w*|lift\w*|rais\w*) up (interest |bond )?(rates?|yields?)\b/i, /\bthe higher (the )?(interest |bond )?(rates?|yields?)\b/i,
+          /\b(discount|required) (rates?|returns?)\b[^.;]{0,20}\b(rises?|goes up|higher|increases?|up)\b/i, /\bhigher (discount|required) (rates?|returns?)\b/i] },
+      { label: "Distant cash is discounted over more years, so it falls more", hint: "Why is distant cash hit harder?",
+        any: [/\b(more|many|extra|longer|lots of) (years|periods|time)\b/i, /\bcompound\w*\b/i, /\bover (decades|many (more )?years|more years|a longer (time|stretch|period))\b/i, /\b(crushed|hammered|slammed|clobbered)\b/i,
+          /\b(falls?|drops?|declines?|loses?|hits?|hurts?|cuts?|shrinks?|suffers?)\b[^.;]{0,20}\b(more|most|harder|hardest|further|bigger)\b/i,
+          /\b(more|most|harder|hardest)\b[^.;]{0,10}\b(sensitive|affected|exposed)\b/i, /\bdiscount\w*\b[^.;]{0,30}\b(more|heavily|harder)\b/i] },
+      { label: "Mature payers' cash comes sooner, so they fall less", hint: "What about a company paying its cash out now?",
+        any: [/\b(sooner|near[- ]term|right away|soon|now|today|short[- ]duration)\b[^.;]{0,60}\b(less|smaller|not as much|barely)\b/i,
+          /\b(mature|steady|no[- ]growth|cash cows?|payers?|value stocks?|utilities)\b[^.;]{0,60}\b(less|smaller|not as much|barely)\b/i] }
+    ],
+    wrong: [
+      { say: "Rates do affect growth stocks: they're often the most rate-sensitive of all.",
+        patterns: [/\b(rates?|yields?)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,20}\b(don'?t|do not|doesn'?t|does not|never)\s+(affect|matter|change|hurt|impact)\b/i] },
+      { say: "Higher rates hit distant cash hardest, so fast growers usually fall more, not less.",
+        patterns: [/\b(growth stocks?|growers?|fast[- ]growing (stocks?|companies))\s+(fall|falls|drop|drops|are hurt|get hurt|are hit)\s+less\b/i,
+          /\b(mature|no[- ]growth) (companies|stocks?|payers?)\s+(fall|falls|drop|drops|are hurt|get hurt|are hit|lose)\s+(more|the most|harder|hardest)\b/i] }
+    ]
+  },
+  "5.6": {
+    min: 2, need: [[0, 1, 2], [3]],
+    concepts: [
+      { label: "Forecast future free cash flow", hint: "What does a DCF start by estimating?",
+        any: [/\bforecast\w*\b/i, /\b(predict\w*|estimat\w*|project\w*)\b[^.;]{0,30}\b(cash|fcf|flows?)\b/i, /\b(future|expected)\b[^.;]{0,20}\b(free )?(cash flows?|cash|fcf)\b/i, /\b(next|coming)\b[^.;]{0,25}\b(free )?(cash flows?|fcf)\b/i] },
+      { label: "Add a terminal value for later years", hint: "What covers the years after the forecast?",
+        any: [/\bterminal\b/i, /\b(after|beyond)\b[^.;]{0,25}\b(forecast|those years|that|the period)\b/i, /\bforever\b/i, /\bperpetuity\b/i] },
+      { label: "Discount it all back at the cost of capital", hint: "How is future cash turned into today's value?",
+        any: [/\bdiscount\w*\b/i, /\bpresent value\b/i, /\b(back to|in) today'?s? (money|dollars|value)\b/i, /\bwacc\b/i, /\bcost of capital\b/i] },
+      { label: "Small changes in growth or the rate swing the value", hint: "Why can two analysts get very different answers?",
+        any: [/\b(small|tiny|slight|little|minor|1[- ]point|one[- ]point)\b[^.;]{0,40}\b(change\w*|shift\w*|tweak\w*|moves?|differences?|errors?)\b[^.;]{0,80}\b(swing\w*|big|large|huge|lot|much|massive\w*|dramatic\w*|20 ?%|a fifth|wildly|greatly)\b/i,
+          /\bsensitiv\w*\b/i, /\b(only as good as|garbage in|depends (heavily |a lot )?on|rests on)\b[^.;]{0,20}\b(assumptions?|inputs?|guess\w*)\b/i,
+          /\b(assumptions?|inputs?|guess\w*)\b[^.;]{0,40}\b(swing\w*|move\w* (the|its) (value|answer) a lot)\b/i, /\b(not|isn'?t|never)\b[^.;]{0,15}\b(precise|exact|(the |a )?true value|the truth|gospel)\b/i, /\bby (a|one|1) (percentage )?point\b[^.;]{0,60}\b(jump\w*|swing\w*|move\w*|change\w*|shift\w*)\b/i,
+          /\b(rather than|instead of) (a |the )?(true|exact|precise|real|correct) (value|answer|price)\b/i, /\bwhat you'?d (have to|need to) believe\b/i] }
+    ],
+    wrong: [
+      { say: "A DCF isn't the true value: it's only as good as its assumptions.",
+        patterns: [/\b(dcf|it)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,20}\b(gives|shows|is|finds|tells you)\b(?:(?!not\b|n't)[^.;]){0,10}\b(the |a company'?s )?(true|exact|precise|real|correct) (value|price|worth)\b/i] },
+      { say: "Small input changes can swing a DCF a lot.",
+        patterns: [/\b(small|tiny|minor)\s+(changes?|differences?)\b(?:(?!not\b|n't)[^.;]){0,20}\b(don'?t|do not|barely|hardly|never)\s+(matter|change|affect|move)\b/i] }
+    ]
+  },
+  "5.7": {
+    min: 2, need: [[0, 1], [2, 3]],
+    concepts: [
+      { label: "Pick similar peers", hint: "Who do you compare the company with?",
+        any: [/\b(peers?|comparables?|comps|similar (companies|firms|businesses)|competitors|rivals|look-?alikes?)\b/i] },
+      { label: "Apply their typical multiple to the company's numbers", hint: "What do you do with the peers' multiples?",
+        any: [/\b(multiples?|p\s*\/\s*e|ev\s*\/\s*ebitda|price[- ]to[- ]earnings|times earnings)\b[^.;]{0,60}\b(apply|applied|applying|multiply|multiplied|use|times|×)\b/i,
+          /\b(apply|applied|applying|multiply|multiplied|use|using|take)\b[^.;]{0,50}\b(multiples?|p\s*\/\s*e|ev\s*\/\s*ebitda|times earnings|median|average)\b/i, /\bmedian\b/i] },
+      { label: "Cheaper than peers may be deserved", hint: "Why might a stock trade below its peers?",
+        any: [/\bdeserve\w*\b/i, /\bvalue traps?\b/i, /\b(cheap|lower|discount)\w*\b[^.;]{0,60}\b(for a reason|because|due to|reflect\w*|justified|warranted)\b/i,
+          /\b(slower|lower|less) growth\b/i, /\b(more|higher) risk\w*\b/i, /\b(lower|worse|weaker) returns?\b/i] },
+      { label: "The whole group can be mispriced", hint: "Could the peers themselves be wrong?",
+        any: [/\b(whole|entire|all the|every)\b[^.;]{0,30}\b(group|peers|sector|industry|street|market|neighbou?rs|houses)\b[^.;]{0,40}\b(overpriced|overvalued|mispriced|expensive|bubble|wrong|too high)\b/i,
+          /\b(peers|group|sector|industry)\b[^.;]{0,30}\b(themselves|too)\b[^.;]{0,20}\b(overpriced|overvalued|mispriced|expensive|wrong)\b/i,
+          /\b(relative|compared (with|to)|versus|vs\.?)\b[^.;]{0,30}\b(peers|others|group)\b[^.;]{0,40}\b(not|isn'?t)\b[^.;]{0,15}\bcheap\b/i,
+          /\bnot (whether|if) (it'?s|the stock is) (actually |really |truly )?cheap\b/i, /\bbubble\b/i] }
+    ],
+    wrong: [
+      { say: "Cheaper than its peers isn't the same as cheap: the discount may be deserved, or the whole group may be overpriced.",
+        patterns: [/\b(cheaper|lower (p\s*\/\s*e|multiple))\b[^.;]{0,25}\b(than|vs\.?)\s+(its )?peers\b(?:(?!not\b|n't|\bno\b|may|might|could)[^.;]){0,20}\b(means?|=|is|always)\b(?:(?!not\b|n't)[^.;]){0,10}\b(cheap|undervalued|a bargain|a buy|good value)\b/i] }
+    ]
+  },
+  "5.8": {
+    min: 2, need: [[0, 1]],
+    concepts: [
+      { label: "The price already reflects expectations", hint: "What does the price already include?",
+        any: [/\b(price|valuation)\b[^.;]{0,30}\b(already|reflects?|includes?|bakes? in|assumes?|priced in|builds? in|accounts? for)\b/i, /\bpriced in\b/i,
+          /\balready (in|reflected in|baked into|built into|priced into) the (share |stock )?(price|valuation)\b/i, /\b(everyone|investors|the market)\b[^.;]{0,30}\b(knows?|expects?|sees?|can see)\b/i, /\bexpectations?\b/i] },
+      { label: "It must beat its cost of capital for longer than the price assumes", hint: "What has to happen for the stock to do well?",
+        any: [/\b(longer|more years|by more)\b[^.;]{0,40}\b(than|price|market|assum\w*|expect\w*)\b/i,
+          /\b(better|more|longer)\s+than\s+(the )?(price|market|investors|everyone|people)\s+(assumes?|expects?|thinks?|implies?|already)\b/i,
+          /\b(beats?|beating|exceeds?|above|more than)\b[^.;]{0,20}\b(cost of capital|required return|what investors require)\b/i, /\boutlast\w*\b/i] },
+      { label: "A great company can be priced too high", hint: "What if the price already assumes a lot?",
+        any: [/\b(great|good|excellent|wonderful|brilliant|amazing)\b[^.;]{0,40}\b(overpriced|overvalued|too (expensive|high|much)|priced too high|(poor|bad) (investment|stock|bet|buy)|disappoint\w*)\b/i, /\bpriced for perfection\b/i,
+          /\b(pay|paying)\s+too much\b/i, /\bover ?pay\w*\b/i] },
+      { label: "An ordinary company at a low price can be a good buy", hint: "Can a dull company be a good stock?",
+        any: [/\b(ordinary|average|dull|boring|plain|mediocre|bad|weak|unloved|okay)\b[^.;]{0,60}\b((good|great|better|attractive)\s+(investment|stock|buy|bet)|winner)\b/i,
+          /\b(cheap|low|lower)\s+(enough )?price\b[^.;]{0,40}\b(good|great|better|attractive)\b/i] }
+    ],
+    wrong: [
+      { say: "A good company isn't automatically a good stock: it depends on what the price already assumes.",
+        patterns: [/\b(good|great|excellent|best)\s+(company|companies|business(es)?)\b(?:(?!not\b|n't|\bno\b|never|isn|aren)[^.;]){0,15}\b(is|are|=|means?|makes?)\s+(always |automatically )?(a )?(good|great|excellent)\s+(stocks?|investments?|buys?)\b/i] },
+      { say: "Great businesses aren't always bad investments either: compare the business with what its price assumes.",
+        patterns: [/\b(great|good) (companies|businesses)\b[^.;]{0,15}\b(are|is) always (bad|poor)\b/i] }
+    ]
   }
 };
