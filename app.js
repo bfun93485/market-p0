@@ -34,7 +34,8 @@
     "4.1": "umbrella", "4.2": "label", "4.3": "people", "4.4": "shield",
     "4.5": "crown", "4.6": "bolt", "4.7": "shopper", "4.8": "trophy",
     "5.1": "sunrise", "5.2": "target", "5.3": "moneybag", "5.4": "rocket",
-    "5.5": "bolt", "5.6": "numbers", "5.7": "people", "5.8": "medal" };
+    "5.5": "bolt", "5.6": "numbers", "5.7": "people", "5.8": "medal",
+    "5.9": "news", "5.10": "informed", "5.11": "bulb", "5.12": "trophy" };
   var CARD_ART = {
     "0.1": ["puzzle", "ticket"], "0.2": ["numbers", "pizza"], "0.3": ["rocket", "tshirt"], "0.4": ["building", "people"], "0.5": ["scroll", "lemon"],
     "0.6": ["banknote", "juicebox"], "0.7": ["scale", "umbrella"], "1.1": ["ticket", "ticket"], "1.2": ["ticket", "shield"], "1.3": ["bolt", "lock"], "1.4": ["apple", "snowflake"],
@@ -49,7 +50,8 @@
     "4.1": ["umbrella", "tshirt"], "4.2": ["juicebox", "crown"], "4.3": ["harvest", "fire"], "4.4": ["pizza", "rocket"],
     "4.5": ["shield", "noentry"], "4.6": ["building", "chartup"], "4.7": ["shopper", "moneybag"], "4.8": ["scale", "rocket"],
     "5.1": ["harvest", "sunrise"], "5.2": ["shield", "fire"], "5.3": ["lemon", "scale"], "5.4": ["harvest", "chartup"],
-    "5.5": ["rocket", "bank"], "5.6": ["puzzle", "scale"], "5.7": ["building", "noentry"], "5.8": ["crown", "target"]
+    "5.5": ["rocket", "bank"], "5.6": ["puzzle", "scale"], "5.7": ["building", "noentry"], "5.8": ["crown", "target"],
+    "5.9": ["medal", "fire"], "5.10": ["memo", "scale"], "5.11": ["bulb", "snowflake"], "5.12": ["memo", "people"]
   };
   var UNITS = [
     { n: 1, title: "Market basics", sub: "How stocks, prices and markets work", cls: "u1", art: "building", ids: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"] },
@@ -70,7 +72,9 @@
     { n: 10, title: "What a stock is worth", sub: "Money over time, the discount rate, future cash, when growth earns a higher price and why rates hit growers", cls: "u10", art: "moneybag",
       ids: ["5.1", "5.2", "5.3", "5.4", "5.5"] },
     { n: 11, title: "Valuing a company", sub: "DCF models, peer multiples and what today's price already assumes", cls: "u11", art: "medal",
-      ids: ["5.6", "5.7", "5.8"] }
+      ids: ["5.6", "5.7", "5.8"] },
+    { n: 12, title: "Thinking like an analyst", sub: "Earnings surprises, analyst ratings, signals that fade and the 90-second pitch", cls: "u12", art: "briefcase",
+      ids: ["5.9", "5.10", "5.11", "5.12"] }
   ];
   var ZIG = [0, 58, 86, 58, 0, -58, -86, -58];
   var PRAISE = ["Nailed it!", "Sharp!", "Spot on!", "Exactly right!", "You've got it!", "Nice read!"];
@@ -392,6 +396,39 @@
         '<div class="dg-row"><span><b>20 good years</b></span><div><div class="dg-bar" style="width:93%"></div><span class="small num">about $185</span></div></div>' +
         '<div class="dg-row"><span><b>Forever</b></span><div><div class="dg-bar" style="width:100%"></div><span class="small num">$200</span></div></div>' +
         '<p class="small">Read it backwards: a price of $185 assumes about 20 good years.</p></div>';
+    },
+    "5.9:1": function () {
+      return '<div class="diagram"><p class="label">Sunny Cup on results night</p><div class="dg-book num">' +
+        '<span class="h">Measure</span><span class="h">Expected</span><span class="h">Reported</span>' +
+        "<span>Earnings a share</span><span>$0.50 consensus</span><span>$0.52</span>" +
+        "<span>Versus the whisper</span><span>$0.55</span><span>$0.52</span>" +
+        "<span>Next-quarter guidance</span><span>$0.53</span><span>$0.48–0.50</span>" +
+        "<span>Same-store sales</span><span>+4%</span><span>+2%</span>" +
+        '</div><p class="small" style="margin-top:8px">A 4% beat on the headline number, but short of everything else investors watched: the stock fell 9%.</p></div>';
+    },
+    "5.10:0": function () {
+      return '<div class="diagram"><p class="label">Ratings on S&amp;P 500 stocks, September 2026</p>' +
+        '<div class="dg-row"><span><b>Buy</b></span><div><div class="dg-bar" style="width:100%"></div><span class="small num">about 60%</span></div></div>' +
+        '<div class="dg-row"><span><b>Hold</b></span><div><div class="dg-bar" style="width:58%"></div><span class="small num">about 35%</span></div></div>' +
+        '<div class="dg-row"><span><b>Sell</b></span><div><div class="dg-bar alt" style="width:8%"></div><span class="small num">about 5%</span></div></div>' +
+        '<p class="small">With so few Sells, a Hold is often read as a polite warning.</p></div>';
+    },
+    "5.11:0": function () {
+      return '<div class="diagram"><p class="label">Returns of 97 published signals</p>' +
+        '<div class="dg-row"><span><b>Years first studied</b></span><div><div class="dg-bar" style="width:100%"></div><span class="small num">the full return</span></div></div>' +
+        '<div class="dg-row"><span><b>Outside those years</b></span><div><div class="dg-bar" style="width:74%"></div><span class="small num">26% lower</span></div></div>' +
+        '<div class="dg-row"><span><b>After publication</b></span><div><div class="dg-bar alt" style="width:42%"></div><span class="small num">58% lower</span></div></div>' +
+        '<p class="small">Some of the edge was luck in the data; more was traded away once the study came out.</p></div>';
+    },
+    "5.12:0": function () {
+      return '<div class="diagram"><p class="label">The six parts, in the Sunny Cup pitch</p><div class="dg-stack">' +
+        "<div><b>1 · The idea</b> · buy Sunny Cup</div>" +
+        "<div><b>2 · View versus consensus</b> · priced for 3% growth; new stores should give 8%</div>" +
+        "<div><b>3 · Catalyst</b> · March investor day, when new-store sales come out</div>" +
+        '<div><b>4 · Valuation</b> · <span class="num">20 × $3 = $60</span> versus $48 today</div>' +
+        "<div><b>5 · Risks</b> · coffee costs rising faster than prices</div>" +
+        "<div><b>6 · What proves you wrong</b> · same-store growth below 2%: sell</div>" +
+        '</div><p class="small" style="margin-top:8px">Each part answers a question a skeptical listener will ask.</p></div>';
     },
     "3.5:0": function () {
       return '<div class="diagram"><p class="label">Same profit, different money put in</p><div class="dg-book wide-mid num">' +

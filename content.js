@@ -3443,9 +3443,269 @@ window.P0_CONTENT = {
           { t: "\"The price already reflects expectations.\"", why: "That's true." },
           { t: "\"Moats decide how long the good years last.\"", why: "That's true." } ] }
       ]
+    },
+
+    // ---------- Branch 5 completed (D62): 5.9 earnings surprises, 5.10 analyst ratings, 5.11 fading signals, 5.12 the pitch.
+    // Sources: reports/Gamified sales and trading education.md (FactSet Earnings Insight 6 and 13 Nov 2026: Q3 2026, 84% beat with
+    // 88% reported, five-year average 78%, beats +0.9% and misses −3.1% around the report; seven reasons a stock falls on a beat;
+    // signal table: Fama & French 2021 value premium, Daniel & Moskowitz momentum crashes, Martineau 2022 post-earnings drift,
+    // Greenwood & Sammon 2025 index inclusion 7.4% to under 1%, Hou, Xue & Zhang NBER w23394 64% of 447); research_notes
+    // .../financial_statements_basics.md (Sunny Cup beat-but-falls example) and micro_valuation_stock_attractiveness.md (Womack
+    // 1996, FINRA Rule 2241). Checked 2026-12-02: FactSet September 2026 S&P 500 ratings 59.9% Buy, 35.5% Hold, 4.7% Sell;
+    // McLean & Pontiff, Journal of Finance 2016 (97 predictors: returns 26% lower out-of-sample, 58% lower after publication);
+    // SEC press release 2003-54 (ten firms, about $1.4 billion). The 5.12 pitch structure follows the skill map (idea, view vs
+    // consensus, catalyst, valuation, risks, what would prove it wrong) and FINRA Rule 2241(c)(1)(B). ----------
+    {
+      id: "5.9",
+      title: "Why a stock can fall on an earnings beat",
+      needs: ["5.8", "2.10"],
+      hook: {
+        q: "A company reports profit 4% above what analysts forecast, and its stock drops 9%. What's the most likely reason?",
+        o: ["The market made a mistake", "Investors dislike good news", "Investors expected even more, or the outlook for next quarter disappointed"],
+        ans: 2,
+        reveal: "Prices move on the gap between results and what was already expected, and on the outlook. A good number can still be a disappointment."
+      },
+      cards: [
+        {
+          title: "Beats, misses and the consensus",
+          body: "Before each quarterly report, analysts publish earnings forecasts; their average is the consensus. A result above it is a beat, below it a miss. Forecasts often drift down before the report, so beating is normal: with 88% of S&P 500 companies reported for the third quarter of 2026, 84% had beaten their estimates, against a five-year average of 78%. Because the price already reflects what's expected (lesson 5.8), it moves on the surprise: the gap between the result and expectations.",
+          scenario: "Your parents expect an A and you bring home an A−. It's a good grade, but it's below what they expected, so they're disappointed. A stock reacts the same way to results that are good but below expectations.",
+          source: "FactSet, Earnings Insight, 6 and 13 November 2026 (third-quarter 2026 figures with 88–91% of S&P 500 companies reported)"
+        },
+        {
+          title: "Why a beat can sink a stock",
+          body: "Common reasons: guidance for the next quarter below the consensus; a low-quality beat that came from a lower tax rate or buybacks, not the business; revenue or a key measure, like same-store sales, missing; shrinking margins; a whisper number, the higher figure investors privately expected; a big run-up before the report; and cash flow falling while earnings rise. The reward is lopsided too: over five years, S&P 500 beats gained about 0.9% around the report, while misses lost about 3.1%.",
+          scenario: "Sunny Cup's consensus is $0.50 a share and it reports $0.52, a 4% beat. But investors' whisper was $0.55, next quarter's guidance of $0.48–0.50 is below the $0.53 consensus, and same-store sales grew 2% against 4% expected. The stock falls 9%."
+        }
+      ],
+      practice: [
+        { q: "The consensus is $1.00 a share and the company reports $1.05. What is this?", o: [
+          { t: "A 5% beat", ok: true, why: "Right. $1.05 ÷ $1.00 − 1 = 5%." },
+          { t: "A 5% miss", why: "It came in above the consensus." },
+          { t: "In line", why: "It's 5 cents above." } ] },
+        { q: "Why can a beat still send a stock down?", o: [
+          { t: "Investors expected even more, or the outlook disappointed", ok: true, why: "Right. The price already reflected the expected beat." },
+          { t: "Beats are always bad news", why: "A beat that tops expectations usually helps." },
+          { t: "Exchanges penalize beats", why: "No such rule." } ] },
+        { q: "Which beat is low quality?", o: [
+          { t: "One that came from a lower tax rate, not the business", ok: true, why: "Right. It won't repeat." },
+          { t: "One from higher sales and wider margins", why: "That's a high-quality beat." },
+          { t: "One with cash flow growing faster than earnings", why: "That's a good sign." } ] }
+      ],
+      explain: {
+        prompt: "Explain why a company's stock can fall even when it beats earnings estimates.",
+        model: "The price already reflects what investors expect, so the stock moves on the surprise against expectations, not on whether the results look good. A beat can disappoint if investors expected even more than the consensus, if guidance for the next quarter comes in below forecasts, or if the beat is low quality, such as a lower tax rate while revenue or margins miss. Since beating is normal, a small beat with a weak outlook can send the stock down.",
+        checklist: ["The price already reflects expectations", "Investors may have expected more than the consensus", "Weak guidance for the next quarter", "A low-quality beat, or a miss elsewhere"]
+      },
+      mastery: [
+        { q: "The consensus is $2.00 a share, the whisper number is $2.20, and the company reports $2.10. How did it do against what investors really expected?", o: [
+          { t: "It fell $0.10 short of the whisper", ok: true, why: "Right. A beat on paper, a miss against real expectations." },
+          { t: "It beat by 5%, so the stock should rise", why: "That's only against the published consensus." },
+          { t: "It was exactly in line", why: "It was above the consensus and below the whisper." } ] },
+        { q: "A company beats earnings by 3% but guides next year below the consensus. The most likely reaction?", o: [
+          { t: "The stock falls: the outlook matters more than the last quarter", ok: true, why: "Right. Value comes from future cash." },
+          { t: "The stock rises: it beat", why: "The weak outlook outweighs a small beat." },
+          { t: "No reaction: guidance doesn't matter", why: "Guidance often matters most." } ] },
+        { q: "Over the five years to November 2026, how did S&P 500 stocks typically move around their reports?", o: [
+          { t: "Beats gained about 0.9%; misses lost about 3.1%", ok: true, why: "Right. Misses are punished more than beats are rewarded." },
+          { t: "Beats gained about 3.1%; misses lost about 0.9%", why: "It's the other way round." },
+          { t: "Beats and misses moved by the same amount", why: "Misses are punished more." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"Beat earnings, stock goes up.\"", ok: true, why: "Right. It depends on expectations and the outlook." },
+          { t: "\"The price already reflects the expected result.\"", why: "That's true." },
+          { t: "\"Guidance can matter more than the last quarter.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "5.10",
+      title: "Reading analyst ratings and price targets",
+      needs: ["5.7", "5.8"],
+      hook: {
+        q: "A restaurant critic gives a five-star review, then you learn the critic owns part of the restaurant. How should you treat the review?",
+        o: ["With care: check the reasoning yourself, because the critic gains if you believe it", "Trust it fully: critics are experts", "Ignore it: every review is fake"],
+        ans: 0,
+        reveal: "Stock analysts can face similar pulls. Their ratings and targets are useful inputs, but read them knowing the incentives, and check the reasoning."
+      },
+      cards: [
+        {
+          title: "Ratings and price targets",
+          body: "Sell-side analysts at banks and brokers publish research on companies: a rating, usually Buy, Hold or Sell (sometimes Outperform, Neutral or Underperform), and a 12-month price target, usually a multiple times forecast earnings (lesson 5.7) or a DCF (lesson 5.6). U.S. rules require a target to have a reasonable basis, with its valuation method and risks explained. Ratings lean heavily to Buy: in September 2026, about 60% of ratings on S&P 500 stocks were Buy, 35% Hold and only about 5% Sell.",
+          scenario: "A note says: \"Buy, price target $60 (20 times our 2027 earnings estimate of $3.00); the stock is at $50.\" That's 20% upside ($60 ÷ $50 − 1). The two inputs to check: will earnings really reach $3.00, and does the stock deserve 20 times?",
+          source: "FactSet, Earnings Insight, September 2026 (59.9% Buy, 35.5% Hold, 4.7% Sell on S&P 500 stocks); FINRA Rule 2241(c)(1)(B)"
+        },
+        {
+          title: "Why read them critically",
+          body: "Conflicts are built in. The same banks earn fees advising and raising money for the companies they cover, and companies give more access to friendly analysts. In 2003, ten big firms paid about $1.4 billion to settle charges over research tilted to win banking business. Rules now bar paying analysts for specific banking deals, require analysts to certify the views are their own, and require reports to disclose the firm's mix of ratings and its banking ties. With so few Sells, a Hold is often read as a polite warning, and downgrades have tended to move prices more than upgrades.",
+          scenario: "Two notes on the same $50 stock: Bank A says Buy, target $65, and helped the company sell bonds last year; Bank B says Hold, target $48. Read both disclosures, compare their earnings forecasts and multiples, and decide which assumptions you believe.",
+          source: "SEC press release 2003-54 (Global Research Analyst Settlement); FINRA Rule 2241; SEC Regulation AC (analyst certification)"
+        }
+      ],
+      practice: [
+        { q: "A stock trades at $40 and an analyst's target is $50. What upside does the target imply?", o: [
+          { t: "25%", ok: true, why: "Right. $50 ÷ $40 − 1 = 25%." },
+          { t: "20%", why: "Divide by today's price, $40, not by the target." },
+          { t: "10%", why: "$10 is the dollar gap; as a percentage of $40 it's 25%." } ] },
+        { q: "About what share of analyst ratings on S&P 500 stocks were Sell in September 2026?", o: [
+          { t: "About 5%", ok: true, why: "Right. About 60% Buy, 35% Hold, 5% Sell." },
+          { t: "About a third", why: "Ratings aren't split evenly." },
+          { t: "About 60%", why: "That's the share of Buys." } ] },
+        { q: "Why check who wrote a Buy rating?", o: [
+          { t: "The analyst's firm may earn fees from the company it rates", ok: true, why: "Right. Read the disclosures." },
+          { t: "Analysts aren't allowed to say Buy", why: "They can, and most ratings are Buys." },
+          { t: "Ratings are chosen at random", why: "They're opinions with incentives." } ] }
+      ],
+      explain: {
+        prompt: "Explain why you should read an analyst's Buy rating and price target critically.",
+        model: "Ratings lean heavily toward Buy, partly because of conflicts: the analyst's firm may earn banking fees from the company, and companies give more access to friendly analysts. A price target is only the analyst's assumptions, a forecast of earnings times a chosen multiple, so check whether you believe those inputs and read the disclosures. And the price may already reflect the good news, so a Buy isn't automatically a reason to buy.",
+        checklist: ["Ratings lean heavily toward Buy", "Conflicts: banking fees or access", "A target rests on assumptions you should check", "Read the reasoning and disclosures, not just the label"]
+      },
+      mastery: [
+        { q: "An analyst values a stock at 18 times forecast earnings of $2.50 a share. What's the price target?", o: [
+          { t: "$45", ok: true, why: "Right. 18 × $2.50 = $45." },
+          { t: "$7.20", why: "Multiply, don't divide." },
+          { t: "$20.50", why: "Multiply the multiple by earnings." } ] },
+        { q: "Which rule applies to U.S. research analysts?", o: [
+          { t: "Their pay can't be tied to specific investment-banking deals", ok: true, why: "Right. FINRA Rule 2241." },
+          { t: "They must rate a third of stocks Sell", why: "No quota exists." },
+          { t: "They may not publish price targets", why: "They may, with a basis and risks explained." } ] },
+        { q: "A stock trades at $80. The analyst's target is $72 and the rating is Hold. What does the target imply?", o: [
+          { t: "About 10% downside", ok: true, why: "Right. $72 ÷ $80 − 1 = −10%." },
+          { t: "About 10% upside", why: "The target is below the price." },
+          { t: "About 11% downside", why: "Divide by today's price, $80." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"An analyst's Buy means I should buy.\"", ok: true, why: "Right. Check the assumptions, the conflicts and what's priced in." },
+          { t: "\"A price target rests on forecasts and a chosen multiple.\"", why: "That's true." },
+          { t: "\"An analyst's firm may earn fees from the company it covers.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "5.11",
+      title: "When famous stock signals stop working",
+      needs: ["5.8"],
+      hook: {
+        q: "A trading \"cheat code\" beat the market for decades. Then it was published in a famous study. What usually happens next?",
+        o: ["It keeps working just as well forever", "It works less well: investors pile in and trade the edge away", "It starts losing money every single year"],
+        ans: 1,
+        reveal: "A study of 97 published signals found their returns fell by more than half after publication. Once everyone uses a cheat code, prices adjust."
+      },
+      cards: [
+        {
+          title: "Why signals fade",
+          body: "Researchers have found patterns that once predicted returns: cheap stocks (value), recent winners (momentum), stocks just added to the S&P 500, and stocks that kept drifting after an earnings surprise. A study of 97 of them found returns 26% lower outside the years first studied, a sign some were partly luck in the data, and 58% lower after publication, as investors traded on them. Another found 64% of 447 published patterns weren't statistically significant once tiny, hard-to-trade stocks were handled properly.",
+          scenario: "Index inclusion: in the 1990s, a stock added to the S&P 500 jumped about 7.4% on the news. Additions became predictable, traders bought ahead, and the pop shrank to under 1%.",
+          source: "McLean & Pontiff, Journal of Finance, 2016; Hou, Xue & Zhang, NBER working paper 23394; Greenwood & Sammon, Journal of Finance, 2025"
+        },
+        {
+          title: "Droughts and crashes",
+          body: "Even signals that still work can fail for long stretches. Among large U.S. stocks, the value premium fell from about 0.36% a month in 1963–1991 to about 0.05% in 1991–2019. Momentum can crash when beaten-down stocks rebound sharply after a panic, as in spring 2009. Post-earnings drift had largely vanished outside the smallest stocks by about 2006: prices now react on the day. So treat a signal as a historical tendency with costs, crowding and crashes, not free money.",
+          scenario: "A video promises: \"Buy every stock with a low P/E and you'll beat the market.\" Ask three questions. Is it cheap for a reason, a value trap (lesson 5.7)? Did the signal fade once it became famous? How badly did it do in its worst years?",
+          source: "Fama & French, Review of Asset Pricing Studies, 2021; Daniel & Moskowitz, momentum crashes (NBER working paper 20439); Martineau, 2022"
+        }
+      ],
+      practice: [
+        { q: "What does momentum mean as a stock signal?", o: [
+          { t: "Recent winners tend to keep winning for a while", ok: true, why: "Right. Trends persist, then reverse." },
+          { t: "Cheap stocks beat expensive ones", why: "That's value." },
+          { t: "Stocks always return to their average price", why: "That's not momentum." } ] },
+        { q: "After a signal is published, its returns typically…", o: [
+          { t: "Fall, as investors trade on it", ok: true, why: "Right. About 58% lower in one large study." },
+          { t: "Rise, because more people know about it", why: "Crowding shrinks the edge." },
+          { t: "Stay exactly the same", why: "They usually shrink." } ] },
+        { q: "When does momentum tend to crash?", o: [
+          { t: "When beaten-down stocks rebound sharply after a panic", ok: true, why: "Right. As in spring 2009." },
+          { t: "In calm, steady markets", why: "Crashes come in sharp reversals." },
+          { t: "Never: it's risk-free", why: "No signal is risk-free." } ] }
+      ],
+      explain: {
+        prompt: "Explain why a famous stock-picking signal can stop working or let you down.",
+        model: "Some signals were partly luck in the data to begin with. Once a pattern is published, investors trade on it and the edge shrinks, as with the S&P 500 inclusion pop, which fell from about 7% to under 1%. And signals that still work can go through long droughts or sudden crashes, like momentum in 2009, so a signal is a historical tendency with risks, not a guarantee.",
+        checklist: ["Some patterns were partly luck in the data", "Once known, investors trade the edge away", "Even working signals have droughts or crashes", "A signal is a tendency, not a guarantee"]
+      },
+      mastery: [
+        { q: "In the 1990s, stocks added to the S&P 500 jumped about 7.4% on the news. By recent years, the jump was…", o: [
+          { t: "Under 1%", ok: true, why: "Right. Additions became predictable." },
+          { t: "About 15%", why: "It shrank." },
+          { t: "Still about 7.4%", why: "It shrank to under 1%." } ] },
+        { q: "A study of 97 published signals found that, after publication, their returns were…", o: [
+          { t: "About 58% lower", ok: true, why: "Right. Investors traded the edge away." },
+          { t: "About 58% higher", why: "Publicity shrinks an edge." },
+          { t: "Unchanged", why: "They fell." } ] },
+        { q: "Why did the S&P 500 inclusion jump shrink?", o: [
+          { t: "Additions became predictable, so traders bought ahead of them", ok: true, why: "Right. The edge was traded away." },
+          { t: "The S&P 500 stopped adding stocks", why: "It still adds stocks." },
+          { t: "Index funds stopped buying added stocks", why: "They still buy." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"This signal beat the market for 50 years, so it always will.\"", ok: true, why: "Right. Signals fade, go through droughts and crash." },
+          { t: "\"Published signals tend to weaken.\"", why: "That's true." },
+          { t: "\"Momentum can crash in sharp rebounds.\"", why: "That's true." } ] }
+      ]
+    },
+
+    {
+      id: "5.12",
+      title: "Pitching a stock in 90 seconds",
+      needs: ["5.9", "5.10", "5.11"],
+      hook: {
+        q: "A friend pitches a stock: \"I love their app and everyone uses it.\" What's missing?",
+        o: ["Nothing: loving the product is enough", "A more confident voice", "What the price already assumes, why now, the risks and what would prove them wrong"],
+        ans: 2,
+        reveal: "A pitch is an argument, not an opinion: where you differ from what's priced in, what will prove it, and how you could be wrong."
+      },
+      cards: [
+        {
+          title: "The six parts of a pitch",
+          body: "A desk pitch runs 60 to 90 seconds and answers six questions. The idea: buy or sell which stock, in one line. Your view versus the consensus: what does the price assume (lesson 5.8), and where do you differ? The catalyst: what dated event, like an earnings report (lesson 5.9), will show the market it's wrong? The valuation: your target and how you got it (lessons 5.6 and 5.7). The risks: what could go against you. And what would prove you wrong: the fact or price at which you'd get out.",
+          scenario: "\"Buy Sunny Cup. The price assumes 3% sales growth; its new stores should deliver 8%. The catalyst is March's investor day, when new-store sales come out. At 20 times my $3 earnings estimate, it's worth $60 versus $48 today. The main risk is coffee costs. If same-store sales growth drops below 2%, I'm wrong and I'd sell.\"",
+          source: "Skill map, branch 5 (pitch structure); FINRA Rule 2241(c)(1)(B): a research price target needs a reasonable basis, its valuation method and its risks"
+        },
+        {
+          title: "What makes a pitch convincing",
+          body: "\"Great company\" isn't a pitch: the market already knows (lesson 5.8). A convincing pitch names a specific disagreement with the consensus, backed by evidence, and a catalyst that will settle it. It shows the valuation so others can check the inputs, and it states the risks and the exit point up front: listeners trust someone who says how they could be wrong. Keep it plain and never promise a result. And check that your edge isn't just a famous signal that everyone already trades (lesson 5.11).",
+          scenario: "A skeptical client asks: \"Why hasn't everyone already bought it?\" A strong answer: \"The consensus is modeling 3% growth from the old stores; the new stores' numbers come out in March.\" A weak answer: \"Because it's a great company.\""
+        }
+      ],
+      practice: [
+        { q: "Which part of a pitch answers \"why now?\"", o: [
+          { t: "The catalyst", ok: true, why: "Right. A dated event that can prove the view." },
+          { t: "The risks", why: "Risks say what could go wrong." },
+          { t: "The company's history", why: "History doesn't say why now." } ] },
+        { q: "Which line states a view versus the consensus?", o: [
+          { t: "\"Analysts expect 3% growth; I expect 8% because of the new stores.\"", ok: true, why: "Right. A specific disagreement, with a reason." },
+          { t: "\"I really like this company.\"", why: "That's an opinion, not a view versus the price." },
+          { t: "\"The stock has gone up a lot this year.\"", why: "That's history, not a view." } ] },
+        { q: "Why say what would prove you wrong?", o: [
+          { t: "It sets an exit point and shows you've thought about risk", ok: true, why: "Right. It builds trust and limits losses." },
+          { t: "It guarantees you won't lose money", why: "Nothing guarantees that." },
+          { t: "Listeners don't care about risk", why: "They care a lot." } ] }
+      ],
+      explain: {
+        prompt: "Explain what a good stock pitch needs, beyond \"it's a great company\".",
+        model: "A good pitch says where you differ from what the price already assumes, backed by evidence, and names a catalyst, a dated event that will show who's right. It gives a valuation, a target and how you got it, so others can check the inputs. And it states the main risks and what would prove you wrong, the point where you'd get out, because \"great company\" alone is already priced in.",
+        checklist: ["Your view versus what's priced in", "A catalyst: why now", "A valuation or target, with its method", "The risks and what would prove you wrong"]
+      },
+      mastery: [
+        { q: "A stock trades at $48. Your target is 20 times your $3 earnings estimate. What upside are you pitching?", o: [
+          { t: "25%", ok: true, why: "Right. 20 × $3 = $60, and $60 ÷ $48 − 1 = 25%." },
+          { t: "20%", why: "Divide by today's price, $48." },
+          { t: "12%", why: "$12 is the dollar gap; as a percentage of $48 it's 25%." } ] },
+        { q: "Which line in a pitch is a catalyst?", o: [
+          { t: "\"The company reports new-store sales on 12 March.\"", ok: true, why: "Right. A dated event." },
+          { t: "\"The CEO is very smart.\"", why: "That's an opinion, not an event." },
+          { t: "\"The stock is down 30% this year.\"", why: "That's history, not a catalyst." } ] },
+        { q: "A pitch says: \"Buy: great brand, everyone loves it, target $100.\" What's most clearly missing?", o: [
+          { t: "How the target was reached, the risks and what's already priced in", ok: true, why: "Right. It's an opinion, not a case." },
+          { t: "Nothing", why: "It has no valuation method, risks or view versus the price." },
+          { t: "A longer history of the company", why: "History isn't the gap." } ] },
+        { q: "Which is the misconception?", o: [
+          { t: "\"A pitch is just my opinion of the company.\"", ok: true, why: "Right. It's a case others can check and test." },
+          { t: "\"A pitch should say what would prove it wrong.\"", why: "That's true." },
+          { t: "\"A target should show its valuation method.\"", why: "That's true." } ] }
+      ]
     }
   ],
 
   // The order the path shows, and the stall game that unlocks after skill 1.4.
-  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8"]
+  pathOrder: ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "1.3", "1.4", "stall", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "5.11", "5.12"]
 };

@@ -1466,5 +1466,125 @@ window.P0_RUBRICS = {
       { say: "Great businesses aren't always bad investments either: compare the business with what its price assumes.",
         patterns: [/\b(great|good) (companies|businesses)\b[^.;]{0,15}\b(are|is) always (bad|poor)\b/i] }
     ]
+  },
+  // Branch 5 completed (D62). Spelling repair turns "profit" into "profits" and "margin" into "margins": write profits?, margins?.
+  "5.9": {
+    min: 2, need: [[0, 1]],
+    concepts: [
+      { label: "The price already reflects expectations", hint: "What does the price already include before the report?",
+        any: [/\bexpectations?\b/i, /\bpriced in\b/i, /\bsurpris\w*\b/i,
+          /\b(price|stock|market|valuation)\b[^.;]{0,40}\b(already|reflects?|reflected|includes?|bakes? in|baked in|assumes?|builds? in|built in|accounts? for)\b/i,
+          /\b(versus|vs\.?|against|relative to|compared (with|to))\s+(what (was|is|investors|people|the market) )?(expect\w*|forecast\w*|hoped|predicted)\b/i,
+          /\balready\b[^.;]{0,30}\b(in the price|priced|expected|baked|reflected|built)\b/i,
+          /\b(beats?|beating)\b[^.;]{0,25}\b(is|are|was|were)\s+(normal|expected|common|usual|routine|the norm)\b/i, /\bmost (companies|firms|stocks)\b[^.;]{0,15}\bbeat\b/i] },
+      { label: "Investors may have expected more than the consensus", hint: "Did investors expect more than the published forecast?",
+        any: [/\bwhisper\w*\b/i,
+          /\b(expect\w*|hop\w*|want\w*|look\w* for|count\w* on|bet\w* on|anticipat\w*)\b[^.;]{0,25}\b(more|higher|better|bigger|stronger)\b/i,
+          /\b(bigger|larger|higher|stronger) (beat|number|figure|result|surprise)\b/i,
+          /\b(more|higher|better) than (the )?(consensus|forecasts?|estimates?|analysts)\b/i,
+          /\b(not|wasn'?t|isn'?t)\b[^.;]{0,10}\b(enough|as (good|big|much|strong) as)\b/i,
+          /\b(fell|falls|came in|was|is|were) (short|below|under)\b[^.;]{0,30}\b(expect\w*|hop\w*|whisper|investors)/i,
+          /\b(smaller|less|lower|weaker|worse)\b[^.;]{0,15}\bthan\b[^.;]{0,25}\b(expect\w*|hop\w*|wanted|whisper|investors|people|the market)\b/i] },
+      { label: "Weak guidance for the next quarter", hint: "What did the company say about the future?",
+        any: [/\bguid\w*\b/i, /\boutlook\b/i,
+          /\b(forecast|future|next (quarter|year)|forward)\b[^.;]{0,30}\b(weak\w*|lower\w*|cut|disappoint\w*|below|worse|down|soft\w*)\b/i,
+          /\b(weak\w*|lower\w*|cut\w*|disappointing|soft\w*)\b[^.;]{0,15}\b(forecast|outlook|forward|future|next (quarter|year))\b/i] },
+      { label: "A low-quality beat, or a miss elsewhere", hint: "Was the beat from the business itself, and did anything else miss?",
+        any: [/\b(low[- ]quality|one[- ]off|one[- ]time|quality of (the )?(beat|earnings))\b/i, /\btax\w*\b/i, /\bbuy ?backs?\b/i,
+          /\b(revenue|sales|margins?|same[- ]store|cash flow|kpis?|key (measure|metric)s?)\b[^.;]{0,30}\b(miss\w*|fell|falls|shr[iu]nk\w*|weak\w*|declin\w*|disappoint\w*|below|lower|down|squeez\w*)\b/i,
+          /\b(miss\w*|shr[iu]nk\w*|squeez\w*)\b[^.;]{0,20}\b(revenue|sales|margins?)\b/i, /\b(run[- ]?up|rallied|already (rose|gone up|risen|jumped|climbed))\b/i] }
+    ],
+    wrong: [
+      { say: "A beat doesn't guarantee a rise: the price moves on the surprise against expectations and on the outlook.",
+        patterns: [/\b(beat\w*)\b(?:(?!not\b|n't|\bno\b|never|doesn|isn)[^.;]){0,25}\b(always|guarantees?|automatically)\b(?:(?!not\b|n't)[^.;]){0,15}\b(rise|rises|go(es)? up|gain\w*|jump\w*|higher|up)\b/i] },
+      { say: "Investors don't dislike good news; a stock falls when the news is less good than expected.",
+        patterns: [/\b(investors|people|traders|markets?)\s+(dislike|hate|don'?t like|punish)\s+(all )?good news\b/i] }
+    ]
+  },
+  "5.10": {
+    min: 2, need: [[1, 2]],
+    concepts: [
+      { label: "Ratings lean heavily toward Buy", hint: "How are Buy, Hold and Sell ratings split?",
+        any: [/\b(most|majority|mostly|lean\w*|skew\w*|tilt\w*|bias\w*)\b[^.;]{0,30}\b(buys?|buy ratings|positive|bullish|optimis\w*)\b/i,
+          /\b(few|rare(ly)?|hardly|almost never|seldom|only about 5 ?%)\b[^.;]{0,20}\b(sells?|sell ratings|negative)\b/i,
+          /\bbuys?\b[^.;]{0,20}\b(common|normal|default|everywhere|typical|the norm)\b/i, /\boptimis\w*\b/i,
+          /\bholds?\b[^.;]{0,30}\b(warning|means sell|polite)\b/i] },
+      { label: "Conflicts: banking fees or access", hint: "What might the analyst's firm gain?",
+        any: [/\bconflict\w*\b/i, /\b(investment[- ]bank\w*|banking (fees|business|deals?|ties|relationships?|work)|underwrit\w*)\b/i, /\bfees?\b/i,
+          /\b(access|relationships?)\b[^.;]{0,40}\b(compan\w*|management|ceo|executives)\b/i, /\b(incentives?|biased|bias)\b/i,
+          /\b(paid|earn\w*|make\w* money|profits?)\b[^.;]{0,40}\b(from|by|off) (the )?(compan\w*|firms?|clients?|deals?)\b/i,
+          /\bnot (independent|neutral|impartial|objective|unbiased)\b/i, /\b(owns?|stake)\b[^.;]{0,25}\b(restaurant|company|business|stock)\b/i] },
+      { label: "A target rests on assumptions you should check", hint: "What is a price target built from?",
+        any: [/\bassum\w*\b/i, /\b(forecasts?|estimates?|guess\w*|opinions?|predictions?)\b/i,
+          /\b(multiples?|p\s*\/\s*e|times (forecast |future |expected )?earnings|dcf)\b/i,
+          /\bnot (a )?(promise|guarantee|fact|certain\w*|sure thing)\b/i, /\b(just|only)\b[^.;]{0,15}\b(an? )?(opinion|guess|estimate|view)\b/i] },
+      { label: "Read the reasoning and disclosures, not just the label", hint: "What should you look at beyond the word Buy?",
+        any: [/\bdisclos\w*\b/i, /\b(reasoning|logic|method|inputs?|evidence|the (math|maths|numbers))\b/i,
+          /\b(check|verify|question|read|look at|test|compare)\b[^.;]{0,30}\b(yourself|reasoning|inputs?|numbers|reports?|why|logic|method|assumptions?|forecasts?)\b/i,
+          /\bnot (just|only)\b[^.;]{0,20}\b(the )?(label|rating|headline|word)\b/i,
+          /\bpriced in\b/i, /\b(price|stock)\b[^.;]{0,30}\b(already (reflects?|includes?|has)|priced in)\b/i] }
+    ],
+    wrong: [
+      { say: "An analyst's Buy isn't an instruction: check the assumptions, the conflicts and what's already priced in.",
+        patterns: [/\b(analysts?|buy ratings?|a buy)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,25}\b(always|guarantees?|means you should)\b(?:(?!not\b|n't)[^.;]){0,15}\b(right|correct|buy|rise|go up|trust\w*)\b/i] },
+      { say: "Analysts aren't neutral by default: their firms can have conflicts.",
+        patterns: [/\banalysts?\s+(are|is)\s+(always\s+)?(completely\s+)?(neutral|unbiased|independent|objective)\b/i] }
+    ]
+  },
+  "5.11": {
+    min: 2, need: [[1, 2]],
+    concepts: [
+      { label: "Some patterns were partly luck in the data", hint: "Were all of these patterns real to begin with?",
+        any: [/\bluck\w*\b/i, /\bdata[- ]?(min\w*|snoop\w*|dredg\w*)\b/i, /\b(chance|coincidence|flukes?|random\w*|noise|overfit\w*|cherry[- ]pick\w*)\b/i,
+          /\bnever (really )?(real|worked|existed)\b/i, /\b(not|wasn'?t|weren'?t|isn'?t)\b[^.;]{0,15}\b(real|significant|robust)\b/i,
+          /\b(tiny|small|micro[- ]?caps?|hard[- ]to[- ]trade)\b[^.;]{0,20}\bstocks?\b/i] },
+      { label: "Once known, investors trade the edge away", hint: "What happens when everyone learns about a signal?",
+        any: [/\b(publish\w*|known|famous|popular|public|discovered|word gets out|found out)\b[^.;]{0,60}\b(trade\w*|buy\w*|pile\w*|crowd\w*|arbitrag\w*|cop(y|ies|ied)|exploit\w*|use\w*|using|jump\w* in|shr[iu]nk\w*|disappear\w*|fade\w*|vanish\w*|gone|away|less|weaker|smaller)\b/i,
+          /\b(crowd\w*|arbitrag\w*|traded away|competed away|priced in)\b/i,
+          /\b(everyone|everybody|investors|traders|people|funds)\b[^.;]{0,20}\b(use|uses|using|trade|trades|trading|pile into|piles? in|cop(y|ies)|jump on|exploit\w*|buy ahead|bought ahead|front[- ]?run\w*)\b/i,
+          /\bpredictable\b/i, /\b(buy\w*|bought) (in )?ahead\b/i] },
+      { label: "Even working signals have droughts or crashes", hint: "Can a signal that still works let you down for a while?",
+        any: [/\b(crash\w*|drought\w*|drawdowns?|slump\w*|dry spells?)\b/i,
+          /\b(long|years?|decades?|stretch\w*|periods?|spells?)\b[^.;]{0,25}\b(underperform\w*|lag\w*|lose|losing|lost|fail\w*|don'?t work|didn'?t work)\b/i,
+          /\b(fail\w*|lose|loses|losing|backfire\w*)\b[^.;]{0,25}\b(badly|sharply|suddenly|for years|at times|sometimes)\b/i,
+          /\b2009\b/, /\b(rebound\w*|reversal\w*|revers\w*)\b/i, /\bworst (years|times|periods?)\b/i,
+          /\b(underperform\w*|lag\w*|lose|loses|losing|lost|fail\w*|struggl\w*|trail\w*)\b[^.;]{0,20}\b(for|over) (a |many |several |long )?(decades?|years|stretch\w*|periods?|time|while)\b/i] },
+      { label: "A signal is a tendency, not a guarantee", hint: "How should you treat a signal's track record?",
+        any: [/\btendenc\w*\b/i, /\bnot (a )?(guarantee\w*|promise\w*|sure thing|certain\w*|free money|law|rule)\b/i, /\bno (guarantee|sure thing|free (money|lunch))\b/i,
+          /\b(historical|history|past)\b[^.;]{0,30}\b(patterns?|tendenc\w*|not (the )?future|doesn'?t (guarantee|mean|promise))\b/i,
+          /\bpast (performance|results|returns)\b/i, /\b(costs?|risks?)\b[^.;]{0,20}\b(crowding|crash\w*|too)\b/i] }
+    ],
+    wrong: [
+      { say: "Publicity usually weakens a signal: investors trade the edge away.",
+        patterns: [/\b(publish\w*|published|known|famous|publicity)\b[^.;]{0,30}\b(makes? it|work\w*)\s+(even )?(better|stronger|more)\b/i] },
+      { say: "Every signal can fail: they go through droughts and crashes.",
+        patterns: [/\b(signals?|factors?|strateg\w*|patterns?)\s+(never|can'?t|cannot)\s+(fail|crash|stop working)\b/i] }
+    ]
+  },
+  "5.12": {
+    min: 3, need: [[0]],
+    concepts: [
+      { label: "Your view versus what's priced in", hint: "Where do you differ from what the price already assumes?",
+        any: [/\b(consensus|priced in|variant|mispric\w*|expectations?)\b/i, /\bedge\b/i, /\b(differ\w*|disagree\w*)\b/i,
+          /\bprice\b[^.;]{0,20}\b(already )?(assumes?|implies|reflects?|bakes? in)\b/i,
+          /\bwhat (the )?(market|price|street|everyone|others|analysts) (thinks?|expects?|assumes?|is missing|misses|believes?|already)\b/i,
+          /\b(market|street|everyone|others)\b[^.;]{0,20}\b(is |are )?(wrong|missing|miss\w*|underestimat\w*|overlook\w*)\b/i,
+          /\balready (knows?|priced|in the price|reflected)\b/i] },
+      { label: "A catalyst: why now", hint: "What dated event will show who's right?",
+        any: [/\bcatalysts?\b/i, /\bwhy now\b/i, /\b(dated|upcoming|specific|next|coming) (event|report|earnings|date|announcement|results)\b/i,
+          /\b(event|trigger|date)\b[^.;]{0,40}\b(prove\w*|show\w*|reveal\w*|settle\w*|force\w*|move\w*|change\w*)\b/i] },
+      { label: "A valuation or target, with its method", hint: "What's it worth, and how did you get there?",
+        any: [/\bvalu\w*\b/i, /\b(price )?targets?\b/i, /\bfair value\b/i, /\bworth\b/i, /\b(multiples?|p\s*\/\s*e|dcf|times earnings|comps|upside)\b/i] },
+      { label: "The risks and what would prove you wrong", hint: "How could you be wrong, and when would you get out?",
+        any: [/\brisks?\b/i, /\b(prove\w*|proven|shows?)\s+(you'?r?e?|me|it|the (thesis|pitch|idea|view))?\s*(are |is |was )?wrong\b/i,
+          /\b(wrong|exit|stop[- ]?loss|get out|sell|cut)\b[^.;]{0,30}\b(if|when|point|price|level)\b/i,
+          /\b(what could go wrong|downside|bear case|go against)\b/i] }
+    ],
+    wrong: [
+      { say: "A pitch isn't just an opinion of the company: it's a case others can check against what's priced in.",
+        patterns: [/\b(pitch|it)\b(?:(?!not\b|n't|\bno\b|never)[^.;]){0,15}\b(is|=)\s+(just|only|simply)\s+(an? |my |your )?(opinion|feeling|what you (like|think))\b/i] },
+      { say: "Liking the company or product isn't enough: the market already knows it's good.",
+        patterns: [/\b(great|good|popular) (company|product|app|brand)\b(?:(?!not\b|n't|\bno\b|never|isn|aren)[^.;]){0,15}\b(is enough|is all you need|is all it takes|says it all)\b/i] }
+    ]
   }
 };

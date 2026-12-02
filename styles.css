@@ -78,6 +78,8 @@
   --u10-press: #9d174d;
   --u11: #0891b2;
   --u11-press: #155e75;
+  --u12: #4f46e5;
+  --u12-press: #3730a3;
   /* Type */
   --font-display: "Fredoka", ui-rounded, "Segoe UI", system-ui, sans-serif;
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -210,6 +212,7 @@ main.sheet > .dock { order: 2; margin-top: auto; }
 .u9 .unit-banner { background: linear-gradient(120deg, var(--u9), #0e7490); }
 .u10 .unit-banner { background: linear-gradient(120deg, var(--u10), #7c3aed); }
 .u11 .unit-banner { background: linear-gradient(120deg, var(--u11), #2563eb); }
+.u12 .unit-banner { background: linear-gradient(120deg, var(--u12), #db2777); }
 .trail { list-style: none; padding: 14px 0 0; margin: 0; display: flex; flex-direction: column; align-items: center; }
 .stop { position: relative; display: flex; flex-direction: column; align-items: center; margin: 14px 0 6px; transform: translateX(var(--x, 0)); }
 .stop.current { margin-top: 46px; }
@@ -225,6 +228,7 @@ main.sheet > .dock { order: 2; margin-top: auto; }
 .u9 .stop.open .stop-btn { background: var(--u9); box-shadow: 0 7px 0 var(--u9-press); }
 .u10 .stop.open .stop-btn { background: var(--u10); box-shadow: 0 7px 0 var(--u10-press); }
 .u11 .stop.open .stop-btn { background: var(--u11); box-shadow: 0 7px 0 var(--u11-press); }
+.u12 .stop.open .stop-btn { background: var(--u12); box-shadow: 0 7px 0 var(--u12-press); }
 .stop.mastered .stop-btn { background: var(--gold); box-shadow: 0 7px 0 var(--gold-press); }
 .stop.locked .stop-btn { background: var(--night-3); box-shadow: 0 7px 0 var(--night-2); cursor: not-allowed; }
 .stop.locked .art-img { filter: grayscale(1); opacity: 0.55; }
