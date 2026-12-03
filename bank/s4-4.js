@@ -31,20 +31,20 @@
       ["The stronger the five forces, the more profit an industry tends to lose.", true, "Profit leaks to rivals, newcomers, customers and suppliers."],
       ["Strong forces make an industry more profitable.", false, "They drain profit."]]),
     mc("4.4-05", 1, [
-      { q: "Students switch pizza shops to save a dollar. Which force is strong?", a: ["The bargaining power of buyers", "Customers can easily go elsewhere."],
-        d: [["The bargaining power of suppliers", "This is about customers."], ["The threat of new entrants", "This is about existing customers switching."]] }]),
+      { q: "Supermarket chains buy most of a small dairy's milk and can easily switch to another dairy. Which force is strong against the dairy?", a: ["The bargaining power of buyers", "Big customers that can switch can push prices down."],
+        d: [["The bargaining power of suppliers", "The supermarkets are the dairy's customers, not its suppliers."], ["The threat of substitutes", "This is about powerful customers, not other products."]] }]),
     tf("4.4-06", 1, [
       ["Barriers to entry, like patents or high start-up costs, lower the threat of new entrants.", true, "They keep newcomers out."],
       ["Barriers to entry raise the threat of new entrants.", false, "They lower it."]]),
     mc("4.4-07", 1, [
-      { q: "Which is the misconception?", a: ["\"Growth is what makes an industry profitable.\"", "Structure does."],
-        d: [["\"Easy entry tends to compete profits away.\"", "That's true."], ["\"Powerful suppliers can squeeze margins.\"", "That's true."]] }]),
+      { q: "A friend expects big profits from a fast-growing new snack category that any food company can enter cheaply. What's the problem?", a: ["Growth doesn't make an industry profitable; easy entry invites rivals that compete profits away", "Industry structure decides profits."],
+        d: [["None: fast growth guarantees profits", "Growth with easy entry attracts competition."], ["Snack makers have no suppliers", "Suppliers aren't the issue here; easy entry is."]] }]),
     tf("4.4-08", 1, [
       ["A fast-growing industry can still be unprofitable if its forces are strong.", true, "Ride-hailing for years."],
       ["Every fast-growing industry is profitable.", false, "Structure matters more."]]),
     mc("4.4-09", 1, [
-      { q: "A carmaker can buy a key part from only one supplier. Which force is strong for the carmaker?", a: ["The bargaining power of suppliers", "The supplier can name its price."],
-        d: [["The bargaining power of buyers", "The carmaker is the buyer here, and weak."], ["Rivalry", "This is about the supplier."]] }]),
+      { q: "Phone makers all depend on a single company for a special chip. During a shortage it raises prices sharply, and they pay. Which force is strong here?", a: ["The bargaining power of suppliers", "A sole supplier can name its price."],
+        d: [["The bargaining power of buyers", "The phone makers are the buyers here, and they're weak."], ["The threat of new entrants", "This is about an existing supplier's power."]] }]),
     tf("4.4-10", 1, [
       ["Customers with many alternatives have strong bargaining power.", true, "They can walk away."],
       ["Customers with many alternatives have weak bargaining power.", false, "Alternatives give them power."]]),

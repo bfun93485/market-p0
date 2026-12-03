@@ -15,14 +15,14 @@
         d: [[R.big(cap * 10), "That's ten times too big. Check the zeros: " + R.money(p, 0) + " × " + n + " million."], [R.big(cap / 10), "That's ten times too small. Check the zeros."], [R.money(p, 0), "That's the price of one share, not the whole company."]] };
     }),
     mc("0.2-03", 1, [
-      { q: "Which number tells you how big a company is in the stock market?", a: ["Its market cap", "Market cap values all the shares together, so it shows size."],
-        d: [["Its share price alone", "Price per share depends on how many slices the company is cut into."], ["How many shareholders it has", "Lots of small shareholders doesn't mean a big company."]] }]),
+      { q: "A news story says a company is \"worth $3 billion on the stock market.\" Which number is the reporter quoting?", a: ["Its market cap: share price × number of shares", "That's the market's value of the whole company."],
+        d: [["Its share price", "A share price is the value of one slice, not the whole company."], ["Its yearly sales", "Sales are revenue, a different number from what the market says the company is worth."]] }]),
     tf("0.2-04", 1, [
       ["Cutting a company into more shares makes the business smaller.", false, "Same pizza, more slices: each slice is smaller, but the pizza isn't."],
       ["A company with more shares has a lower price per share, not a smaller business.", true, "More slices of the same pizza means each slice is worth less."]]),
     mc("0.2-05", 1, [
-      { q: "Stock A trades at $5; stock B trades at $500. Which company is bigger?", a: ["You can't tell without the number of shares", "Size = price × shares. Price alone doesn't settle it."],
-        d: [["Company B, because its price is higher", "A high price can come with few shares. You need both numbers."], ["Company A, because its stock is cheaper", "A low price can come with many shares, or few. You need both numbers."]] }]),
+      { q: "Your friend picks a $900 stock over a $9 stock \"because it's the bigger company.\" What's missing from that reasoning?", a: ["The number of shares: size is price × shares", "A $9 stock with billions of shares can be far bigger than a $900 stock with few."],
+        d: [["Nothing: a higher price means a bigger company", "Price is per slice; a company can be cut into a few big slices or many small ones."], ["The company's age", "Age doesn't set size in the market; price × shares does."]] }]),
     tf("0.2-06", 1, [
       ["A $500 stock is always more expensive than a $50 stock.", false, "Whether a stock is cheap or expensive depends on what the business earns (later lessons), not on the price of one slice."],
       ["A share's price alone can't tell you whether the stock is cheap.", true, "You'd need to compare the price with what the business earns, which comes later in the path."]]),

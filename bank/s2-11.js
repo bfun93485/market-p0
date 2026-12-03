@@ -32,8 +32,8 @@
       { q: "A student's \"adjusted GPA\" leaves out their two hardest classes. What's the lesson for company numbers?", a: ["Always look at what was left out and at the official number too", "Adjustments can flatter."],
         d: [["Adjusted numbers are always more accurate", "They can hide real weaknesses."], ["Official numbers don't matter", "They're the starting point."]] }]),
     mc("2.11-06", 1, [
-      { q: "Which is a non-GAAP measure?", a: ["Adjusted EBITDA", "It isn't defined by the accounting rules."],
-        d: [["Net income", "That's a GAAP measure."], ["Revenue as reported", "That's GAAP."]] }]),
+      { q: "An earnings release headlines \"adjusted EPS of $1.40\" and, further down, \"EPS of $0.95.\" Which number is non-GAAP?", a: ["The $1.40 adjusted EPS", "Adjusted numbers aren't defined by the accounting rules; the $0.95 is GAAP EPS."],
+        d: [["The $0.95 EPS", "That's the GAAP number the adjusted one must be reconciled to."], ["Both are GAAP", "Adjusted figures are company-defined, so they're non-GAAP."]] }]),
     tf("2.11-07", 1, [
       ["When a company shows a non-GAAP number in an earnings release, it must also show the closest GAAP number.", true, "With equal or greater prominence, and reconciled."],
       ["Companies can show adjusted numbers with no GAAP number anywhere.", false, "The GAAP number and a reconciliation are required."]]),
@@ -41,8 +41,8 @@
       { q: "What's a reconciliation?", a: ["A line-by-line bridge from the GAAP number to the adjusted number", "It shows exactly what was left out."],
         d: [["An apology for a mistake", "It's a bridge between two numbers."], ["A type of bank account", "It's a disclosure."]] }]),
     mc("2.11-09", 1, [
-      { q: "Which is the misconception?", a: ["\"Adjusted earnings are the real earnings.\"", "They leave out real costs."],
-        d: [["\"Non-GAAP numbers must be reconciled to GAAP.\"", "That's true."], ["\"Stock-based pay is a real cost.\"", "That's true."]] }]),
+      { q: "A company's adjusted profit leaves out $300 million of stock-based pay and a \"one-time\" charge it has taken four years running. A friend says the adjusted number is the true profit. What's the problem?", a: ["Those left-out costs are real and recurring, so adjusted profit flatters the business", "Compare it with GAAP and check what was removed."],
+        d: [["None: adjusted numbers remove only noise", "Stock pay and repeated \"one-time\" charges are real costs."], ["Adjusted numbers are audited, so they're the true figure", "Non-GAAP numbers are company-defined; the audit covers the GAAP statements."]] }]),
     tf("2.11-10", 1, [
       ["Stock-based pay is a real cost to owners, even though it isn't paid in cash.", true, "New shares dilute existing owners."],
       ["Stock-based pay costs nothing because no cash leaves.", false, "Owners pay through dilution."]]),

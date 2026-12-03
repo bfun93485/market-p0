@@ -27,14 +27,14 @@
       ["Interest coverage of about 1× means operating profit only just covers the interest.", true, "No cushion at all."],
       ["Interest coverage of 1× means a big safety cushion.", false, "It means almost none."]]),
     mc("3.6-05", 1, [
-      { q: "How can debt help a company's owners?", a: ["If the business earns more on borrowed money than the interest costs, the owners keep the difference", "That's leverage working for them."],
-        d: [["Borrowed money never has to be repaid", "It does."], ["Debt lowers the company's risk", "It raises it."]] }]),
+      { q: "A business earns 12% a year on new stores and can borrow at 5% to build more. If the stores do as planned, what happens for the owners?", a: ["They keep the 7-point gap on the borrowed money, so their return rises", "That's leverage working for them, as long as returns beat the interest cost."],
+        d: [["Nothing: borrowed money can't raise the owners' return", "Earning more than the interest cost lifts the owners' return."], ["Their risk falls", "Debt raises risk: the interest is due even in a bad year."]] }]),
     tf("3.6-06", 1, [
       ["Interest usually reduces a company's tax bill, which makes debt cheaper.", true, "Interest is generally tax-deductible."],
       ["Interest can never reduce a company's tax bill.", false, "It usually does."]]),
     mc("3.6-07", 1, [
-      { q: "Jo earns $150,000 and Sam earns $40,000. Each pays $24,000 a year on a mortgage. Whose debt is riskier?", a: ["Sam's: 60% of income", "Payments are a far bigger share of what Sam earns."],
-        d: [["Jo's", "Jo's payments are only 16% of income."], ["They're equal: same payments", "What matters is the payments next to income."]] }]),
+      { q: "Two families each pay $30,000 a year on a mortgage. One earns $200,000; the other earns $50,000. Whose debt is riskier?", a: ["The $50,000 family's: payments take 60% of income", "What matters is payments next to income: 60% versus 15%."],
+        d: [["The $200,000 family's, because they likely borrowed more", "Both pay the same; the lower income makes it riskier."], ["Neither: the payments are the same", "The same payments weigh far more on a smaller income."]] }]),
     tf("3.6-08", 1, [
       ["Debt amplifies both gains and losses for owners.", true, "Interest stays fixed while profits move."],
       ["Debt only amplifies gains.", false, "It amplifies losses too."]]),
@@ -45,14 +45,14 @@
       ["Some sources work out debt-to-equity using total liabilities instead of debt, so check the definition.", true, "The SEC's beginners' guide uses total liabilities."],
       ["Every source works out debt-to-equity the same way.", false, "Definitions vary."]]),
     mc("3.6-11", 1, [
-      { q: "Which is the misconception?", a: ["\"All debt is bad.\"", "Debt can lift returns; the risk is in how much and how safely."],
-        d: [["\"Debt amplifies gains and losses.\"", "That's true."], ["\"Interest coverage shows how easily interest is paid.\"", "That's true."]] }]),
+      { q: "A friend refuses to own any company with debt: \"Debt is always bad.\" What's the better view?", a: ["Debt can raise returns; the risk depends on how much there is and how steady the profits are", "A utility with modest debt can be safer than a debt-free start-up."],
+        d: [["They're right: debt always hurts owners", "Debt can lift owners' returns when the business earns more than the interest."], ["Debt doesn't matter at all", "Too much debt can sink a company in a bad year."]] }]),
     tf("3.6-12", 1, [
       ["Loan agreements often include covenants that limit a borrower's debt or require minimum coverage.", true, "Breaking them can let lenders demand changes."],
       ["Lenders can never attach conditions to a loan.", false, "Covenants are common."]]),
     mc("3.6-13", 1, [
-      { q: "Which company can most safely carry a lot of debt?", a: ["A utility with steady, predictable profits", "Steady profits make interest reliable to pay."],
-        d: [["A start-up with no profits yet", "No profit to pay interest from."], ["A company whose profits swing wildly", "A bad year could leave it unable to pay."]] }]),
+      { q: "Which company would a lender worry about most if it took on heavy debt?", a: ["A company whose profits swing wildly from year to year", "A bad year could leave it unable to pay the interest."],
+        d: [["A water utility with steady profits", "Steady profits make interest reliable to pay."], ["A grocery chain with stable sales", "Stable sales make payments more predictable."]] }]),
     gen("3.6-14", 1, function (R) {
       var e = R.int(5, 50) * 10000, mult = R.pick([0.5, 1, 1.5, 2, 3, 4]), cash = R.int(1, 10) * 5000, debt = e * mult + cash, right = k(mult) + "×";
       return { q: "Debt " + m(R, debt) + ", cash " + m(R, cash) + ", EBITDA " + m(R, e) + ". What's net debt ÷ EBITDA?",

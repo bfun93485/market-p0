@@ -44,8 +44,8 @@
       ["ROE isn't meaningful when a company's equity is negative.", true, "Dividing by a negative number gives nonsense."],
       ["Negative equity makes ROE extremely high and meaningful.", false, "It makes ROE meaningless."]]),
     mc("3.5-11", 1, [
-      { q: "Which is the misconception?", a: ["\"The company with the most profit in dollars is the best business.\"", "Compare profit with the money it took."],
-        d: [["\"Borrowing can flatter ROE.\"", "That's true."], ["\"ROIC counts the lenders' money too.\"", "That's true."]] }]),
+      { q: "Company A earns $50 million on $1 billion of capital. Company B earns $20 million on $100 million. A friend says A is the better business because it earns more. What's the flaw?", a: ["Ignoring the capital: B earns 20% on its money, A only 5%", "Return on capital compares profit with the money it took."],
+        d: [["There's no flaw: bigger profit means a better business", "A needed ten times the money to earn 2.5 times the profit."], ["B is better only because it's smaller", "Size isn't the reason; its return on capital is."]] }]),
     tf("3.5-12", 1, [
       ["ROIC counts debt as well as equity in the money invested.", true, "Debt + equity − cash."],
       ["ROIC ignores the company's debt.", false, "It includes the debt."]]),

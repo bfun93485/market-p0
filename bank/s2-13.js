@@ -37,14 +37,14 @@
       { q: "Enron's collapse in 2001 is the classic example of which red flag?", a: ["Hidden debt", "Kept in special-purpose entities off its balance sheet."],
         d: [["Capitalized expenses", "That's WorldCom."], ["Invented assets", "That's Wirecard."]] }]),
     mc("2.13-06", 1, [
-      { q: "Wirecard's 2020 collapse involved…", a: ["€1.9 billion of cash that didn't exist", "Invented assets."],
-        d: [["Stuffing wholesalers with stock", "That's Bristol-Myers Squibb."], ["Capitalizing line costs", "That's WorldCom."]] }]),
+      { q: "Which red flag would have pointed toward a problem like Wirecard's?", a: ["Large cash balances held through third parties that couldn't be independently confirmed", "Wirecard's missing €1.9 billion was supposedly held in trustee accounts."],
+        d: [["A steady dividend", "Paying a dividend isn't a red flag by itself."], ["Sales growing in line with receivables", "That's healthy; the warning is receivables outrunning sales."]] }]),
     tf("2.13-07", 1, [
       ["Receivables growing much faster than sales can be a warning sign.", true, "Sales booked but not paid for, or booked too early."],
       ["Receivables growing faster than sales always means the business is healthy.", false, "It's a classic warning sign."]]),
     mc("2.13-08", 1, [
-      { q: "Which is the misconception?", a: ["\"Audited numbers can't be wrong.\"", "Frauds have passed audits."],
-        d: [["\"Receivables outrunning sales is a warning sign.\"", "That's true."], ["\"Hidden debt can sit off the balance sheet.\"", "That's true."]] }]),
+      { q: "A friend says: \"Its accounts were audited by a Big Four firm, so I don't need to check for red flags.\" What's wrong with that?", a: ["Audits lower the risk but don't guarantee the numbers: Wirecard passed audits for years", "Keep checking the warning signs yourself."],
+        d: [["Nothing: audited numbers can't be wrong", "Audited companies have still committed fraud."], ["Audits are optional for listed companies", "U.S. listed companies must be audited; the point is that audits can miss fraud."]] }]),
     tf("2.13-09", 1, [
       ["Net income rising while operating cash flow falls deserves a closer look.", true, "Profit may not be turning into cash."],
       ["If net income rises, operating cash flow doesn't matter.", false, "The gap is a warning sign."]]),

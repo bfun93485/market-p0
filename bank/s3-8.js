@@ -36,8 +36,8 @@
       ["Stock-based pay is added back in the cash flow statement because no cash leaves.", true, "It's non-cash, but owners still pay through dilution."],
       ["Stock-based pay is subtracted a second time in the cash flow statement.", false, "It's added back as a non-cash expense."]]),
     mc("3.8-07", 1, [
-      { q: "A pizza is cut into 8 slices and you own 2. Two more slices are cut from the same pizza for the cooks. What's your share now?", a: ["20%, down from 25%", "2 of 10 slices."],
-        d: [["25%, unchanged", "There are now 10 slices."], ["33%", "Your share shrinks."]] }]),
+      { q: "A company has 100 million shares and you own 1 million. It issues 25 million new shares to pay its staff. What's your stake now?", a: ["0.8%, down from 1%", "1 million of 125 million."],
+        d: [["1%, unchanged", "There are now 125 million shares."], ["1.25%", "New shares shrink your stake; they don't grow it."]] }]),
     tf("3.8-08", 1, [
       ["A buyback that only cancels out shares given to staff doesn't grow your slice.", true, "The share count stays flat."],
       ["Any buyback always grows your slice, however many new shares are issued.", false, "New shares can cancel it out."]]),
@@ -48,8 +48,8 @@
       ["Many adjusted (non-GAAP) earnings figures leave out stock-based pay.", true, "One reason adjusted profit looks higher."],
       ["Adjusted earnings always include stock-based pay.", false, "It's often excluded."]]),
     mc("3.8-11", 1, [
-      { q: "Which is the misconception?", a: ["\"Stock-based pay is free because no cash is spent.\"", "Owners pay through dilution."],
-        d: [["\"New shares dilute existing owners.\"", "That's true."], ["\"Buybacks shrink the share count.\"", "That's true."]] }]),
+      { q: "A company pays its engineers mostly in new shares. A friend says that's free for owners because no cash goes out. Who actually pays?", a: ["Existing owners, whose slice shrinks as new shares are issued", "Dilution is the cost, even without cash leaving."],
+        d: [["Nobody: stock pay is free", "New shares dilute existing owners."], ["The company's customers", "The cost falls on shareholders through dilution."]] }]),
     tf("3.8-12", 1, [
       ["Options and restricted shares already granted can add to the share count later.", true, "They turn into shares when they vest or are exercised."],
       ["Options already granted can never add shares.", false, "They can, when exercised."]]),

@@ -40,8 +40,8 @@
       ["Rising rates can shrink the P/E investors will pay for fast growers.", true, "A higher discount rate lowers fair P/E."],
       ["Rising rates always raise P/E ratios.", false, "They tend to lower them."]]),
     mc("5.5-09", 1, [
-      { q: "Which is the misconception?", a: ["\"Interest rates don't affect my growth stock.\"", "Growth stocks are often the most rate-sensitive."],
-        d: [["\"Distant cash is discounted over more years.\"", "That's true."], ["\"Rate rises hit long-duration stocks hardest.\"", "That's true."]] }]),
+      { q: "A friend owns a young growth company that expects most of its profits 15 years from now. They say rate rises won't touch it because it has no debt. What's wrong?", a: ["Its value rests on distant cash, which higher rates discount hardest", "Long-duration stocks are often the most rate-sensitive, debt or not."],
+        d: [["Nothing: rates matter only to companies with debt", "Rates also change the value of future cash."], ["Higher rates raise the value of distant cash", "They lower it."]] }]),
     tf("5.5-10", 1, [
       ["Utilities are rate-sensitive partly because they compete with bonds for buyers who want steady income.", true, "They're called bond proxies."],
       ["Utilities never react to interest rates.", false, "They're often called bond proxies."]]),

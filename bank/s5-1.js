@@ -40,8 +40,8 @@
         d: R.uniq(right, [[c2(R, p * (1 + r * n / 100)), "Close, but interest earns interest too."], [c2(R, p * (1 + r / 100)), "That's one year."], [c2(R, p + r * n), "Interest is a percentage of the balance."]]).slice(0, 3) };
     }),
     mc("5.1-08", 1, [
-      { q: "Which is the misconception?", a: ["\"$100 later is worth $100 now.\"", "Money now can grow."],
-        d: [["\"Compounding earns returns on returns.\"", "That's true."], ["\"Higher rates shrink present values.\"", "That's true."]] }]),
+      { q: "A friend is offered $1,000 today or $1,000 in three years and says it makes no difference. What's missing?", a: ["Money today can be invested and grow, so $1,000 now is worth more", "That's the time value of money."],
+        d: [["Nothing: a dollar is a dollar", "Money now can earn a return."], ["$1,000 later is worth more because it's further away", "Later money is worth less today, not more."]] }]),
     tf("5.1-09", 1, [
       ["A higher interest rate makes a future payment worth less today.", true, "You divide by a bigger number."],
       ["A higher interest rate makes a future payment worth more today.", false, "It's worth less."]]),

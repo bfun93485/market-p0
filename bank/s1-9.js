@@ -44,8 +44,8 @@
       return { q: "You buy shares on a " + DAYS[t] + ", with no holidays that week or the next. When does the trade settle?", a: [right, "T+1: one business day after the trade date."], d: R.uniq(right, d) };
     }),
     mc("1.9-08", 1, [
-      { q: "Since when have most U.S. stock trades settled T+1?", a: ["28 May 2024", "Before that it was T+2."],
-        d: [["5 September 2017", "That's when T+2 started."], ["1995", "That's when T+3 started."]] }]),
+      { q: "Your uncle remembers his stock sales taking two business days to settle. What changed?", a: ["In May 2024 most U.S. trades moved from T+2 to T+1, so they now settle the next business day", "He's remembering the T+2 rule, used from 2017 to May 2024."],
+        d: [["Nothing: trades still take two business days", "Most U.S. stock trades have settled T+1 since 28 May 2024."], ["Trades now settle instantly, the moment they fill", "Same-day settlement (T+0) isn't the U.S. standard; T+1 is."]] }]),
     tf("1.9-09", 1, [
       ["Your app may show new shares right away, even though the trade hasn't settled yet.", true, "The trade is done; settlement follows a business day later."],
       ["If your app shows the new shares, the trade must already have settled.", false, "Apps show the trade at once; settlement comes a business day later."]]),

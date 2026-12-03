@@ -49,8 +49,8 @@
       { q: "The price-to-earnings (P/E) ratio is…", a: ["Share price ÷ EPS", "How much investors pay per dollar of earnings."],
         d: [["EPS ÷ revenue", "That's not P/E."], ["Net income ÷ debt", "That's not P/E."]] }]),
     mc("2.10-13", 1, [
-      { q: "Which is the misconception?", a: ["\"EPS growth always means the business grew.\"", "Buybacks can lift EPS on their own."],
-        d: [["\"Buybacks can raise EPS.\"", "That's true."], ["\"New shares can dilute EPS.\"", "That's true."]] }]),
+      { q: "A company's net income is flat at $100 million, but it bought back 10% of its shares, so EPS rose about 11%. What does that EPS rise tell you?", a: ["The business didn't grow; the same profit is split over fewer shares", "Buybacks can lift EPS on their own."],
+        d: [["Profit grew 11%", "Net income was flat."], ["The company issued new shares", "Issuing shares would lower EPS; this was a buyback."]] }]),
     tf("2.10-14", 1, [
       ["Two companies with the same net income can have very different EPS.", true, "They can have different numbers of shares."],
       ["Companies with the same net income always have the same EPS.", false, "Share counts differ."]]),

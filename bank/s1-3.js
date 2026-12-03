@@ -23,8 +23,8 @@
       { q: "\"Get me a T-shirt, but not for more than $30.\" Which order is that like?", a: ["A limit order", "A maximum price, and you might go without."],
         d: [["A market order", "A market order has no price limit."], ["A sell order", "It's an instruction to buy."]] }]),
     mc("1.3-06", 1, [
-      { q: "What is slippage?", a: ["The gap between the price you expected and the price you got", "Market orders can slip in fast or thinly traded markets."],
-        d: [["A fee charged by the exchange", "Slippage is a price difference, not a fee."], ["When a limit order is cancelled", "That's a cancellation."]] }]),
+      { q: "You send a market order when the screen shows $30.00. It fills at $30.08. What's the 8-cent difference called?", a: ["Slippage", "The gap between the price you expected and the price you got."],
+        d: [["A commission", "A commission is a fee you're charged, not a change in the fill price."], ["Price improvement", "Improvement means a better price; this one was worse."]] }]),
     gen("1.3-07", 1, function (R) {
       var bid = R.int(1500, 6000) / 100, ask = Math.round((bid + R.pick([2, 3, 5]) / 100) * 100) / 100, lim = Math.round((ask + R.pick([-0.2, -0.1, -0.05, 0, 0.02, 0.05])) * 100) / 100;
       var now = lim >= ask;

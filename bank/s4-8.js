@@ -43,14 +43,14 @@
       ["WACC stands for the weighted average cost of capital: a blend of the costs of debt and equity.", true, "Weighted by how much of each the company uses."],
       ["WACC is a company's yearly revenue.", false, "It's its cost of capital."]]),
     mc("4.8-09", 1, [
-      { q: "Which is the misconception?", a: ["\"Profitable means value-creating.\"", "Returns must beat the cost of capital."],
-        d: [["\"Growth below the cost of capital destroys value.\"", "That's true."], ["\"Moats help keep returns high.\"", "That's true."]] }]),
+      { q: "A store made $50,000 of profit on $1 million of its owners' money, which could earn 10% elsewhere at similar risk. A friend says it must be creating value. What's the verdict?", a: ["It's destroying value: a 5% return against a 10% cost of capital", "Profit must beat what the money could earn elsewhere."],
+        d: [["It's creating value because it's profitable", "Profit isn't enough."], ["You can't tell without its share price", "Compare its return with its cost of capital."]] }]),
     tf("4.8-10", 1, [
       ["Moats help a company keep its returns above its cost of capital for longer.", true, "They hold rivals off."],
       ["Moats lower a company's returns.", false, "They protect them."]]),
     mc("4.8-11", 1, [
-      { q: "A lemonade stand earns 2% a year on money that could earn 9% elsewhere at similar risk. What's happening?", a: ["It's destroying value: about 7% of the money each year", "Its money would do better elsewhere."],
-        d: [["It's creating value because it's profitable", "Profit isn't enough."], ["Nothing: the 9% doesn't matter", "That's its cost of capital."]] }]),
+      { q: "A chain earns 6% on new stores; its cost of capital is 10%. It plans to open 50 more. What does that do to value?", a: ["Destroys value: each new store earns less than the money costs", "Growth creates value only when returns beat the cost of capital."],
+        d: [["Creates value, because the chain grows", "Growth below the cost of capital destroys value."], ["Nothing, as long as each store makes a profit", "Profit isn't enough; it must beat the 10%."]] }]),
     tf("4.8-12", 1, [
       ["In January 2026 data, U.S. software companies earned returns far above their cost of capital.", true, "About 29% against about 9%."],
       ["In January 2026 data, U.S. software companies earned far below their cost of capital.", false, "About 29% against about 9%."]]),

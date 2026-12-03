@@ -47,8 +47,8 @@
       ["A very high dividend yield can be a warning sign.", true, "It often means investors expect a cut."],
       ["A high dividend yield is always a sign of a healthy company.", false, "It can come from a collapsing price."]]),
     mc("3.7-11", 1, [
-      { q: "Which is the misconception?", a: ["\"A high dividend yield means safe income.\"", "It often signals an expected cut."],
-        d: [["\"Dividends can be cut.\"", "That's true."], ["\"Payout ratio = dividends ÷ net income.\"", "That's true."]] }]),
+      { q: "A friend buys a stock for its 9% yield, calling it \"safe income.\" The company pays out 140% of its earnings as dividends. What's the risk?", a: ["Paying out more than it earns usually can't last, so the dividend may be cut", "A high yield with a payout ratio over 100% is a warning sign."],
+        d: [["None: a high yield means safe income", "High yields often come before cuts."], ["The payout ratio doesn't matter when the yield is high", "The payout ratio shows whether earnings cover the dividend."]] }]),
     tf("3.7-12", 1, [
       ["Many fast-growing companies pay little or no dividend because they reinvest their profits.", true, "Kept profit funds growth."],
       ["Every profitable company must pay a dividend.", false, "Paying one is a choice."]]),

@@ -51,8 +51,8 @@
       ["Lenders and investors look at operating cash flow, not just profit.", true, "Cash pays the bills."],
       ["Only profit matters to lenders.", false, "Lenders care whether there's cash to repay them."]]),
     mc("2.6-13", 1, [
-      { q: "Which is the misconception?", a: ["\"A profitable company can't run out of cash.\"", "It can, if cash is tied up."],
-        d: [["\"Rising inventory ties up cash.\"", "That's true."], ["\"Collecting faster frees cash.\"", "That's true."]] }]),
+      { q: "A friend says: \"This toy maker made a profit every year, so it can't possibly run short of cash.\" What's wrong with that?", a: ["Profit isn't cash: money tied up in unsold stock and unpaid customer bills can drain it", "Profitable companies can still run out of cash."],
+        d: [["Nothing: profitable companies always have cash", "Growing inventory and receivables can soak up all the cash a profit brings."], ["Only companies with losses ever need to borrow", "Profitable companies borrow too, often to fund working capital."]] }]),
     tf("2.6-14", 1, [
       ["A business with growing receivables may report rising profit while its cash stays flat.", true, "The sales haven't been paid for yet."],
       ["Growing receivables always mean more cash right now.", false, "Receivables are cash still to come."]]),

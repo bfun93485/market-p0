@@ -39,14 +39,14 @@
         d: R.uniq(right, [[sp(p), "That ignores the lost sales."], [sp(q), "That ignores the higher price."], [sp(p + q), "Close, but multiply rather than add: " + right + "."], [sp(-rc), "Check the direction."]]).slice(0, 3) };
     }),
     mc("4.2-08", 1, [
-      { q: "Which is the misconception?", a: ["\"Raising prices always loses revenue.\"", "Not when demand is inelastic."],
-        d: [["\"Products with few substitutes tend to have pricing power.\"", "That's true."], ["\"With elastic demand, buyers react strongly to price.\"", "That's true."]] }]),
+      { q: "A toll bridge is the only crossing for 30 miles. A friend says raising the toll will lose it revenue. Why might the friend be wrong?", a: ["With no good substitute, demand is inelastic: traffic barely falls, so revenue rises", "Raising prices loses revenue only when demand is elastic."],
+        d: [["They aren't: raising prices always loses revenue", "Not when buyers have few alternatives."], ["Tolls don't count as revenue", "They're exactly its revenue."]] }]),
     tf("4.2-09", 1, [
       ["A strong brand can give a company pricing power.", true, "Customers stay even when prices rise."],
       ["Brands never affect how customers react to prices.", false, "Brands can make demand less elastic."]]),
     mc("4.2-10", 1, [
-      { q: "A coffee shop raises prices 10% and sells 4% fewer cups. Its revenue…", a: ["Rises about 5.6%", "1.10 × 0.96 = 1.056."],
-        d: [["Falls 4%", "The higher price more than makes up for it."], ["Rises 10%", "It sold fewer cups."]] }]),
+      { q: "A gym raises its membership fee 20% and loses 5% of its members. What happens to its revenue?", a: ["Rises about 14%", "1.20 × 0.95 = 1.14."],
+        d: [["Falls 5%", "The higher fee more than makes up for it."], ["Rises 20%", "It lost some members."]] }]),
     tf("4.2-11", 1, [
       ["Gas demand is fairly inelastic in the short run, because people still need to get to work.", true, "They can't cut back quickly."],
       ["People stop driving entirely when gas prices rise slightly.", false, "Demand barely moves in the short run."]]),

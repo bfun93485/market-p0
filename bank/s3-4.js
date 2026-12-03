@@ -53,8 +53,8 @@
       { q: "Which costs come off revenue before gross profit?", a: ["The direct cost of the goods sold", "Like coffee beans and cups."],
         d: [["Interest", "That comes off much later."], ["Income taxes", "Those come off near the bottom."]] }]),
     mc("3.4-12", 1, [
-      { q: "Which is the misconception?", a: ["\"The company with the most revenue is the better business.\"", "What matters is how much of each dollar it keeps."],
-        d: [["\"Margins depend on the business model.\"", "That's true."], ["\"Net margin is after interest and tax.\"", "That's true."]] }]),
+      { q: "Store A sells $8 million a year and keeps $160,000 of profit. Store B, in the same business, sells $3 million and keeps $240,000. A friend says A is the better business because it sells more. What's missing?", a: ["Margins: B keeps 8 cents of each dollar, A only 2", "How much of each dollar a company keeps matters more than raw sales."],
+        d: [["Nothing: more sales means a better business", "A keeps far less of each dollar."], ["Their share prices", "Price doesn't tell you which business is better run."]] }]),
     tf("3.4-13", 1, [
       ["Comparing a company's margins with its own past can show whether its costs are under control.", true, "Trends show direction."],
       ["A company's past margins tell you nothing useful.", false, "They're one of the best yardsticks."]]),

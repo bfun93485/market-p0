@@ -33,8 +33,8 @@
       ["The financial statements in a 10-Q are unaudited.", true, "They're reviewed, not audited."],
       ["Every 10-Q is fully audited.", false, "Only the annual statements are audited."]]),
     mc("2.12-05", 1, [
-      { q: "Which is the misconception?", a: ["\"Public companies' financials are secret.\"", "They're free on EDGAR."],
-        d: [["\"The 10-K is the annual report.\"", "That's true."], ["\"Private companies usually don't file with the SEC.\"", "That's true."]] }]),
+      { q: "A classmate says you'd need a paid data terminal to see a listed company's audited financials. What's the fact?", a: ["They're free to anyone on the SEC's EDGAR website", "Public companies must file them, and EDGAR posts them free."],
+        d: [["Only the company's shareholders may see them", "Anyone can read filings on EDGAR."], ["They're released only to analysts", "Filings are public to everyone."]] }]),
     mc("2.12-06", 1, [
       { q: "Besides EDGAR, where can you usually find a public company's reports?", a: ["Its investor relations website", "Companies post the same documents."],
         d: [["Only in printed newspapers", "They're online."], ["Nowhere else", "Investor relations sites carry them."]] }]),
@@ -48,8 +48,8 @@
       ["Companies often release quarterly earnings attached to an 8-K before the 10-Q is filed.", true, "The earnings release comes first; the full 10-Q follows."],
       ["Earnings are only ever published in the 10-K.", false, "Quarterly releases come with 8-Ks."]]),
     mc("2.12-10", 1, [
-      { q: "You want to know what management thinks could go wrong. Which 10-K section?", a: ["Risk factors", "A list of the main risks."],
-        d: [["The cover page", "That just identifies the filing."], ["The income statement", "That shows results."]] }]),
+      { q: "You're reading a 10-K's risk factors section. What will you find there?", a: ["Management's list of the main things that could hurt the business", "Read them to see what the company itself worries about."],
+        d: [["The auditor's opinion on the numbers", "That's the auditor's report."], ["A forecast of next year's profit", "Risk factors describe threats; they don't forecast profit."]] }]),
     tf("2.12-11", 1, [
       ["The notes to the financial statements explain the numbers, like how revenue is recognized.", true, "Always read them."],
       ["The notes are optional and rarely contain anything important.", false, "They're part of the statements and often crucial."]]),

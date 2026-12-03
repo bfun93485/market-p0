@@ -23,8 +23,8 @@
       ["A tight bid-ask spread is a sign of liquidity.", true, "Tight spreads mean trading in and out costs little."],
       ["A wide spread is a sign that a stock is very liquid.", false, "Wide spreads usually mean fewer traders and less liquidity."]]),
     mc("1.6-03", 1, [
-      { q: "Which is usually the most liquid?", a: ["Shares of a huge, heavily traded company", "Many buyers and sellers, tight spreads, lots of depth."],
-        d: [["A house", "Selling a house can take months."], ["A signed baseball card", "Collectibles can take a long time to sell at a fair price."]] },
+      { q: "You need to turn something into cash today without taking a big discount. Which would be easiest?", a: ["Shares of a huge, heavily traded company", "Many buyers and sellers, so you can sell fast near the quoted price."],
+        d: [["A house", "Selling a house usually takes weeks or months."], ["A signed baseball card", "Finding a buyer at a fair price can take a long time."]] },
       { q: "Which is usually the least liquid?", a: ["Shares of a tiny company that trades a few times a day", "Few traders means wide spreads and little depth."],
         d: [["Shares of a giant company traded millions of times a day", "That's very liquid."], ["Cash in a bank account", "Cash is the most liquid asset there is."]] }]),
     mc("1.6-04", 1, [
@@ -34,8 +34,8 @@
       ["A large buy order can use up the shares at the best offer and move on to higher offers.", true, "That's called walking the book."],
       ["A large buy order always fills entirely at the best offer.", false, "Only so many shares are offered at the best price."]]),
     mc("1.6-06", 1, [
-      { q: "What is market impact?", a: ["The price moving because of your own order", "Big orders push the price against themselves."],
-        d: [["News that moves the whole market", "That's market news."], ["The exchange's trading fee", "Impact is a price effect, not a fee."]] },
+      { q: "Which trade usually causes the most market impact?", a: ["Buying a big block quickly in a thinly traded stock", "A large order against little depth pushes the price furthest."],
+        d: [["Buying 10 shares of a giant, heavily traded company", "A tiny order barely touches the depth."], ["Selling 10 shares with a limit order at the current bid", "A small order at the quoted price moves almost nothing."]] },
       { q: "Your big buy order pushed the price up as it filled. What is that called?", a: ["Market impact", "Your own order moved the price against you."],
         d: [["A dividend", "Dividends are company payouts."], ["Price improvement", "Improvement is getting a better price, not a worse one."]] }]),
     tf("1.6-07", 1, [
@@ -48,8 +48,8 @@
       ["Liquidity can dry up suddenly in a panic, when everyone wants to sell.", true, "Buyers step back, spreads widen and depth vanishes."],
       ["A stock's liquidity never changes.", false, "Liquidity changes with market conditions, sometimes very fast."]]),
     mc("1.6-10", 1, [
-      { q: "Why do big funds split large orders into smaller pieces over time?", a: ["To reduce how much their own trading moves the price", "Smaller pieces use less of the depth at once."],
-        d: [["Because exchanges cap orders at 100 shares", "There's no such cap."], ["To pay more in commissions", "Nobody wants that; it's about impact."]] }]),
+      { q: "A pension fund wants to buy 2 million shares of a stock that trades about 4 million a day. What's the usual approach?", a: ["Buy in smaller pieces over hours or days to limit market impact", "Buying it all at once would eat through the depth and push the price up against itself."],
+        d: [["Buy it all in one market order to get it done", "That would sweep through the offers and likely pay much more."], ["Wait for the exchange to set a special price", "Exchanges don't set prices for big orders."]] }]),
     mc("1.6-11", 1, [
       { q: "Sellers offer only 100 shares at the best price. You want 1,000. What does that tell you?", a: ["Most of your order will fill at higher prices", "The best price is thin."],
         d: [["All 1,000 will fill at the best price", "Only 100 are offered there."], ["Your order can't fill at all", "It can fill at higher offers."]] }]),

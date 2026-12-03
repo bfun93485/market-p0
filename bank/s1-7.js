@@ -74,8 +74,8 @@
       ["A market-making desk holding far more inventory than its clients ever trade could look like proprietary trading.", true, "Inventory should match reasonably expected client demand."],
       ["A market-making desk can hold any amount of inventory, however large.", false, "It should be sized to clients' reasonably expected near-term demand."]]),
     mc("1.7-23", 2, [
-      { q: "Why is the Volcker Rule hard to enforce?", a: ["Market making and hedging can look a lot like betting from the outside", "The same trade can serve a client or be a bet."],
-        d: [["Banks don't record their trades", "Banks keep detailed records."], ["It only applies once a year", "It applies all the time."]] }]),
+      { q: "A bank's trader holds a large pile of bonds overnight. A regulator asks whether that's allowed under the Volcker Rule. What does the answer mostly depend on?", a: ["Why it's held: to meet expected client demand or hedge, or as a bet", "The same position can be market making or a proprietary bet; the purpose decides."],
+        d: [["How big the bank is", "Size alone doesn't decide; the rule is about the purpose of the trade."], ["Whether the bonds rose in value", "Profit or loss doesn't make a trade allowed or banned."]] }]),
     tf("1.7-24", 2, [
       ["To help tell market making from betting, large banks report measurements of each trading desk's activity.", true, "Regulators watch figures such as each desk's inventory, risk and profit sources."],
       ["Regulators simply trust banks' word that they aren't proprietary trading.", false, "Large banks must report measurements of each desk's activity."]]),

@@ -44,8 +44,8 @@
       ["Operating leverage works in both directions: profits rise fast in good times and fall fast in bad ones.", true, "It amplifies both ways."],
       ["Operating leverage only helps profits.", false, "It cuts both ways."]]),
     mc("4.6-08", 1, [
-      { q: "Which is the misconception?", a: ["\"A 10% sales drop means a 10% profit drop.\"", "Fixed costs make profit fall further."],
-        d: [["\"Fixed costs don't shrink when sales fall.\"", "That's true."], ["\"Operating leverage works both ways.\"", "That's true."]] }]),
+      { q: "A gym's costs are mostly fixed: rent and staff. Sales fall 10%. A friend expects profit to fall 10% too. What's more likely?", a: ["Profit falls by much more than 10%, because the fixed costs don't shrink", "That's operating leverage working in reverse."],
+        d: [["Profit falls exactly 10%", "Only if all costs shrank with sales."], ["Profit rises", "Lower sales with the same costs means lower profit."]] }]),
     tf("4.6-09", 1, [
       ["Software companies often have high operating leverage: big costs to build, almost nothing per extra copy.", true, "Mostly fixed costs."],
       ["Each extra copy of software costs a lot to make.", false, "It costs almost nothing."]]),

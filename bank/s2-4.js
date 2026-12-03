@@ -46,8 +46,8 @@
       { q: "Lily's June: sales $500 ($100 of it billed to the PTA), lemons $300 (not yet paid). What's June's profit?", a: ["$200", "$500 − $300, whatever the cash timing."],
         d: [["$400", "That's the cash collected, not profit."], ["$100", "Profit counts all June sales and June's costs."]] }]),
     mc("2.4-12", 1, [
-      { q: "Which is the misconception?", a: ["\"Profit is the cash I made.\"", "Profit and cash can differ because of timing."],
-        d: [["\"A credit sale creates a receivable.\"", "That's true."], ["\"Revenue counts when it's earned.\"", "That's true."]] }]),
+      { q: "In March, Lily sells $400 of lemonade to a café on credit; it will pay in April. Her cash didn't move, so she says the sale added nothing to March's profit. What did she get wrong?", a: ["Revenue counts when it's earned, so March shows the $400 sale even though the cash comes in April", "Profit and cash differ because of timing."],
+        d: [["Nothing: profit is the cash that came in", "That's cash-basis thinking; accrual accounting records the sale when it's earned."], ["The sale should be recorded as a debt, not revenue", "The café owes her: that's a receivable, an asset, and the sale is revenue."]] }]),
     tf("2.4-13", 1, [
       ["Under accrual accounting, a business can show a profit in a month when its cash fell.", true, "Credit sales and early payments shift cash timing."],
       ["If a business shows a profit, its cash must have gone up that month.", false, "Profit and cash can move differently."]]),

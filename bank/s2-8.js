@@ -33,8 +33,8 @@
       ["The cash at the end of the cash flow statement matches the cash on the balance sheet.", true, "That's how the statements tie out."],
       ["The cash flow statement's ending cash can differ from the balance sheet's cash.", false, "They must match."]]),
     mc("2.8-05", 1, [
-      { q: "Which is the misconception?", a: ["\"The three statements are separate reports.\"", "They're one connected system."],
-        d: [["\"Net income adds to retained earnings.\"", "That's true."], ["\"Capex shows up in investing.\"", "That's true."]] }]),
+      { q: "A classmate says: \"I'll just read the income statement; the balance sheet and cash flow statement are separate stories.\" What's the problem?", a: ["The three are linked: net income flows into retained earnings and starts the cash flow statement", "Reading one alone misses how they tie together."],
+        d: [["None: each statement stands on its own", "They're one connected system."], ["The cash flow statement only matters for banks", "Every company's cash flow statement matters."]] }]),
     mc("2.8-06", 1, [
       { q: "Depreciation touches which statements?", a: ["All three: lower profit, added back in cash flow, lower asset value", "It's one of the five links."],
         d: [["Only the income statement", "It also changes the balance sheet and cash flow."], ["Only the cash flow statement", "It lowers profit and the asset's value too."]] }]),
@@ -42,8 +42,8 @@
       ["Capital expenditure is cash out in investing and adds to long-term assets.", true, "Cash becomes equipment."],
       ["Capital expenditure lowers profit in full right away.", false, "It becomes an asset; profit is hit later through depreciation."]]),
     mc("2.8-08", 1, [
-      { q: "Operating +100, investing −250, financing +290. What's the change in cash?", a: ["+140", "Add the three sections."],
-        d: [["+640", "Investing was an outflow."], ["+100", "Investing and financing count too."]] }]),
+      { q: "Operating cash flow +80, investing −120, financing −20. What's the change in cash?", a: ["−60", "80 − 120 − 20."],
+        d: [["+220", "Investing and financing were outflows."], ["+80", "Investing and financing count too."]] }]),
     tf("2.8-09", 1, [
       ["Borrowing money is financing cash and adds a liability; its interest is a cost on the income statement.", true, "Debt links all three."],
       ["Borrowing money is revenue on the income statement.", false, "Borrowing is financing, not revenue."]]),

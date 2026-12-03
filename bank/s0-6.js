@@ -16,8 +16,8 @@
       ["A dividend is cash a company pays its shareholders, usually out of profits.", true, "It's one of the two ways shareholders earn."],
       ["A dividend is money shareholders pay the company each year.", false, "It flows the other way: from the company to shareholders."]]),
     mc("0.6-04", 1, [
-      { q: "What does total return add up?", a: ["Price change plus dividends", "Total return = price change + dividends."],
-        d: [["Dividends only", "That leaves out the price change."], ["Price change only", "That leaves out the dividends."]] }]),
+      { q: "Over a year, a stock's price rises $4 and it pays $1 in dividends. What's the total return per share?", a: ["$5: the price change plus the dividends", "Total return counts both."],
+        d: [["$4", "That leaves out the $1 of dividends."], ["$1", "That leaves out the $4 price gain."]] }]),
     tf("0.6-05", 1, [
       ["Many fast-growing companies pay no dividend and reinvest their profits instead.", true, "They use the cash to grow the business."],
       ["Every company must pay a dividend each year.", false, "Dividends are optional; many companies pay none."]]),

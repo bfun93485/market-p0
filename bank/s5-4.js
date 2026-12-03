@@ -144,10 +144,10 @@
       ["If ROE is below the required return, raising growth through more reinvestment lowers the fair P/E.", true, "Each new dollar earns too little."],
       ["Raising growth always raises the fair P/E.", false, "Not when ROE is below r."]]),
     sc("5.4-42", 3, [
-      { s: "Required return 10%. A company earns 20% ROE and reinvests 25% of profit.",
-        p: [{ q: "Sustainable growth?", a: ["5%", "0.25 × 20%."], d: [["20%", "Only a quarter is reinvested."], ["25%", "Multiply by ROE."]] },
-            { q: "Fair P/E?", a: ["15", "(1 − 0.25) ÷ (10% − 5%)."], d: [["20", "That ignores reinvestment."], ["10", "That's no growth."]] },
-            { q: "The stock trades at 22 times earnings. What is the price assuming?", a: ["Better growth, ROE or lower risk than these inputs", "Or the stock is overpriced."], d: [["Exactly these inputs", "They give 15."], ["Nothing: P/E has no meaning", "It implies expectations."]] }] }]),
+      { s: "Required return 9%. A company earns 15% ROE and reinvests 40% of profit.",
+        p: [{ q: "Sustainable growth?", a: ["6%", "0.40 × 15%."], d: [["15%", "Only 40% is reinvested."], ["40%", "Multiply by ROE."]] },
+            { q: "Fair P/E?", a: ["20", "(1 − 0.40) ÷ (9% − 6%)."], d: [["About 33", "That ignores reinvestment."], ["About 11", "That's no growth."]] },
+            { q: "The stock trades at 28 times earnings. What is the price assuming?", a: ["Better growth, ROE or lower risk than these inputs", "Or the stock is overpriced."], d: [["Exactly these inputs", "They give 20."], ["Nothing: P/E has no meaning", "It implies expectations."]] }] }]),
     mc("5.4-43", 3, [
       { q: "A CEO boasts that profits grew 10% a year for five years. What should a sceptical analyst ask first?", a: ["What return did the reinvested money earn, compared with the cost of capital?", "Growth quality."],
         d: [["Was the share price up?", "Doesn't test value creation."], ["How many employees were hired?", "Not the key test."]] }]),

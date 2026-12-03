@@ -44,8 +44,8 @@
       ["Agreeing with rivals to fix prices is illegal.", true, "It's a cartel."],
       ["Companies may legally agree with rivals to fix prices.", false, "Price-fixing is illegal."]]),
     mc("4.3-09", 1, [
-      { q: "Which is the misconception?", a: ["\"Few competitors guarantees profit.\"", "Airlines show it doesn't."],
-        d: [["\"Price wars shrink margins.\"", "That's true."], ["\"Monopolies are often regulated.\"", "That's true."]] }]),
+      { q: "A friend says airlines must be very profitable because a few big carriers dominate. What's wrong with that?", a: ["Few competitors don't guarantee profit: price wars, high fixed costs and easy-to-compare fares squeeze margins", "Structure and rivalry matter, not just the number of firms."],
+        d: [["Nothing: a few big firms always earn high profits", "Airlines are a classic counterexample."], ["Airlines are monopolies", "Several carriers compete on most routes."]] }]),
     tf("4.3-10", 1, [
       ["In monopolistic competition, each seller has a little pricing power because its product is a bit different.", true, "Like a restaurant with a loyal following."],
       ["In monopolistic competition, all products are identical.", false, "They're slightly different."]]),
@@ -56,8 +56,8 @@
       ["Barriers to entry, like patents or huge start-up costs, help keep a few firms in control of a market.", true, "They keep newcomers out."],
       ["Barriers to entry make it easier for newcomers to join.", false, "They keep newcomers out."]]),
     mc("4.3-13", 1, [
-      { q: "Two gas stations face each other. One cuts its price by 10 cents. What usually happens?", a: ["The other matches, and both earn less", "A price war."],
-        d: [["The one that cut wins every customer for good", "The rival matches."], ["Nothing", "The rival reacts."]] }]),
+      { q: "Two pizza places on the same block sell nearly identical slices. One cuts its price from $3 to $2.50. What usually follows?", a: ["The other matches, and both earn less per slice", "A price war: neither gains for long."],
+        d: [["The one that cut keeps the extra customers for good", "The rival matches quickly."], ["Both raise their prices", "A cut usually draws a matching cut, not a rise."]] }]),
     tf("4.3-14", 1, [
       ["In an oligopoly, each firm watches and reacts to its rivals' prices.", true, "Their choices depend on each other."],
       ["In an oligopoly, firms ignore each other's prices.", false, "They watch each other closely."]]),

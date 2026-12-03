@@ -39,8 +39,8 @@
       ["A company can report positive EBITDA while burning cash.", true, "If capex, working capital, interest or tax use more cash."],
       ["Positive EBITDA guarantees a company's cash is rising.", false, "EBITDA ignores several big cash costs."]]),
     mc("2.9-10", 1, [
-      { q: "Which is the misconception?", a: ["\"EBITDA is cash.\"", "It leaves out capex, working capital, interest and tax."],
-        d: [["\"Free cash flow subtracts capex.\"", "That's true."], ["\"EBITDA adds back D&A.\"", "That's true."]] }]),
+      { q: "A company reports EBITDA of $200 million but spends $180 million a year on new equipment. A friend calls the $200 million \"cash the owners can take out.\" What's wrong?", a: ["EBITDA ignores capex, interest, tax and working capital, so far less cash is left", "Free cash flow is the better measure of cash available."],
+        d: [["Nothing: EBITDA is the cash the business makes", "It leaves out real cash costs like capex."], ["EBITDA is too low because it subtracts depreciation", "EBITDA is before depreciation and amortization; it adds them back."]] }]),
     tf("2.9-11", 1, [
       ["Free cash flow isn't an official accounting figure, so companies can define it slightly differently.", true, "Check how each company calculates it."],
       ["Free cash flow is defined exactly the same way by law for every company.", false, "It's a non-GAAP measure; definitions vary."]]),

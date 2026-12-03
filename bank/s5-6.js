@@ -41,8 +41,8 @@
         d: R.uniq(right, [[c2(R, ev / sh), "Subtract net debt first: lenders come before owners."], [c2(R, (ev + nd) / sh), "Subtract net debt; don't add it."], [c2(R, ev - nd), "Divide by the number of shares."]]).slice(0, 3) };
     }),
     mc("5.6-08", 1, [
-      { q: "Which is the misconception?", a: ["\"A DCF gives a company's true value.\"", "It's only as good as its assumptions."],
-        d: [["\"The terminal value is often most of a DCF.\"", "That's true."], ["\"Small input changes can swing a DCF a lot.\"", "That's true."]] }]),
+      { q: "An analyst's DCF says a stock is worth exactly $83.41, so they call it the true value. What's the problem?", a: ["A DCF is only as good as its assumptions; small changes to growth or the discount rate can move it a lot", "Treat it as a range, not a precise answer."],
+        d: [["None: a DCF gives the true value", "It depends heavily on guesses."], ["DCFs only work for banks", "They're used widely; the issue is how sensitive they are."]] }]),
     tf("5.6-09", 1, [
       ["A DCF discounts at the cost of capital, the return investors require.", true, "Lesson 5.2."],
       ["A DCF discounts at the company's profit margin.", false, "It uses the cost of capital."]]),
@@ -89,10 +89,10 @@
         d: R.uniq(right, [["About " + (100 - sh) + "%", "That's the forecast years' share."], ["About 10%", "The years after the forecast usually dominate."], ["Exactly 50%", "Compute both pieces."]]).slice(0, 3) };
     }),
     sc("5.6-23", 2, [
-      { s: "Free cash flow next year: $10 a share. Cost of capital 8%. Long-run growth 2%.",
-        p: [{ q: "Value per share?", a: ["About $167", "$10 ÷ 6%."], d: [["$125", "That's $10 ÷ 8%."], ["$500", "That divides by growth alone."]] },
-            { q: "A colleague uses a 9% cost of capital instead. Value?", a: ["About $143", "$10 ÷ 7%."], d: [["About $167", "The rate changed."], ["About $165", "It falls far more."]] },
-            { q: "The stock trades at $150. What's the honest summary?", a: ["It looks fair to cheap, depending on the cost of capital you believe", "$150 sits between $143 and $167."], d: [["It's definitely 11% undervalued", "That ignores the range."], ["The DCF proves it's overvalued", "Not at these inputs."]] }] }]),
+      { s: "Free cash flow next year: $4 a share. Cost of capital 10%. Long-run growth 2%.",
+        p: [{ q: "Value per share?", a: ["$50", "$4 ÷ 8%."], d: [["$40", "That's $4 ÷ 10%."], ["$200", "That divides by growth alone."]] },
+            { q: "A colleague uses an 11% cost of capital instead. Value?", a: ["About $44", "$4 ÷ 9%."], d: [["$50", "The rate changed."], ["About $49", "It falls far more."]] },
+            { q: "The stock trades at $47. What's the honest summary?", a: ["It looks fair to cheap, depending on the cost of capital you believe", "$47 sits between $44 and $50."], d: [["It's definitely about 6% undervalued", "That ignores the range."], ["The DCF proves it's overvalued", "Not at these inputs."]] }] }]),
     gen("5.6-24", 2, function (R) {
       var p = R.pick([100, 125, 150, 200, 250]), f = R.pick([5, 6, 8]), r = R.pick([8, 9, 10]), y = f / p * 100, g = r - y, right = (Math.round(g * 10) / 10) + "% a year";
       return { q: "A stock trades at " + m(R, p) + ". Free cash flow per share next year is " + m(R, f) + " and the cost of capital is " + r + "%. What long-run growth is the price assuming?",

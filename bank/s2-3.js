@@ -103,10 +103,10 @@
       ["Buying a machine for cash isn't an expense on the income statement right away.", true, "It's recorded as an asset, and its cost is spread over its useful life."],
       ["A $100,000 machine is a $100,000 expense in the month it's bought.", false, "Its cost is spread over the years it's used."]]),
     sc("2.3-27", 2, [
-      { s: "Lily's stand for June: lemonade sales $500; lemons used $300; helper's pay $50; interest on her uncle's loan $10; tax $35.",
-        p: [{ q: "What's gross profit?", a: ["$200", "$500 − $300."], d: [["$500", "That's revenue."], ["$150", "That's after the helper: operating profit."]] },
-            { q: "What's operating profit?", a: ["$150", "$200 − $50."], d: [["$200", "The helper's pay comes off too."], ["$105", "That's after interest and tax."]] },
-            { q: "What's net income?", a: ["$105", "$150 − $10 − $35."], d: [["$150", "Interest and tax still come off."], ["$140", "Tax comes off too."]] }] }]),
+      { s: "Lily's stand for July: lemonade sales $600; lemons used $350; helper's pay $60; interest on her uncle's loan $10; tax $40.",
+        p: [{ q: "What's gross profit?", a: ["$250", "$600 − $350."], d: [["$600", "That's revenue."], ["$190", "That's after the helper: operating profit."]] },
+            { q: "What's operating profit?", a: ["$190", "$250 − $60."], d: [["$250", "The helper's pay comes off too."], ["$140", "That's after interest and tax."]] },
+            { q: "What's net income?", a: ["$140", "$190 − $10 − $40."], d: [["$190", "Interest and tax still come off."], ["$180", "Tax comes off too."]] }] }]),
     mc("2.3-28", 2, [
       { q: "Two coffee shops each have $1 million of revenue. Shop A's net income is $100,000; Shop B's is $20,000. What does that tell you?", a: ["Shop A keeps more of each sales dollar as profit", "Same revenue, different costs."],
         d: [["They're equally profitable, since revenue is the same", "Profit depends on costs too."], ["Shop B sells more coffee", "Their revenue is the same."]] }]),

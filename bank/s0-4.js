@@ -33,8 +33,8 @@
       { q: "Which of these is an institutional investor?", a: ["An insurance company", "Insurers invest the premiums they collect."],
         d: [["A nurse saving through an investing app", "That's a retail investor."], ["A shop that sells phones", "That's a business, not an investor."]] }]),
     mc("0.4-06", 1, [
-      { q: "What does a market maker do?", a: ["Stands ready to buy and sell all day so others can trade quickly", "It quotes both a price to buy and a price to sell."],
-        d: [["Decides which companies may list", "Exchanges set listing rules; market makers trade."], ["Sets the official price of each stock", "No one sets prices; trades do."]] }]),
+      { q: "You sell 10 shares of a quietly traded stock and the sale fills in a second, though no other investor happened to be buying just then. Who most likely bought them?", a: ["A market maker, which stands ready to buy and sell all day", "That's its job: it quotes a price to buy and a price to sell so others can trade quickly."],
+        d: [["The company that issued the shares", "Companies don't buy shares one trade at a time to help sellers."], ["The stock exchange itself", "The exchange runs the marketplace; it doesn't take the other side of trades."]] }]),
     tf("0.4-07", 1, [
       ["Individuals usually trade through a broker, such as an investing app, not directly on an exchange.", true, "The broker sends the order to a market to be filled."],
       ["Individuals send orders straight to an exchange by themselves.", false, "Individuals go through a broker, which connects to the markets."]]),

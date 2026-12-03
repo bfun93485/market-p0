@@ -40,8 +40,8 @@
         d: R.uniq(right, [["$200", "That assumes the edge lasts forever."], ["$" + (100 + 10 * n), "Discount each year's $10."], ["$100", "Add the value of the extra profit."]]).slice(0, 3) };
     }),
     mc("5.8-08", 1, [
-      { q: "Which is the misconception?", a: ["\"A good company is always a good stock.\"", "It depends on what the price assumes."],
-        d: [["\"The price already reflects expectations.\"", "That's true."], ["\"Moats decide how long the good years last.\"", "That's true."]] }]),
+      { q: "A friend buys shares of the best-run company they know without looking at the price. What's the risk?", a: ["If the price already assumes years of excellence, even a great company can be a poor investment", "A good company is a good stock only at the right price."],
+        d: [["None: great companies are always great stocks", "It depends on what the price assumes."], ["Great companies can't fall in price", "They can, when expectations are too high."]] }]),
     tf("5.8-09", 1, [
       ["Moats matter for valuation because they decide how long a company can keep beating its cost of capital.", true, "Lesson 4.5."],
       ["Moats have nothing to do with a stock's value.", false, "They set how long good years last."]]),
@@ -61,8 +61,8 @@
       ["If a price already assumes 30 good years and the advantage fades after 15, the stock is likely to disappoint.", true, "Fewer good years than priced in."],
       ["If a company stays profitable, its stock can't disappoint.", false, "It can, against high expectations."]]),
     mc("5.8-14", 1, [
-      { q: "Company A is excellent, but its price assumes 40 good years. Company B is average and priced as if it will destroy value. Which may be the better stock?", a: ["B, if it simply stays average", "It beats a gloomy price."],
-        d: [["A, because it's excellent", "Its price assumes a lot."], ["Neither can be judged", "Compare each with what its price assumes."]] }]),
+      { q: "Company X is average and priced as if its profits will shrink for good. If it simply stays average, what's likely for its stock?", a: ["It can do well, because it beats the gloomy expectations in its price", "Returns come from beating what the price assumes."],
+        d: [["It must do badly, because it's only average", "Average can beat a gloomy price."], ["It can't be judged at all", "Compare its likely results with what the price assumes."]] }]),
     tf("5.8-15", 1, [
       ["Two investors can agree a company is great and still disagree about the stock.", true, "They disagree about what the price assumes."],
       ["If everyone agrees a company is great, everyone must agree its stock is a buy.", false, "Price is the other half."]]),

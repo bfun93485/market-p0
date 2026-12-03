@@ -42,8 +42,8 @@
         d: R.uniq(right, [[av + ", the average", "The outlier pulls the average up."], [pes[4] + ", the highest", "One extreme peer isn't typical."], [a + ", the lowest", "Use the middle, not an end."]]).slice(0, 3) };
     }),
     mc("5.7-08", 1, [
-      { q: "Which is the misconception?", a: ["\"If it's cheaper than its peers, it's cheap.\"", "The discount may be deserved, or the group may be overpriced."],
-        d: [["\"Peers should match on growth, risk and returns.\"", "That's true."], ["\"A whole peer group can be overpriced.\"", "That's true."]] }]),
+      { q: "A chip stock trades at 15 times earnings while its peers average 25. A friend calls it a sure bargain. What should you check first?", a: ["Whether it deserves the discount, and whether the whole group is overpriced", "Cheaper than peers isn't the same as cheap."],
+        d: [["Nothing: below its peers means cheap", "The discount may be deserved."], ["Only its share price", "The price alone says nothing about value."]] }]),
     tf("5.7-09", 1, [
       ["Comps show what the market is paying for similar businesses right now.", true, "That's their strength."],
       ["Comps show a company's value independent of the market's mood.", false, "They inherit the market's mood."]]),
@@ -109,8 +109,8 @@
       ["In a bubble, comps can make an overpriced stock look reasonable because its peers are overpriced too.", true, "The whole street is overpriced."],
       ["Comps can't be fooled by a bubble.", false, "They inherit the bubble."]]),
     mc("5.7-28", 2, [
-      { q: "A bank trades at half its peers' P/E, and its loans are much riskier. What's the best reading?", a: ["The discount may be deserved: more risk calls for a lower multiple", "Possibly a value trap."],
-        d: [["It's a bargain", "Check why it's cheap."], ["Its peers must be wrong", "Risk explains the gap first."]] }]),
+      { q: "A retailer trades at 8 times earnings; its peers trade at 16. Its sales are shrinking while theirs grow. What's the best reading?", a: ["The discount may be deserved: weaker growth calls for a lower multiple", "Check why it's cheap before calling it a bargain."],
+        d: [["It's a bargain: buy it", "The low multiple may reflect real problems."], ["The peers must be overpriced", "The growth gap explains the difference first."]] }]),
     tf("5.7-29", 2, [
       ["A comps value and a DCF value can be compared: a big gap is a reason to dig deeper.", true, "Lesson 5.6."],
       ["If comps and a DCF disagree, ignore the DCF.", false, "Investigate the gap."]]),

@@ -44,8 +44,8 @@
       ["Higher churn lowers lifetime value.", true, "Customers leave sooner."],
       ["Higher churn raises lifetime value.", false, "It lowers it."]]),
     mc("4.7-09", 1, [
-      { q: "Which is the misconception?", a: ["\"More customers always means more profit.\"", "Not if each costs more than it brings in."],
-        d: [["\"Higher churn lowers lifetime value.\"", "That's true."], ["\"LTV should be well above CAC.\"", "That's true."]] }]),
+      { q: "A friend says: \"This app has 2 million users and adds thousands a day, so it must be profitable.\" What's missing?", a: ["Whether each customer brings in more than it costs to win them: lifetime value versus acquisition cost", "Customer counts alone don't show profit."],
+        d: [["Nothing: more users always means more profit", "Not if each costs more than it brings in."], ["The app's share price", "The price doesn't show whether each customer is profitable."]] }]),
     tf("4.7-10", 1, [
       ["The payback period is how many months of contribution it takes to earn back the cost of winning a customer.", true, "CAC ÷ monthly contribution."],
       ["The payback period is how long a customer stays.", false, "That's customer life."]]),
@@ -56,8 +56,8 @@
         d: R.uniq(right, [[R.count(cac * c) + " months", "Divide, don't multiply."], [c + " months", "Divide CAC by the monthly contribution."], [(mo * 2) + " months", "Recompute: CAC ÷ contribution."]]).slice(0, 3) };
     }),
     mc("4.7-12", 1, [
-      { q: "LTV is $150 and CAC is $200. What happens as the company signs up more customers?", a: ["Each new customer loses about $50, so losses grow", "Growth deepens losses."],
-        d: [["Profits grow", "Each customer costs more than they bring in."], ["Nothing changes", "Each adds a loss."]] }]),
+      { q: "A meal-kit company spends $120 to win each customer, who brings in $90 of profit before leaving. What happens if it doubles its marketing?", a: ["Losses grow: each new customer loses about $30", "Growth deepens losses when acquisition cost is above lifetime value."],
+        d: [["Profits double", "Each customer costs more than they bring in."], ["It breaks even", "Each new customer adds a $30 loss."]] }]),
     tf("4.7-13", 1, [
       ["Unit economics looks at the profit and cost of a single customer.", true, "Then multiplies up."],
       ["Unit economics only looks at a company's total revenue.", false, "It looks at one customer."]]),

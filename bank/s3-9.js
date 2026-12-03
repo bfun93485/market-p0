@@ -11,8 +11,8 @@
   B.add("3.9", [
     // ---------- Level 1: Foundation ----------
     mc("3.9-01", 1, [
-      { q: "Which yardsticks suit a bank best?", a: ["Price-to-book and return on equity", "Plus the net interest margin."],
-        d: [["EV/EBITDA", "Interest is a bank's business; a before-interest measure misses the core."], ["Same-store sales", "That's for retailers."]] }]),
+      { q: "Why do analysts usually skip EV/EBITDA when valuing a bank?", a: ["Interest is a bank's core business, so a before-interest measure misses what matters", "Banks are judged on price-to-book, return on equity and net interest margin."],
+        d: [["Banks don't report earnings", "They do; the issue is that EBITDA strips out interest."], ["EV/EBITDA is only for retailers", "It's used widely, just not for banks."]] }]),
     tf("3.9-02", 1, [
       ["FFO adds real-estate depreciation back to a REIT's net income.", true, "And takes out gains from selling property."],
       ["FFO subtracts extra depreciation from a REIT's net income.", false, "It adds depreciation back."]]),
@@ -47,8 +47,8 @@
       ["Young software companies are often valued on sales because they have little or no profit yet.", true, "Sales exist before profits."],
       ["Software companies with no profit can be valued on P/E.", false, "P/E needs positive earnings."]]),
     mc("3.9-11", 1, [
-      { q: "Which is the misconception?", a: ["\"You can compare ratios across any industries.\"", "Each industry has its own yardsticks and typical levels."],
-        d: [["\"Banks are often judged on price-to-book.\"", "That's true."], ["\"REITs use FFO.\"", "That's true."]] }]),
+      { q: "A friend compares a bank's P/E of 9 with a software company's P/E of 40 and calls the bank a bargain. What's the problem?", a: ["Industries have different typical levels and yardsticks, so compare the bank with other banks", "Cross-industry comparisons mislead."],
+        d: [["None: a lower P/E always means cheaper", "Not across industries with different growth and risk."], ["Banks can't have a P/E", "They can; the issue is the comparison."]] }]),
     tf("3.9-12", 1, [
       ["Inventory turnover shows how many times a year a retailer sells through its stock.", true, "Cost of sales ÷ average inventory."],
       ["Inventory turnover measures how many stores a retailer has.", false, "It's about stock, not stores."]]),

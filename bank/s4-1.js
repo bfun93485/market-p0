@@ -41,14 +41,14 @@
       ["If buyers want more than sellers offer at today's price, the price tends to rise.", true, "A shortage pushes the price up."],
       ["If buyers want more than sellers offer, the price tends to fall.", false, "A shortage pushes it up."]]),
     mc("4.1-08", 1, [
-      { q: "Which is the misconception?", a: ["\"Prices are set by whoever is greediest.\"", "Supply and demand set them."],
-        d: [["\"More supply tends to lower prices.\"", "That's true."], ["\"More demand tends to raise prices.\"", "That's true."]] }]),
+      { q: "Concert tickets resell for triple face value the day a famous band announces a small tour. A friend blames greedy sellers. What's the better explanation?", a: ["Demand far outstrips the few tickets available, so buyers bid prices up", "Supply and demand set the price, not greed alone."],
+        d: [["Sellers became greedier that day", "Sellers always want more; the price rose only because buyers would pay it."], ["The band raised the face value", "The face value stayed the same; resale prices rose."]] }]),
     tf("4.1-09", 1, [
       ["If sellers offer more than buyers want at today's price, the price tends to fall.", true, "A surplus pushes the price down."],
       ["A surplus pushes the price up.", false, "Unsold stock pushes it down."]]),
     mc("4.1-10", 1, [
-      { q: "Umbrellas jump from $5 to $15 in a storm. What's the best explanation?", a: ["Demand rose sharply while supply stayed the same", "Everyone wants one at once."],
-        d: [["The vendor became greedy", "Nobody would pay $15 on a sunny day."], ["Umbrellas cost more to make that day", "Costs didn't change."]] }]),
+      { q: "After a frost wipes out much of the orange crop, orange juice prices jump. What's the best explanation?", a: ["Supply fell while demand stayed about the same", "Less supply at the same demand pushes the price up."],
+        d: [["Demand for juice suddenly tripled", "The change here is on the supply side."], ["Juice makers all decided to be greedy at once", "The frost cut supply; that's what moved the price."]] }]),
     gen("4.1-11", 1, function (R) {
       var p = R.pick([4, 5, 6, 8, 10]), qd = R.int(6, 15) * 100, qs = R.int(6, 15) * 100, n = 0;
       while (qd === qs && n++ < 10) qs = R.int(6, 15) * 100;

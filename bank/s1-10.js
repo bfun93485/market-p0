@@ -55,8 +55,8 @@
     mc("1.10-14", 1, [
       { q: "What happens at Level 2 (a 13% fall, before 3:25 p.m.)?", a: ["A 15-minute pause across the market", "Like Level 1, but at a bigger fall."],
         d: [["Trading stops for the rest of the day", "That's Level 3, at 20%."], ["Nothing", "13% triggers a pause."]] },
-      { q: "What happens at Level 3 (a 20% fall)?", a: ["Trading stops for the rest of the day", "At any time of day."],
-        d: [["A 15-minute pause", "That's Levels 1 and 2."], ["A 5-minute pause for one stock", "That's a single-stock pause."]] }]),
+      { q: "Which market-wide circuit breaker level closes trading for the rest of the day?", a: ["Level 3: a 20% fall in the S&P 500", "At any time of day, a 20% fall ends trading for the day."],
+        d: [["Level 1: a 7% fall", "Level 1 brings a 15-minute pause (if before 3:25 p.m.)."], ["Level 2: a 13% fall", "Level 2 also brings a 15-minute pause (if before 3:25 p.m.)."]] }]),
     tf("1.10-15", 1, [
       ["In March 2020, the market-wide circuit breaker fired four times.", true, "Each was a Level 1 pause, as the pandemic hit."],
       ["The market-wide circuit breaker has never actually fired.", false, "It fired four times in March 2020, and once in 1997."]]),

@@ -86,10 +86,10 @@
           ["$" + bull + ": about 50% upside", "That's the best case only."], [c2(R, ev) + ": about " + u + "% downside", "The value is above the price."]]).slice(0, 3) };
     }),
     sc("5.12-21", 2, [
-      { s: "\"Buy Sunny Cup. The price assumes 3% sales growth; its new stores should deliver 8%. The catalyst is March's investor day. At 20 times my $3 estimate, it's worth $60 versus $48 today. The main risk is coffee costs. If same-store sales growth drops below 2%, I'm wrong and I'd sell.\"",
-        p: [{ q: "Which sentence is the view versus the consensus?", a: ["\"The price assumes 3% sales growth; its new stores should deliver 8%.\"", "A specific disagreement."], d: [["\"Buy Sunny Cup.\"", "That's the idea."], ["\"The main risk is coffee costs.\"", "That's a risk."]] },
-            { q: "What upside is pitched?", a: ["25%", "$60 ÷ $48 − 1."], d: [["20%", "Divide by $48, the price."], ["12%", "That's $12 in dollars, not a percentage."]] },
-            { q: "What would prove the pitch wrong?", a: ["Same-store sales growth below 2%", "The stated exit."], d: [["The stock dipping 1% one day", "Not the stated test."], ["Nothing could", "It names a test."]] }] }]),
+      { s: "\"Buy Lumen Bikes. The price assumes 3% sales growth; its new e-bike line should deliver 8%. The catalyst is the April sales report. At 18 times my $4 estimate, it's worth $72 versus $60 today. The main risk is a price war. If e-bike orders fall two quarters in a row, I'm wrong and I'd sell.\"",
+        p: [{ q: "Which sentence is the view versus the consensus?", a: ["\"The price assumes 3% sales growth; its new e-bike line should deliver 8%.\"", "A specific disagreement."], d: [["\"Buy Lumen Bikes.\"", "That's the idea."], ["\"The main risk is a price war.\"", "That's a risk."]] },
+            { q: "What upside is pitched?", a: ["20%", "$72 ÷ $60 − 1."], d: [["About 17%", "Divide by $60, the price."], ["12%", "That's $12 in dollars, not a percentage."]] },
+            { q: "What would prove the pitch wrong?", a: ["E-bike orders falling two quarters in a row", "The stated exit."], d: [["The stock dipping 1% one day", "Not the stated test."], ["Nothing could", "It names a test."]] }] }]),
     tf("5.12-22", 2, [
       ["A pitch should show its valuation method so listeners can check the inputs.", true, "Checkable, like research targets."],
       ["The valuation method is private and shouldn't be shared.", false, "Show it."]]),

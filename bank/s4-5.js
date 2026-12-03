@@ -47,8 +47,8 @@
       ["Morningstar calls an advantage expected to last 20 years or more a \"wide moat\".", true, "And at least 10 years a narrow moat."],
       ["A \"wide moat\" is one expected to last about a year.", false, "20 years or more."]]),
     mc("4.5-09", 1, [
-      { q: "Which is the misconception?", a: ["\"A great product is a moat.\"", "Products can be copied."],
-        d: [["\"Patents can be a moat until they expire.\"", "That's true."], ["\"Network effects grow with more users.\"", "That's true."]] }]),
+      { q: "A start-up makes the best-reviewed water bottle on the market, with no patents, loyal brand or cost edge. A friend calls that a moat. What's wrong?", a: ["A great product alone can be copied; a moat needs something rivals can't easily match", "Moats come from things like network effects, switching costs, patents or cost advantages."],
+        d: [["Nothing: the best product is always a moat", "Good products get copied."], ["Water bottles can't be sold at a profit", "They can; the question is whether the profits can be defended."]] }]),
     tf("4.5-10", 1, [
       ["A cost advantage lets a company undercut rivals or keep fatter margins.", true, "It makes things more cheaply."],
       ["A cost advantage means a company charges the highest prices.", false, "It means its costs are lowest."]]),

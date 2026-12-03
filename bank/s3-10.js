@@ -34,8 +34,8 @@
       ["One outlier can drag a simple average far from the typical value.", true, "Use the median or the aggregate."],
       ["Outliers never affect a simple average.", false, "They can affect it a lot."]]),
     mc("3.10-05", 1, [
-      { q: "What's the best yardstick for a grocery chain's P/E?", a: ["Other grocery chains' P/Es", "Same business model."],
-        d: [["The whole stock market's P/E", "That mixes in very different businesses."], ["A chipmaker's P/E", "A very different business."]] }]),
+      { q: "You're checking whether a regional airline's P/E is high. Which comparison makes the most sense?", a: ["Other airlines' P/Es", "Same business model, similar risks."],
+        d: [["The whole stock market's P/E", "That mixes in very different businesses."], ["A software company's P/E", "A very different business."]] }]),
     tf("3.10-06", 1, [
       ["Peers are companies in a similar business, with similar size, growth and risk.", true, "A fair yardstick."],
       ["Any company in the stock market is a peer.", false, "Peers are similar businesses."]]),
@@ -52,8 +52,8 @@
       ["Loss-making companies have no meaningful P/E, so they drop out of P/E averages.", true, "That can hide how many lose money."],
       ["Loss-makers have P/Es of zero that pull averages down.", false, "Their P/E isn't meaningful at all."]]),
     mc("3.10-11", 1, [
-      { q: "Which is the misconception?", a: ["\"An average P/E always describes a typical company.\"", "One outlier can wreck it."],
-        d: [["\"The median ignores outliers.\"", "That's true."], ["\"Peers should be similar businesses.\"", "That's true."]] }]),
+      { q: "Peers' P/Es are 15, 16, 17, 18 and 104. A friend says the typical peer trades at 34 times, the average. What's wrong?", a: ["One outlier drags the average up; the median, 17, describes a typical peer", "Use the median when there are outliers."],
+        d: [["Nothing: the average always describes a typical company", "One outlier can wreck it."], ["The typical P/E is 104, the highest", "The highest is the outlier."]] }]),
     tf("3.10-12", 1, [
       ["An aggregate P/E divides the group's total market value by its total profit.", true, "It weights each company by size."],
       ["An aggregate P/E is the P/E of the biggest company only.", false, "It uses the whole group's totals."]]),

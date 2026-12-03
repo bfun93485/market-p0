@@ -100,8 +100,8 @@
       ["Price improvement means getting a better price than the national best quote, for example buying below the best offer.", true, "Some trades fill inside the NBBO."],
       ["Price improvement means paying a higher price to get a faster fill.", false, "It means a better price than the best quote, not a worse one."]]),
     mc("1.2-24", 2, [
-      { q: "The NBBO is 40.00 / 40.02, with 100 shares offered at 40.02. You buy 1,000 shares immediately. What should you expect?", a: ["About 100 shares at 40.02 and the rest at higher prices", "The best price only covers 100 shares."],
-        d: [["All 1,000 at 40.02, guaranteed", "Only 100 shares are offered there."], ["All 1,000 at 40.00", "40.00 is the bid, the selling side."]] }]),
+      { q: "The NBBO is 25.10 / 25.12, with just 200 shares offered at 25.12. You send a market order to buy 2,000 shares. What's most likely?", a: ["About 200 shares fill at 25.12 and the rest at higher prices", "The best offer covers only 200 shares; the order then works up through the next offers."],
+        d: [["All 2,000 fill at 25.12, guaranteed", "The NBBO price applies only to the shares shown there."], ["All 2,000 fill at 25.10", "25.10 is the bid, where you'd sell; buyers pay the offer."]] }]),
     mc("1.2-25", 2, [
       { q: "Besides price, what does a broker weigh when seeking best execution?", a: ["Things like speed and the likelihood the order fills", "Best execution looks at the overall quality of the fill, not only the quoted price."],
         d: [["Only which exchange pays the broker most", "Best execution is about the client's result."], ["Nothing: any fill is fine", "Brokers must use reasonable diligence."]] }]),

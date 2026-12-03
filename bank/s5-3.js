@@ -83,10 +83,10 @@
       ["Because r − g is small, small changes in either input can move the model's value a lot.", true, "That's why valuations are sensitive."],
       ["The growth model's value barely reacts to changes in r or g.", false, "It's very sensitive."]]),
     sc("5.3-23", 2, [
-      { s: "A utility will pay a $3 dividend next year, growing 2% a year. Investors require 8%.",
-        p: [{ q: "Value per share?", a: ["$50", "$3 ÷ 6%."], d: [["$150", "That divides by growth alone."], ["$37.50", "That's $3 ÷ 8%."]] },
-            { q: "If growth were 3% instead, the value would be…", a: ["$60", "$3 ÷ 5%."], d: [["$50", "Growth changed."], ["$51", "It rises much more."]] },
-            { q: "The stock trades at $40. On the original numbers, it looks…", a: ["Cheap versus a $50 value", "Price below value."], d: [["Expensive", "$40 is below $50."], ["Fairly priced", "$40 isn't $50."]] }] }]),
+      { s: "A pipeline company will pay a $4 dividend next year, growing 3% a year. Investors require 8%.",
+        p: [{ q: "Value per share?", a: ["$80", "$4 ÷ 5%."], d: [["About $133", "That divides by growth alone."], ["$50", "That's $4 ÷ 8%."]] },
+            { q: "If growth were 4% instead, the value would be…", a: ["$100", "$4 ÷ 4%."], d: [["$80", "Growth changed."], ["$81", "It rises much more."]] },
+            { q: "The stock trades at $70. On the original numbers, it looks…", a: ["Cheap versus an $80 value", "Price below value."], d: [["Expensive", "$70 is below $80."], ["Fairly priced", "$70 isn't $80."]] }] }]),
     gen("5.3-24", 2, function (R) {
       var d0 = R.pick([2, 4, 5]), g = R.pick([2, 3, 4]), r = g + R.pick([4, 5, 6]), d1 = d0 * (1 + g / 100), v = d1 / ((r - g) / 100), right = c2(R, v);
       return { q: "A company just paid " + m(R, d0) + " a share. Dividends grow " + g + "% a year; investors require " + r + "%. Value per share? (Grow the dividend one year first.)",

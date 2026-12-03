@@ -30,8 +30,8 @@
       { q: "Where does the cash spent on a new roaster appear?", a: ["Investing, as capital expenditure, when it's bought", "Once, up front."],
         d: [["Operating, a bit each year", "The yearly piece is depreciation, which isn't cash."], ["It never appears", "It's capex in investing."]] }]),
     mc("2.7-07", 1, [
-      { q: "Why does the cash flow statement add depreciation back to net income?", a: ["It lowered profit, but no cash left this year", "Adding it back gets closer to cash."],
-        d: [["Because depreciation brings in cash", "It doesn't bring cash in."], ["To double-count it", "It undoes a non-cash cost."]] }]),
+      { q: "A shop's net income is $30 after a $20 depreciation charge on its oven. Ignoring everything else, what's its operating cash flow?", a: ["$50: the $20 is added back because no cash left for it this year", "The oven's cash went out when it was bought; depreciation spreads that cost over its life."],
+        d: [["$10", "Depreciation is added back, not subtracted again."], ["$30", "That leaves depreciation in, though no cash was paid for it this year."]] }]),
     tf("2.7-08", 1, [
       ["On the balance sheet, an asset's value falls by its depreciation each year.", true, "Its book value goes down."],
       ["An asset's balance-sheet value rises each year it's depreciated.", false, "Depreciation reduces book value."]]),
